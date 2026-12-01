@@ -1866,6 +1866,27 @@ body.c-ui .tl-fb.on .tl-fi{background:var(--acc)!important;color:var(--bg)!impor
 .hm-off-chip{margin-left:8px;font:inherit;font-size:.7rem;padding:3px 9px;border-radius:10px;border:1px dashed var(--brd2);background:var(--sur2);color:var(--tx2);cursor:pointer;white-space:nowrap}
 
 /* HM:END off.css */
+/* HM:BEGIN budget.css */
+/* ═══ BUDŻET (v4.3.0) ═══ */
+.bud-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:12px}
+.bud-t{font-family:var(--fd);font-size:1.35rem;margin:0 0 4px}
+.bud-yr{display:flex;align-items:center;gap:8px}.bud-yr b{font-family:var(--fd);font-size:1.1rem;min-width:52px;text-align:center}
+.bud-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.bud-pct{display:inline-flex;gap:6px;align-items:center}.bud-pct .fi{width:80px;min-height:32px;height:32px}
+.bud-tbl{min-width:760px}
+.bud-tbl th,.bud-tbl td{white-space:nowrap}
+.bud-tbl td{padding:5px 6px}
+.bud-in{width:100%;min-width:92px;height:36px;border:1px solid var(--brd2);border-radius:10px;background:var(--sur2);color:var(--tx);padding:0 8px;text-align:right;font:inherit;font-size:.8rem}
+.bud-in:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-glow)}
+.bud-off .bud-in{opacity:.5;text-decoration:line-through}
+.bud-sum{font-weight:700;text-align:right}
+.bud-act{color:var(--tx2);text-align:right}.bud-act small{color:var(--tx3)}
+.bud-tot td{font-weight:700;background:var(--sur2);text-align:right}
+.bud-tot td.lbl{text-align:left}
+.bud-dirty{align-self:center;font-size:.76rem;color:var(--warn)}
+.b-ro{font-size:.8rem;color:var(--tx2)}
+
+/* HM:END budget.css */
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
@@ -5510,7 +5531,7 @@ function fsWrite(ref,data){
 /* ═══════════════════════════════════════════
    WERSJA APLIKACJI I CHANGELOG
 ═══════════════════════════════════════════ */
-var APP_VERSION='4.2.0';
+var APP_VERSION='4.3.0';
 var APP_BUILD_DATE='2026-12-01';
 
 // Numeracja wersji (semver uproszczony): MAJOR.MINOR.PATCH
@@ -5519,6 +5540,13 @@ var APP_BUILD_DATE='2026-12-01';
 // Najnowsza wersja na górze. Każda kolejna aktualizacja aplikacji
 // powinna dopisać tu nowy wpis oraz podnieść APP_VERSION powyżej.
 var CHANGELOG=[
+  {v:'4.3.0',date:'2026-12-01',changes:[
+    'Sekcja „Plan” nazywa się teraz „Budżet” i ma dwie zakładki: „Budżet roczny” oraz „Plan”',
+    'Budżet roczny: tabela 12 miesięcy × outlety z zatwierdzonym budżetem — to z niej program bierze budżet do Dashboardu, prognoz, alertów, porównań, raportów i Asystenta; obok wykonanie miesiąca i % realizacji',
+    'Narzędzia budżetu rocznego: kopiuj z poprzedniego roku, zmiana o %, wczytanie z Planu, przełączanie lat',
+    'Plan: dotychczasowy kreator do przygotowania budżetu (np. na kolejny rok) z przenoszeniem do miesięcy',
+    'Wprowadź dane → Miesięczne: tylko wyniki; budżet widoczny do odczytu z odnośnikiem do zakładki Budżet'
+  ]},
   {v:'4.2.0',date:'2026-12-01',changes:[
     'Odłączanie outletu zapisuje się osobno dla każdego miesiąca (np. sezonowy Beach Bar) i synchronizuje z zespołem',
     'Odłączony outlet nie jest uwzględniany w tym miesiącu w żadnych sumach, statystykach, porównaniach, raportach, Osi czasu ani w Asystencie — inne miesiące bez zmian',
@@ -7519,12 +7547,13 @@ function renderData(){
   }
 
   // ── KROK 4: DANE ──
-  h+=deCardOpen(ro?2:4,'Dane — budżet i wyniki netto (PLN)',ro?'':'<button class="btn btn-g btn-sm" onclick="cpyBudget()">📋 Kopiuj budżet z '+mLabel(pm)+'</button>');
+  h+=deCardOpen(ro?2:4,'Dane — wyniki netto (PLN)','<button class="btn btn-g btn-sm" onclick="hmBudTab(\'year\')">Edytuj budżet w zakładce Budżet</button>');
+  h+='<p class="hs-p" style="margin-bottom:8px">Budżet miesiąca jest pobierany z zakładki <a href="#" onclick="hmBudTab(\'year\');return false">Budżet → Budżet roczny</a> — tutaj wpisujesz tylko wynik.</p>';
   h+='<div style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table class="det"><thead><tr><th>Outlet</th><th>Budżet (PLN)</th><th>Wynik (PLN)</th><th>%</th></tr></thead><tbody id="det-rows">';
   S.outlets.forEach(function(o){
     var k=okey(o.name),bv=b[k]||0,av=a[k]||0;
     h+='<tr><td class="lbl">'+o.name+'</td>';
-    h+='<td><input type="number" class="ni" id="b-'+k+'" value="'+(bv||'')+'" placeholder="0" oninput="recalc()"'+roAttr+'></td>';
+    h+='<td><input type="hidden" id="b-'+k+'" value="'+(bv||'')+'"><span class="b-ro">'+(bv?Math.round(bv).toLocaleString('pl-PL'):'— brak')+'</span></td>';
     h+='<td><input type="number" class="ni" id="a-'+k+'" value="'+(av||'')+'" placeholder="0" oninput="recalc()"'+roAttr+'></td>';
     h+='<td><span id="p-'+k+'" style="font-size:.75rem">—</span></td></tr>';
   });
@@ -20964,7 +20993,7 @@ var HM_NAV=[
   {id:'data',label:'Dodaj',ico:'plus',views:['data'],sub:null},
   {id:'an',label:'Analizy',ico:'chart',views:['analytics','compare'],sub:[['analytics','Wyniki i trendy'],['compare','Porównania']]},
   {id:'sales',label:'Sprzedaż',ico:'menu',views:['menuanalysis','employees'],sub:[['menuanalysis','Menu'],['employees','Zespół sprzedaży']]},
-  {id:'plan',label:'Plan',ico:'target',views:['budget'],sub:null},
+  {id:'plan',label:'Budżet',ico:'target',views:['budget'],sub:[['__budyear','Budżet roczny'],['__budplan','Plan']]},
   {id:'rep',label:'Raporty',ico:'send',views:['export'],sub:null},
   {id:'ai',label:'Asystent',ico:'chat',action:'aiOpen()'},
   {id:'set',label:'Ustawienia',ico:'set',views:['properties','team'],sub:[['properties','Obiekty i outlety'],['team','Zespół i dostęp'],['__ap','Wygląd']],bottom:true}
@@ -20997,13 +21026,13 @@ function hmSyncNav(){
   document.querySelectorAll('#c-rail .c-ri[data-g]').forEach(function(b){var on=g&&b.getAttribute('data-g')===g.id;b.classList.toggle('on',!!on);b.setAttribute('aria-current',on?'page':'false')});
   document.querySelectorAll('#bottom-nav [data-cg]').forEach(function(b){b.classList.toggle('active',!!g&&b.getAttribute('data-cg')===g.id)});
   var sub=document.getElementById('c-sub');
-  if(sub){if(g&&g.sub){sub.innerHTML=g.sub.map(function(s){var on=s[0]===S.view;return '<button role="tab" aria-selected="'+on+'" class="c-tab'+(on?' on':'')+'" onclick="'+(s[0]==='__ap'?'hmOpenAppearance()':'go(\''+s[0]+'\')')+'">'+s[1]+'</button>'}).join('');sub.hidden=false}else{sub.innerHTML='';sub.hidden=true}}
+  if(sub){if(g&&g.sub){sub.innerHTML=g.sub.map(function(s){var bud=s[0].indexOf('__bud')===0,on=bud?(S._budTab||'year')===s[0].slice(5):s[0]===S.view;return '<button role="tab" aria-selected="'+on+'" class="c-tab'+(on?' on':'')+'" onclick="'+(s[0]==='__ap'?'hmOpenAppearance()':bud?'hmBudTab(\''+s[0].slice(5)+'\')':'go(\''+s[0]+'\')')+'">'+s[1]+'</button>'}).join('');sub.hidden=false}else{sub.innerHTML='';sub.hidden=true}}
   var ps=document.querySelector('#c-prop select'),src=document.getElementById('prop-sel');
   if(ps&&src){ps.innerHTML=src.innerHTML;ps.value=src.value}
   var pt=document.getElementById('pg-title');
   if(pt&&S.view==='dashboard'){var hr=new Date().getHours();pt.textContent=hr<11?'Dzień dobry':hr<18?'Briefing':'Dobry wieczór'}
 }
-TITLES.dashboard='Briefing';TITLES.data='Dodaj dane';TITLES.analytics='Wyniki i trendy';TITLES.menuanalysis='Menu';TITLES.employees='Zespół sprzedaży';TITLES.properties='Obiekty i outlety';TITLES.team='Zespół i dostęp';TITLES.budget='Budżet i plan';TITLES.export='Raporty';
+TITLES.dashboard='Briefing';TITLES.data='Dodaj dane';TITLES.analytics='Wyniki i trendy';TITLES.menuanalysis='Menu';TITLES.employees='Zespół sprzedaży';TITLES.properties='Obiekty i outlety';TITLES.team='Zespół i dostęp';TITLES.budget='Budżet';TITLES.export='Raporty';
 (function(){
   var _go=go;go=function(){var r=_go.apply(this,arguments);hmSyncNav();return r};
   var _rc=renderCur;renderCur=function(){var r=_rc.apply(this,arguments);hmBuildNav();hmSyncNav();return r};
@@ -21382,6 +21411,89 @@ function hmMarkOffInputs(root){
 })();
 
 /* HM:END off.js */
+/* HM:BEGIN budget.js */
+/* ═══════════════════════════════════════════
+   BUDŻET (v4.3.0)
+   Sekcja „Budżet” = „Budżet roczny” (zatwierdzone budżety: 12 miesięcy × outlety,
+   zapis wprost do danych miesięcznych md.b — z tego miejsca program czerpie budżet)
+   + „Plan” (dotychczasowy kreator do planowania budżetu na kolejny rok).
+   W Wprowadź dane → Miesięczne budżet jest już tylko do odczytu.
+═══════════════════════════════════════════ */
+S._budTab=S._budTab||'year';
+function hmBudTab(t){S._budTab=t;if(S.view!=='budget')go('budget');else renderCur()}
+function hmBudYear(){if(!S._budYear)S._budYear=+S.month.slice(0,4);return S._budYear}
+function hmBudStep(d){S._budYear=hmBudYear()+d;renderCur()}
+function hmBudNum(v){return v?Math.round(v).toLocaleString('pl-PL'):'—'}
+function hmBudYearHTML(){
+  var yr=hmBudYear(),ro=!canEdit(),MN=['Styczeń','Luty','Marzec','Kwiecień','Maj','Czerwiec','Lipiec','Sierpień','Wrzesień','Październik','Listopad','Grudzień'];
+  var h='<div class="bud-head"><div><h2 class="bud-t">Budżet roczny '+yr+'</h2><p class="hs-p">Zatwierdzony budżet netto (PLN) na każdy miesiąc i outlet. Z tej tabeli program bierze budżet do Dashboardu, prognoz, alertów, porównań, raportów i Asystenta.</p></div>';
+  h+='<div class="bud-yr"><button class="btn btn-s btn-sm" onclick="hmBudStep(-1)" aria-label="Poprzedni rok">◀</button><b>'+yr+'</b><button class="btn btn-s btn-sm" onclick="hmBudStep(1)" aria-label="Następny rok">▶</button></div></div>';
+  if(ro)h+='<div class="hs-warn">Tryb tylko do odczytu — nie możesz zmieniać budżetu.</div>';
+  else h+='<div class="bud-tools"><button class="btn btn-s btn-sm" onclick="hmBudCopyPrev()">Kopiuj z '+(yr-1)+'</button><span class="bud-pct"><input type="number" class="fi" id="bud-pct" placeholder="%" aria-label="Zmiana procentowa"><button class="btn btn-s btn-sm" onclick="hmBudPct()">Zastosuj % do wszystkich</button></span><button class="btn btn-s btn-sm" onclick="hmBudFromPlan()">Wczytaj z Planu '+yr+'</button></div>';
+  h+='<div class="tbl-wrap bud-wrap"><table class="bud-tbl"><thead><tr><th>Miesiąc</th>';
+  S.outlets.forEach(function(o){h+='<th>'+esc(o.name)+'</th>'});
+  h+='<th>Razem</th><th>Wykonanie</th></tr></thead><tbody>';
+  var colT={},yearT=0,yearA=0;
+  for(var m=1;m<=12;m++){
+    var mk=yr+'-'+String(m).padStart(2,'0'),md=getMDRaw(S.pid,mk)||{},b=md.b||{},rowT=0;
+    var act=getMD(S.pid,mk),aT=act&&act.a?sumActive(act.a):0;
+    h+='<tr><td class="lbl">'+MN[m-1]+'</td>';
+    S.outlets.forEach(function(o){var k=okey(o.name),v=b[k]||0,off=typeof hmIsOff==='function'&&hmIsOff(k,mk);
+      if(!off){rowT+=v;colT[k]=(colT[k]||0)+v}
+      h+='<td'+(off?' class="bud-off" title="'+esc(o.name)+' odłączony w tym miesiącu"':'')+'><input type="number" class="ni bud-in" inputmode="decimal" id="by-'+mk+'-'+k+'" data-m="'+mk+'" data-k="'+k+'" value="'+(v||'')+'" placeholder="0" aria-label="Budżet '+esc(o.name)+' '+MN[m-1]+'" oninput="hmBudRecalc()"'+(ro||off?' disabled':'')+'></td>'});
+    yearT+=rowT;yearA+=aT;
+    h+='<td class="bud-sum" id="byt-'+mk+'">'+hmBudNum(rowT)+'</td><td class="bud-act">'+(aT?hmBudNum(aT)+(rowT?' <small>'+Math.round(aT/rowT*100)+'%</small>':''):'—')+'</td></tr>';
+  }
+  h+='<tr class="bud-tot"><td class="lbl">Razem</td>';
+  S.outlets.forEach(function(o){var k=okey(o.name);h+='<td id="byc-'+k+'">'+hmBudNum(colT[k])+'</td>'});
+  h+='<td id="byt-all">'+hmBudNum(yearT)+'</td><td>'+hmBudNum(yearA)+'</td></tr></tbody></table></div>';
+  if(!ro)h+='<div class="fa"><button class="btn btn-p" onclick="hmBudSave()">Zapisz budżet '+yr+'</button><span class="bud-dirty" id="bud-dirty" hidden>Niezapisane zmiany</span></div>';
+  return h;
+}
+function hmBudRecalc(){
+  var yr=hmBudYear(),all=0,cols={};
+  for(var m=1;m<=12;m++){var mk=yr+'-'+String(m).padStart(2,'0'),t=0;
+    S.outlets.forEach(function(o){var k=okey(o.name),el=document.getElementById('by-'+mk+'-'+k);if(!el||el.disabled)return;var v=parseFloat(el.value)||0;t+=v;cols[k]=(cols[k]||0)+v});
+    var c=document.getElementById('byt-'+mk);if(c)c.textContent=hmBudNum(t);all+=t}
+  S.outlets.forEach(function(o){var k=okey(o.name),c=document.getElementById('byc-'+k);if(c)c.textContent=hmBudNum(cols[k])});
+  var a=document.getElementById('byt-all');if(a)a.textContent=hmBudNum(all);
+  var d=document.getElementById('bud-dirty');if(d)d.hidden=false;
+}
+function hmBudSave(){
+  if(!canEdit()){toast('Brak uprawnień do edycji','er');return}
+  var yr=hmBudYear(),n=0;
+  for(var m=1;m<=12;m++){
+    var mk=yr+'-'+String(m).padStart(2,'0'),nb={};
+    S.outlets.forEach(function(o){var k=okey(o.name),el=document.getElementById('by-'+mk+'-'+k);if(!el)return;var v=parseFloat(el.value)||0;if(v>0)nb[k]=v});
+    var raw=getMDRaw(S.pid,mk),old=(raw&&raw.b)||{};
+    // wartości odłączonych outletów (pola zablokowane) zostają bez zmian
+    S.outlets.forEach(function(o){var k=okey(o.name),el=document.getElementById('by-'+mk+'-'+k);if(el&&el.disabled&&old[k]!=null)nb[k]=old[k]});
+    if(JSON.stringify(old)===JSON.stringify(nb))continue;
+    if(!raw&&!Object.keys(nb).length)continue;
+    var md=raw?Object.assign({},raw):{dim:dim(mk),dr:dim(mk),a:{},c:''};
+    md.b=nb;saveMD(S.pid,mk,md);n++;
+  }
+  toast(n?'Zapisano budżet '+yr+' ('+n+' mies.)':'Brak zmian do zapisania',n?'ok':'in');haptic(10);renderCur();
+}
+function hmBudFill(fn){S.outlets.forEach(function(o){var k=okey(o.name);for(var m=1;m<=12;m++){var mk=hmBudYear()+'-'+String(m).padStart(2,'0'),el=document.getElementById('by-'+mk+'-'+k);if(el&&!el.disabled){var v=fn(mk,k,parseFloat(el.value)||0);if(v!=null)el.value=v?Math.round(v):''}}});hmBudRecalc()}
+function hmBudCopyPrev(){var any=false;hmBudFill(function(mk,k){var p=getMDRaw(S.pid,(+mk.slice(0,4)-1)+mk.slice(4));var v=p&&p.b&&p.b[k];if(v)any=true;return v||null});toast(any?'Skopiowano budżet z '+(hmBudYear()-1)+' — sprawdź i zapisz':'Brak budżetu w '+(hmBudYear()-1),any?'ok':'er')}
+function hmBudPct(){var p=parseFloat((document.getElementById('bud-pct')||{}).value);if(!isFinite(p)){toast('Wpisz procent, np. 5 albo -3','er');return}hmBudFill(function(mk,k,v){return v?v*(1+p/100):null});toast('Zmieniono o '+p+'% — sprawdź i zapisz','ok')}
+function hmBudFromPlan(){var ab=getAnnualBudget(S.pid,String(hmBudYear()))||{},any=false;hmBudFill(function(mk,k){var v=ab[mk]&&ab[mk][k];if(v)any=true;return v||null});toast(any?'Wczytano wartości z Planu — sprawdź i zapisz':'Plan na '+hmBudYear()+' jest pusty',any?'ok':'er')}
+
+(function(){
+  var _rb=renderBudget;
+  renderBudget=function(){
+    var el=document.getElementById('v-budget');if(!el)return;
+    if(S._budTab==='plan'){_rb.apply(this,arguments);el.insertAdjacentHTML('afterbegin','<p class="hs-tip">Plan służy do przygotowania budżetu (np. na kolejny rok). Zatwierdzone wartości przenosisz przyciskiem „Przenieś do miesięcy” albo w zakładce Budżet roczny przyciskiem „Wczytaj z Planu”.</p>');return}
+    if(!S.pid||!S.outlets.length){_rb.apply(this,arguments);return}
+    el.innerHTML=hmBudYearHTML();
+  };
+  // „Wyczyść” w Wprowadź dane czyści tylko wyniki (budżet jest w zakładce Budżet)
+  clearData=function(){S.outlets.forEach(function(o){var ai=document.getElementById('a-'+okey(o.name));if(ai)ai.value=''});recalc()};
+  cpyBudget=function(){hmBudTab('year')};
+})();
+
+/* HM:END budget.js */
 if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init)}else{init()}
 </script>
 </body>
