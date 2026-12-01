@@ -1832,6 +1832,8 @@ body.c-ui .s-sel label,
 body.c-ui .sr-sect,
 body.c-ui .wxins-summary-lbl,
 body.c-ui thead th{text-transform:none!important;letter-spacing:.005em!important}
+/* v4.4.1: stary pasek dolny i nagłówek niewidoczne, zanim powstanie nowa nawigacja */
+body:not(.c-ui) #bottom-nav,body:not(.c-ui) #topbar{visibility:hidden}
 
 /* HM:END theme.css */
 /* HM:BEGIN icons.css */
@@ -5608,7 +5610,7 @@ function fsWrite(ref,data){
 /* ═══════════════════════════════════════════
    WERSJA APLIKACJI I CHANGELOG
 ═══════════════════════════════════════════ */
-var APP_VERSION='4.4.0';
+var APP_VERSION='4.4.1';
 var APP_BUILD_DATE='2026-12-01';
 
 // Numeracja wersji (semver uproszczony): MAJOR.MINOR.PATCH
@@ -5617,6 +5619,7 @@ var APP_BUILD_DATE='2026-12-01';
 // Najnowsza wersja na górze. Każda kolejna aktualizacja aplikacji
 // powinna dopisać tu nowy wpis oraz podnieść APP_VERSION powyżej.
 var CHANGELOG=[
+  {v:'4.4.1',date:'2026-12-01',changes:['Przy otwieraniu aplikacji nie miga już na chwilę stary wygląd (dolny pasek i nagłówek) — nowa nawigacja powstaje od razu']},
   {v:'4.4.0',date:'2026-12-01',changes:[
     'Raporty PDF z komentarzem zarządczym: AI pisze 4–6 zdań na podstawie danych (Raport zarządu, Raport generalny), możesz je poprawić przed wygenerowaniem — komentarz trafia na ostatnią stronę',
     'E-mail z podsumowaniem pisany przez AI: wersja dla zarządu, dla zespołu albo po angielsku dla właściciela',
@@ -21168,6 +21171,8 @@ function hmBriefTl(oid,wx){tlSet(function(v){v.collapsed=false;v.outlets=[oid];v
 })();
 /* ── Ustawienia → Wygląd (w zakładce Obiekty) ── */
 (function(){var _rp=renderProperties;renderProperties=function(){_rp.apply(this,arguments);var el=document.getElementById('v-properties');if(el)el.insertAdjacentHTML('beforeend','<div class="card" style="margin-top:16px"><div class="fsect">Wygląd</div><div id="hm-ap-inline">'+hmAppearanceHTML()+'</div></div>')}})();
+/* Nowa nawigacja od razu przy starcie (bez mignięcia starego paska przed wczytaniem danych) — v4.4.1 */
+try{hmBuildNav();hmSyncNav()}catch(e){console.warn('hm nav boot',e)}
 
 /* HM:END theme.js */
 /* HM:BEGIN icons.js */
