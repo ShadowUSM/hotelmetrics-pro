@@ -1851,6 +1851,21 @@ body.c-ui .tl-fb.on .tl-fi{background:var(--acc)!important;color:var(--bg)!impor
 .cal-d.has-note::before{content:''!important;display:inline-block;width:9px;height:9px;vertical-align:-.2em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.9%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M5%204h10l4%204v12H5z%27/%3E%3Cpath%20d%3D%27M8.5%2011h7M8.5%2014.5h7%27/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.9%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M5%204h10l4%204v12H5z%27/%3E%3Cpath%20d%3D%27M8.5%2011h7M8.5%2014.5h7%27/%3E%3C/svg%3E") center/contain no-repeat;position:absolute;top:2px;right:2px}
 
 /* HM:END icons.css */
+/* HM:BEGIN off.css */
+/* ═══ OUTLETY ODŁĄCZONE W MIESIĄCU (v4.2.0) ═══ */
+.hm-off-wrap{margin:0 0 16px}
+.hm-off{background:var(--sur);border:1px solid var(--brd);border-left:4px solid var(--warn);border-radius:16px;padding:4px 16px;margin-bottom:10px}
+.hm-off.hm-off-on{border-left-color:var(--tx3)}
+.hm-off-row{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 0}
+.hm-off-row+.hm-off-row{border-top:1px solid var(--brd)}
+.hm-off-t{flex:1;min-width:240px}
+.hm-off-t b{display:block;font-size:.88rem;color:var(--tx)}
+.hm-off-t span{display:block;font-size:.78rem;color:var(--tx2);margin-top:2px;line-height:1.45}
+.hm-off-a{display:flex;gap:8px;flex-wrap:wrap}
+.hm-off-row-x input:disabled{opacity:.55;text-decoration:line-through}
+.hm-off-chip{margin-left:8px;font:inherit;font-size:.7rem;padding:3px 9px;border-radius:10px;border:1px dashed var(--brd2);background:var(--sur2);color:var(--tx2);cursor:pointer;white-space:nowrap}
+
+/* HM:END off.css */
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
@@ -5495,7 +5510,7 @@ function fsWrite(ref,data){
 /* ═══════════════════════════════════════════
    WERSJA APLIKACJI I CHANGELOG
 ═══════════════════════════════════════════ */
-var APP_VERSION='4.1.0';
+var APP_VERSION='4.2.0';
 var APP_BUILD_DATE='2026-12-01';
 
 // Numeracja wersji (semver uproszczony): MAJOR.MINOR.PATCH
@@ -5504,6 +5519,13 @@ var APP_BUILD_DATE='2026-12-01';
 // Najnowsza wersja na górze. Każda kolejna aktualizacja aplikacji
 // powinna dopisać tu nowy wpis oraz podnieść APP_VERSION powyżej.
 var CHANGELOG=[
+  {v:'4.2.0',date:'2026-12-01',changes:[
+    'Odłączanie outletu zapisuje się osobno dla każdego miesiąca (np. sezonowy Beach Bar) i synchronizuje z zespołem',
+    'Odłączony outlet nie jest uwzględniany w tym miesiącu w żadnych sumach, statystykach, porównaniach, raportach, Osi czasu ani w Asystencie — inne miesiące bez zmian',
+    'Kompletność danych i Wprowadź dane nie pokazują odłączonego punktu jako braku; jego pola są oznaczone „odłączony · przywróć”',
+    'Propozycja odłączenia, gdy utarg punktu wynosi 0 przez co najmniej połowę dni miesiąca — przyciski „Odłącz w tym miesiącu” albo „Uwzględniaj”',
+    'Zapisane liczby odłączonego punktu nie są kasowane — po przywróceniu wracają do statystyk'
+  ]},
   {v:'4.1.0',date:'2026-12-01',changes:[
     'Kolorowe ikony (emoji) zastąpione jednokolorowymi ikonami liniowymi w jednym stylu — przyjmują kolor tekstu i wybranego tematu',
     'Dotyczy całej aplikacji: menu, zakładki, karty, tabele, okna, podpowiedzi, Oś czasu i Asystent; kolorowe kropki statusu korzystają z kolorów tematu',
@@ -21202,6 +21224,164 @@ function hmIconize(root){
 })();
 
 /* HM:END icons.js */
+/* HM:BEGIN off.js */
+/* ═══════════════════════════════════════════
+   OUTLETY ODŁĄCZONE W DANYM MIESIĄCU (v4.2.0)
+   Odłączenie zapisuje się osobno dla każdego miesiąca w dokumencie obiektu
+   (prop.offMonths = {'RRRR-MM':[okey…]}) — synchronizuje się z chmurą i zespołem.
+   Dane odłączonego punktu są ukrywane PRZY ODCZYCIE (getMD/getDailyData/getAll…),
+   więc nie trafiają do żadnych sum, statystyk, raportów, Osi czasu ani Asystenta.
+   Zapisane liczby nie są kasowane — po przywróceniu punktu wracają.
+   Propozycja odłączenia: utarg 0 przez co najmniej połowę dni miesiąca.
+═══════════════════════════════════════════ */
+function hmProp(pid){return (S.props||getProps()||[]).find(function(p){return p.id===(pid||S.pid)})||null}
+function hmOff(month,pid){var p=hmProp(pid);var m=p&&p.offMonths&&p.offMonths[month];return Array.isArray(m)?m.slice():[]}
+function hmIsOff(key,month,pid){return hmOff(month,pid).indexOf(key)>=0}
+function hmOnOutlets(month){return S.outlets.filter(function(o){return !hmIsOff(okey(o.name),month||S.month)})}
+function hmOutletOnById(id,month){var o=S.outlets.find(function(x){return x.id===id});return !o||!hmIsOff(okey(o.name),month||S.month)}
+function hmSyncExcluded(){if(!S.excludedOutlets)return;S.excludedOutlets.clear();hmOff(S.month).forEach(function(k){S.excludedOutlets.add(k)})}
+function hmSetOff(month,key,off){
+  var p=hmProp();if(!p)return;
+  if(!canEdit()){toast('Brak uprawnień do edycji (rola: Podgląd)','er');return}
+  p.offMonths=Object.assign({},p.offMonths||{});var list=(p.offMonths[month]||[]).filter(function(k){return k!==key});
+  if(off)list.push(key);
+  if(list.length)p.offMonths[month]=list;else delete p.offMonths[month];
+  savePropItem(p);S.props=getProps();
+  S._tlVer=(S._tlVer||0)+1;if(typeof empCacheClear==='function')empCacheClear();
+  var o=S.outlets.find(function(x){return okey(x.name)===key});
+  try{logAudit(S.pid,'outlet_off',(off?'Odłączono':'Przywrócono')+' outlet '+(o?o.name:key)+' w miesiącu '+mLabel(month))}catch(e){}
+  hmSyncExcluded();
+  toast((o?o.name:key)+(off?' odłączony':' przywrócony')+' — '+mLabelFull(month),'ok');
+  renderCur();
+}
+function hmDismissOffSuggestion(month,key){
+  var p=hmProp();if(!p)return;p.offDismissed=Object.assign({},p.offDismissed||{});var l=p.offDismissed[month]||[];if(l.indexOf(key)<0)l.push(key);p.offDismissed[month]=l;savePropItem(p);S.props=getProps();renderCur();
+}
+// Dotychczasowe „pole wyboru” na karcie outletu — teraz zapisuje odłączenie dla wybranego miesiąca
+toggleOutletActive=function(key){hmSetOff(S.month,key,!hmIsOff(key,S.month))};
+
+/* ── Filtrowanie przy odczycie ── */
+function hmFilterMD(md,month,pid){
+  var off=hmOff(month,pid);if(!md||!off.length)return md;
+  var c=Object.assign({},md);['a','b'].forEach(function(f){if(c[f]){c[f]=Object.assign({},c[f]);off.forEach(function(k){delete c[f][k]})}});
+  c._off=off;return c;
+}
+function hmFilterDD(dd,month,pid){
+  var off=hmOff(month,pid);if(!dd||!dd.days||!off.length)return dd;
+  var c=Object.assign({},dd),days={};
+  Object.keys(dd.days).forEach(function(d){var v=Object.assign({},dd.days[d]);off.forEach(function(k){delete v[k]});days[d]=v});
+  c.days=days;c._off=off;return c;
+}
+var getMDRaw=getMD,getDailyDataRaw=getDailyData;
+(function(){
+  var _md=getMD,_dd=getDailyData,_amd=getAllMD,_add=getAllDailyData;
+  getMD=function(pid,month){return hmFilterMD(_md(pid,month),month,pid)};
+  getDailyData=function(pid,month){return hmFilterDD(_dd(pid,month),month,pid)};
+  getAllMD=function(pid){var r=_amd(pid),o={};Object.keys(r).forEach(function(m){o[m]=hmFilterMD(r[m],m,pid)});return o};
+  getAllDailyData=function(pid){var r=_add(pid),o={};Object.keys(r).forEach(function(m){o[m]=hmFilterDD(r[m],m,pid)});return o};
+  // Zapis: wartości odłączonych outletów są przywracane z pamięci, żeby nie zginęły przy zapisie przefiltrowanych danych
+  var _ls=lsSet;
+  lsSet=function(k,v){
+    var m=/-(md|daily)-(.+)-(\d{4}-\d{2})$/.exec(String(k));
+    if(m&&v&&typeof v==='object'){
+      var pid=m[2],month=m[3],off=hmOff(month,pid);
+      if(off.length){var raw=null;try{raw=JSON.parse(localStorage.getItem(k)||'null')}catch(e){}
+        if(raw){
+          if(m[1]==='md'){['a','b'].forEach(function(f){if(raw[f]){v[f]=v[f]||{};off.forEach(function(x){if(raw[f][x]!=null&&v[f][x]==null)v[f][x]=raw[f][x]})}})}
+          else if(raw.days){v.days=v.days||{};Object.keys(raw.days).forEach(function(d){off.forEach(function(x){if(raw.days[d][x]!=null){v.days[d]=v.days[d]||{};if(v.days[d][x]==null)v.days[d][x]=raw.days[d][x]}})})}
+        }}
+      delete v._off;
+    }
+    return _ls.apply(this,arguments);
+  };
+})();
+
+/* ── Kompletność danych: odłączone punkty nie są brakami ── */
+(function(){
+  var _ga=getAllMenuEngKeys,_ge=getAllEmployeeSalesKeys;
+  window.hmKeysOn=function(list){return list.filter(function(k){return hmOutletOnById(k.outletId,k.month)})};
+  var _dci=deCompleteItems;
+  deCompleteItems=function(){
+    var saved=S.outlets;S.outlets=hmOnOutlets(S.month);
+    var gm=getAllMenuEngKeys,ge=getAllEmployeeSalesKeys;
+    getAllMenuEngKeys=function(pid){return hmKeysOn(_ga(pid))};getAllEmployeeSalesKeys=function(pid){return hmKeysOn(_ge(pid))};
+    try{return _dci.apply(this,arguments)}finally{S.outlets=saved;getAllMenuEngKeys=gm;getAllEmployeeSalesKeys=ge}
+  };
+  var _dcr=dataCompletenessRows;
+  dataCompletenessRows=function(pid,back){
+    var rows=_dcr.apply(this,arguments);
+    rows.forEach(function(r){var on=S.outlets.filter(function(o){return !hmIsOff(okey(o.name),r.month,pid)});r.outletCount=on.length;
+      r.meng=hmKeysOn(_ga(pid)).filter(function(k){return k.month===r.month}).length;r.emp=hmKeysOn(_ge(pid)).filter(function(k){return k.month===r.month}).length});
+    return rows;
+  };
+})();
+
+/* ── Propozycje odłączenia: utarg 0 przez ≥ połowę dni miesiąca ── */
+function hmOffSuggestions(month){
+  month=month||S.month;var p=hmProp();if(!p||!S.outlets.length)return [];
+  var dim0=dim(month),raw=getDailyDataRaw(S.pid,month)||{},days=raw.days||{},dismissed=(p.offDismissed&&p.offDismissed[month])||[];
+  var dataDays=Object.keys(days).filter(function(d){return Object.keys(days[d]||{}).some(function(k){return +days[d][k]>0})});
+  var out=[];
+  S.outlets.forEach(function(o){
+    var k=okey(o.name);if(hmIsOff(k,month)||dismissed.indexOf(k)>=0)return;
+    if(dataDays.length){
+      var zero=dataDays.filter(function(d){return !(+days[d][k]>0)}).length;
+      if(zero>=Math.ceil(dim0/2))out.push({o:o,k:k,zero:zero,of:dataDays.length,src:'dzienne'});
+    } else {
+      var md=getMDRaw(S.pid,month);
+      if(md&&md.a&&Object.keys(md.a).some(function(x){return md.a[x]>0})&&!(+md.a[k]>0)&&(md.dr||0)>=Math.ceil(dim0/2))out.push({o:o,k:k,zero:md.dr,of:md.dr,src:'miesięczne'});
+    }
+  });
+  return out;
+}
+function hmOffBannerHTML(){
+  var sug=hmOffSuggestions(),off=hmOff(S.month),mn=mLabelFull(S.month).toLowerCase(),h='';
+  if(sug.length&&canEdit()){
+    h+='<div class="hm-off" role="region" aria-label="Propozycje odłączenia outletów">';
+    sug.forEach(function(s){
+      h+='<div class="hm-off-row"><div class="hm-off-t"><b>'+esc(s.o.name)+': brak sprzedaży przez '+s.zero+' z '+s.of+' dni ('+mn+')</b><span>Odłączony punkt nie będzie liczony w żadnych statystykach ani raportach za ten miesiąc i nie będzie pokazywany jako brak danych. Zapisane liczby zostają.</span></div><div class="hm-off-a"><button class="btn btn-p btn-sm" onclick="hmSetOff(S.month,\''+s.k+'\',true)">Odłącz w tym miesiącu</button><button class="btn btn-s btn-sm" onclick="hmDismissOffSuggestion(S.month,\''+s.k+'\')">Uwzględniaj</button></div></div>';
+    });
+    h+='</div>';
+  }
+  if(off.length){
+    var names=off.map(function(k){var o=S.outlets.find(function(x){return okey(x.name)===k});return o?o.name:k});
+    h+='<div class="hm-off hm-off-on"><div class="hm-off-row"><div class="hm-off-t"><b>Odłączone w miesiącu '+esc(mLabelFull(S.month))+': '+esc(names.join(', '))+'</b><span>Nie są uwzględniane w statystykach i raportach tego miesiąca.</span></div><div class="hm-off-a">'+(canEdit()?off.map(function(k,i){return '<button class="btn btn-s btn-sm" onclick="hmSetOff(S.month,\''+k+'\',false)">Przywróć '+esc(names[i])+'</button>'}).join(''):'')+'</div></div></div>';
+  }
+  return h;
+}
+/* ── Formularze: odłączone punkty oznaczone i zablokowane ── */
+function hmMarkOffInputs(root){
+  var off=hmOff(S.month);if(!root||!off.length)return;
+  var md=getMDRaw(S.pid,S.month)||{},dd=getDailyDataRaw(S.pid,S.month)||{};
+  off.forEach(function(k){
+    var o=S.outlets.find(function(x){return okey(x.name)===k}),name=o?o.name:k;
+    ['b-','a-','p-','goal-','dd-','dp-daily-','wip-'].forEach(function(pre){
+      var el=root.querySelector('#'+CSS.escape(pre+k));if(!el)return;
+      if(pre==='a-'&&md.a&&md.a[k]!=null)el.value=md.a[k];
+      if(pre==='b-'&&md.b&&md.b[k]!=null)el.value=md.b[k];
+      el.disabled=true;el.title=name+' — odłączony w tym miesiącu';
+      var row=el.closest('tr')||el.closest('.fg')||el.parentElement;
+      if(row&&!row.classList.contains('hm-off-row-x')){row.classList.add('hm-off-row-x');
+        var lab=document.createElement('button');lab.type='button';lab.className='hm-off-chip';lab.textContent='odłączony · przywróć';lab.title='Przywróć '+name+' w tym miesiącu';lab.onclick=function(){hmSetOff(S.month,k,false)};
+        var cell=row.querySelector('td')||row;cell.appendChild(lab);}
+    });
+  });
+}
+(function(){
+  var _rc=renderCur;
+  renderCur=function(){hmSyncExcluded();var r=_rc.apply(this,arguments);
+    try{
+      ['v-dashboard','v-data'].forEach(function(id){var el=document.getElementById(id);if(!el||el.style.display==='none')return;var old=el.querySelector('.hm-off-wrap');if(old)old.remove();var html=hmOffBannerHTML();if(!html)return;var w=document.createElement('div');w.className='hm-off-wrap';w.innerHTML=html;
+        if(id==='v-dashboard'){var b=el.querySelector('.c-brief')||document.getElementById('tl-root');if(b)b.after(w);else el.prepend(w)}else el.prepend(w)});
+      hmMarkOffInputs(document.getElementById('v-data'));hmMarkOffInputs(document.getElementById('v-analytics'));
+    }catch(e){console.warn('off',e)}
+    return r};
+  var _om=onMonthChange;onMonthChange=function(){var r=_om.apply(this,arguments);hmSyncExcluded();return r};
+  // Zmiana obiektu nie może zerować odłączeń (dawniej czyszczone w pamięci)
+  var _sp=onPropChange;onPropChange=function(){var r=_sp.apply(this,arguments);hmSyncExcluded();renderCur();return r};
+})();
+
+/* HM:END off.js */
 if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init)}else{init()}
 </script>
 </body>
