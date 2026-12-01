@@ -1514,7 +1514,7 @@ span.ct-tr-name{cursor:default;font-weight:400}
 .tl-axmid{color:var(--tx2)}
 .tl-ev{position:relative;height:26px;margin:4px 46px 2px}
 .tl-mk{position:absolute;top:2px;width:22px;height:22px;margin-left:-11px;border-radius:50%;border:0;font-size:.7rem;line-height:22px;padding:0;cursor:pointer;color:#fff;animation:tlPop .5s cubic-bezier(.3,1.6,.5,1) both;z-index:2}
-.tl-mk-rec{background:#C9A227}.tl-mk-ano{background:#D6457A}.tl-mk-hol{background:#3B7DDD}.tl-mk-note{background:#7D8794}.tl-mk-ct{background:var(--acc)}
+.tl-mk-rec{background:#C9A227}.tl-mk-ano{background:#D6457A}.tl-mk-hol{background:#3B7DDD}.tl-mk-note{background:#7D8794}.tl-mk-ct{background:var(--acc)}.tl-mk-evt{background:#2E9E8F}
 .tl-mkline{position:absolute;top:0;bottom:0;border-left:1px dashed var(--brd2);pointer-events:none}
 .tl-ponly{display:none!important}
 .tl-plot{position:relative;height:360px;margin:0 46px;user-select:none;-webkit-user-select:none}
@@ -1887,6 +1887,83 @@ body.c-ui .tl-fb.on .tl-fi{background:var(--acc)!important;color:var(--bg)!impor
 .b-ro{font-size:.8rem;color:var(--tx2)}
 
 /* HM:END budget.css */
+/* HM:BEGIN ai-x.css */
+/* ═══ ASYSTENT AI — dodatkowe zastosowania (v4.4.0) ═══ */
+.aix-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-bottom:16px}
+.aix-card{padding:16px;margin-bottom:16px}
+.aix-grid .aix-card{margin-bottom:0}
+.aix-h{display:flex;gap:12px;align-items:flex-start;margin-bottom:10px}
+.aix-h b{display:block;font-size:.92rem;margin-bottom:2px}
+.aix-h p{margin:0;font-size:.78rem;line-height:1.45;color:var(--tx2)}
+.aix-mark{flex-shrink:0;width:28px;height:28px;border-radius:9px;background:rgba(var(--acc-rgb),.14);color:var(--acc);display:inline-grid;place-items:center;font-size:.9rem}
+.aix-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.aix-row label{font-size:.78rem;color:var(--tx2)}
+.aix-row .fi{width:auto;min-width:140px;flex:1;max-width:260px;height:40px}
+.aix-row .btn{min-height:40px}
+.aix-card .fg{margin:6px 0 0}
+.aix-card textarea.fi{min-height:64px;resize:vertical}
+.aix-out:empty{display:none}
+.aix-out{margin-top:12px}
+.aix-res{background:var(--sur2);border-radius:12px;padding:12px 14px;font-size:.84rem;line-height:1.55;overflow-wrap:anywhere}
+.aix-note{margin:8px 0 0;font-size:.72rem;color:var(--tx2)}
+.aix-err{margin:0;font-size:.8rem;color:var(--warn)}
+.aix-acts{display:flex;gap:8px;margin-top:8px}
+.aix-acts:empty{display:none}
+.aix-busy{display:flex;align-items:center;gap:4px;font-size:.78rem;color:var(--tx2);padding:6px 0}
+.aix-busy i{width:6px;height:6px;border-radius:50%;background:var(--acc);animation:aiDot 1s infinite}
+.aix-busy i:nth-child(2){animation-delay:.15s}.aix-busy i:nth-child(3){animation-delay:.3s;margin-right:6px}
+
+/* Briefing: komentarz dnia i wydarzenia z notatek */
+.c-ai{margin:4px 0 14px}
+.c-ai:empty{display:none}
+.c-ai-txt{display:flex;gap:10px;align-items:flex-start;background:rgba(var(--acc-rgb),.07);border:1px solid rgba(var(--acc-rgb),.22);border-radius:14px;padding:12px 14px}
+.c-ai-txt p{margin:0;font-size:.88rem;line-height:1.55}
+.c-ai .btn-g{margin-top:6px;font-size:.72rem;color:var(--tx2);background:none;border:0;padding:4px 2px;min-height:32px;cursor:pointer}
+.aix-evcard{margin-top:16px}
+.aix-ev{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.aix-ev li{font-size:.82rem;line-height:1.45;padding:8px 10px;background:var(--sur2);border-radius:10px}
+.aix-ev small{color:var(--tx2)}
+.aix-tag{display:inline-block;font-size:.68rem;font-weight:600;padding:1px 7px;border-radius:6px;background:rgba(var(--acc-rgb),.14);color:var(--acc);margin:0 4px}
+
+/* „Dlaczego?” */
+.aix-why{height:28px;padding:0 9px;border-radius:8px;border:1px solid rgba(var(--acc-rgb),.45);background:none;color:var(--acc);font:inherit;font-size:.7rem;font-weight:600;cursor:pointer;margin-right:6px;white-space:nowrap}
+.aix-why:hover{background:rgba(var(--acc-rgb),.1)}
+.alert .aix-why{margin-left:auto;flex-shrink:0}
+.aix-why:focus-visible,.aix-card :focus-visible,.aix-repbar :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+
+/* Nietypowa wartość */
+.aix-anom{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+.aix-anom-row{display:flex;gap:10px;align-items:flex-start;background:var(--sur2);border-radius:12px;padding:10px 12px}
+.aix-anom-row b{font-size:.84rem}
+.aix-anom-row p{margin:4px 0 8px;font-size:.78rem;color:var(--tx2);line-height:1.45}
+
+/* E-mail */
+.aix-mail{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--sur2);border-radius:12px;padding:10px 12px;margin-bottom:12px}
+.aix-mail label{font-size:.8rem}
+.aix-mail .fi{width:auto;height:38px;min-width:170px}
+.aix-mail-st{font-size:.74rem;color:var(--tx2);flex-basis:100%}
+.aix-mail-st:empty{display:none}
+
+/* Raporty */
+.aix-repbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:rgba(var(--acc-rgb),.07);border:1px solid rgba(var(--acc-rgb),.22);border-radius:14px;padding:10px 12px;margin-bottom:14px;font-size:.82rem}
+.aix-repbar>span:nth-child(2){margin-right:4px;font-weight:600}
+#aic-text{min-height:180px;resize:vertical;line-height:1.55}
+
+/* Wyszukiwarka */
+.sr-item.aix-sr{background:rgba(var(--acc-rgb),.08)}
+.sr-item.aix-sr .sr-ico{color:var(--acc)}
+
+/* Mikrofon */
+.ai-send.ai-mic{background:var(--sur2);color:var(--tx);border:1px solid var(--brd)}
+.ai-send.ai-mic.on{background:var(--red);color:#fff;border-color:var(--red);animation:aixPulse 1.2s infinite}
+@keyframes aixPulse{0%,100%{box-shadow:0 0 0 0 rgba(214,69,122,.45)}50%{box-shadow:0 0 0 6px rgba(214,69,122,0)}}
+
+/* Plan: nagłówek z rokiem */
+.bud-head + .aix-grid{margin-top:4px}
+@media (prefers-reduced-motion:reduce){.aix-busy i,.ai-send.ai-mic.on{animation:none}}
+@media (max-width:600px){.aix-grid{grid-template-columns:1fr}.aix-row .fi{max-width:none}}
+
+/* HM:END ai-x.css */
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
@@ -5531,7 +5608,7 @@ function fsWrite(ref,data){
 /* ═══════════════════════════════════════════
    WERSJA APLIKACJI I CHANGELOG
 ═══════════════════════════════════════════ */
-var APP_VERSION='4.3.0';
+var APP_VERSION='4.4.0';
 var APP_BUILD_DATE='2026-12-01';
 
 // Numeracja wersji (semver uproszczony): MAJOR.MINOR.PATCH
@@ -5540,6 +5617,21 @@ var APP_BUILD_DATE='2026-12-01';
 // Najnowsza wersja na górze. Każda kolejna aktualizacja aplikacji
 // powinna dopisać tu nowy wpis oraz podnieść APP_VERSION powyżej.
 var CHANGELOG=[
+  {v:'4.4.0',date:'2026-12-01',changes:[
+    'Raporty PDF z komentarzem zarządczym: AI pisze 4–6 zdań na podstawie danych (Raport zarządu, Raport generalny), możesz je poprawić przed wygenerowaniem — komentarz trafia na ostatnią stronę',
+    'E-mail z podsumowaniem pisany przez AI: wersja dla zarządu, dla zespołu albo po angielsku dla właściciela',
+    'Briefing: komentarz dnia pisany przez AI (raz dziennie, z pamięci podręcznej; odświeżany po zmianie danych)',
+    'Przycisk „Dlaczego?” przy outletach, alertach i kartach briefingu — Asystent sprawdza sprzedaż, pogodę, zdarzenia, notatki, pracowników i menu',
+    'Nietypowa wartość przy zapisie: AI ocenia, czy to pomyłka, i proponuje „Popraw na…” (tylko spośród wartości wyliczonych przez aplikację)',
+    'Wydarzenia miesiąca z notatek: AI porządkuje notatki dnia, outletów i komentarz miesiąca w listę wydarzeń — widoczne na Osi czasu (znacznik ◆)',
+    'Sprzedaż → Menu: rekomendacje do karty menu na podstawie Menu Engineering (promuj, zmień cenę, obniż koszt porcji, do przeglądu)',
+    'Pracownicy: pomysły na konkursy sprzedażowe oraz informacja zwrotna dla pracownika (tylko manager; do modelu trafia kod, nie imię)',
+    'Konkursy → post: przycisk „Napisz post z AI”',
+    'Budżet → Plan: przełącznik roku (domyślnie kolejny rok) i szkic budżetu z AI — model dobiera % zmiany i miesiące zamknięcia, kwoty liczy aplikacja',
+    'Budżet → Plan: „Co jeśli?” — scenariusz zwykłym językiem przeliczany nowym narzędziem Asystenta',
+    'Asystent: pytania głosem (mikrofon w oknie czatu)',
+    'Wyszukiwarka (Ctrl+K): pytania zadane zdaniem mają pozycję „Zapytaj asystenta”'
+  ]},
   {v:'4.3.0',date:'2026-12-01',changes:[
     'Sekcja „Plan” nazywa się teraz „Budżet” i ma dwie zakładki: „Budżet roczny” oraz „Plan”',
     'Budżet roczny: tabela 12 miesięcy × outlety z zatwierdzonym budżetem — to z niej program bierze budżet do Dashboardu, prognoz, alertów, porównań, raportów i Asystenta; obok wykonanie miesiąca i % realizacji',
@@ -20254,10 +20346,10 @@ function tlMsgsHTML(M){
   var closed=S._tlClosedMsgs||{};
   return M.msgs.filter(function(m){return !closed[m]}).map(function(m){return '<div class="tl-msg" role="status"><span>'+tlEsc(m)+'</span><button aria-label="Zamknij komunikat" onclick="(S._tlClosedMsgs=S._tlClosedMsgs||{})['+JSON.stringify(m).replace(/"/g,'&quot;')+']=1;this.parentNode.remove()">✕</button></div>'}).join('');
 }
-var TL_EVI={record:['★','rec'],anomaly:['!','ano'],holiday:['⚑','hol'],note:['✎','note'],contest:['🏅','ct']};
+var TL_EVI={record:['★','rec'],anomaly:['!','ano'],holiday:['⚑','hol'],note:['✎','note'],contest:['🏅','ct'],event:['◆','evt']};
 function tlEventsHTML(M){
   if(!M.view.layers.events||M.scale==='L')return '';
-  var h='';M.events.forEach(function(ev,i){if(!ev.length)return;var pr=['record','anomaly','holiday','contest','note'],top=pr.find(function(t){return ev.some(function(e){return e.type===t})});var ic=TL_EVI[top];
+  var h='';M.events.forEach(function(ev,i){if(!ev.length)return;var pr=['record','anomaly','event','holiday','contest','note'],top=pr.find(function(t){return ev.some(function(e){return e.type===t})});var ic=TL_EVI[top];
     h+='<button class="tl-mk tl-mk-'+ic[1]+'" style="left:'+((i+.5)/M.n*100)+'%;animation-delay:'+(i*0.05%1.2).toFixed(2)+'s" aria-label="'+tlEsc(ev.map(function(e){return e.text}).join('; '))+'" onmouseenter="tlCursor('+i+')" onclick="tlCursor('+i+')">'+ic[0]+'</button>';
 });
   return h;
@@ -21182,6 +21274,7 @@ var HM_IC={
   person:'<circle cx="12" cy="4.5" r="2"/><path d="M8 21v-7.5L6.5 13V8.5h11V13L16 13.5V21M12 13.5V21"/>',
   scissors:'<circle cx="6.5" cy="7" r="2.5"/><circle cx="6.5" cy="17" r="2.5"/><path d="M8.6 8.5 20 17M8.6 15.5 20 7"/>',
   palette:'<path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.4 0 1.8-1 1.2-2-.7-1.2 0-2.5 1.4-2.5H17a3.5 3.5 0 0 0 3.5-3.5c0-5-3.8-9-8.5-9z"/><circle cx="7.8" cy="11" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="8" r="1"/>',
+  mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/>',
   sparkle:'<path d="M11 3.5l1.7 4.8L17.5 10l-4.8 1.7L11 16.5l-1.7-4.8L4.5 10l4.8-1.7zM18.5 15l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/>',
   muscle:'<path d="M4.5 16.5c0-6 3-10.5 6-11.5l1.5 2.5-2 1.5 1 2c2.5-1.5 6-1 7.5 1.5 2 3.5-1 7-5 7H7z"/>',
   table:'<rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 4.5v15"/>',
@@ -21190,7 +21283,7 @@ var HM_IC={
 function hmNumIco(n){return '<circle cx="12" cy="13" r="6.5"/><path d="M8.5 7 6.5 2.5M15.5 7l2-4.5"/><text x="12" y="16.2" text-anchor="middle" font-size="8.5" font-weight="700" fill="currentColor" stroke="none" font-family="system-ui,sans-serif">'+n+'</text>'}
 var HM_EMOJI={
   '📅':'cal','📆':'cald','🗓':'cald','⚠':'alert','📄':'file','📃':'file','💾':'save','📊':'chart','📥':'inbox','📝':'note','🗒':'note','🏆':'trophy','📋':'clip','📈':'trend','📉':'trendd','🍽':'dish','🍴':'dish','🏅':'medal','🎖':'award','📍':'pin','✅':'checkc','✔':'check','☑':'checkc','🗑':'trash','⏳':'hour','⌛':'hour','👤':'user','👥':'users','🔁':'repeat','🔄':'refresh','♻':'recycle','🎯':'target','🌧':'rain','🌦':'sunrain','🌤':'sunc','⛅':'sunc','🌥':'sunc','☀':'sun','🌞':'sun','☁':'cloud','🌫':'fog','🌨':'snow','❄':'snow','⛈':'storm','🌩':'storm','💨':'wind','🌡':'thermo','🏨':'hotel','🏢':'hotel','🧾':'receipt','➕':'plus','⭐':'star','🌟':'star','✏':'pencil','✍':'sign','🖊':'pencil','⚙':'gear','📌':'pushpin','📣':'mega','📢':'mega','🎉':'party','🎊':'party','🎆':'sparkle','🎁':'gift','⚡':'zap','🔮':'wand','🧭':'compass','📤':'upload','🗺':'map','ℹ':'info','📂':'folder','📁':'folder','👑':'crown','📦':'box','📑':'table','🗂':'folder','🏁':'flag','🚩':'flag','📖':'book','📘':'book','📚':'book','🎓':'grad','🔀':'shuffle','🏪':'store','🔍':'search','🔎':'search','🔒':'lock','🔓':'unlock','💡':'bulb','🚀':'rocket','❌':'xc','🖥':'monitor','💻':'monitor','🖼':'image','✉':'mail','📧':'mail','📨':'mail','📜':'scroll','🌊':'waves','👁':'eye','👀':'eye','🍸':'cocktail','🍹':'cocktail','🍷':'wine','🥂':'wine','💸':'cash','💰':'coins','💵':'cash','💶':'cash','💳':'card','🔗':'link','🖨':'printer','📺':'tv','💪':'muscle','🙂':'smile','😊':'smile','🙃':'smile','🙌':'party','➖':'minus','🏠':'home','📱':'phone','📲':'phone','📭':'inbox','🧠':'sparkle','🔔':'bell','🥧':'pie','🪙':'coins','⏪':'rewind','📷':'camera','📸':'camera','⚖':'scale','🕒':'clock','⏰':'clock','⏱':'clock','🎲':'dice','🛏':'bed','🧍':'person','✂':'scissors','🎨':'palette','✨':'sparkle','🍾':'wine','☕':'cocktail','🍺':'cocktail','🚫':'xc','⛶':'monitor',
-  '🥇':'#1','🥈':'#2','🥉':'#3','🔴':'dot:red','🟡':'dot:warn','🟢':'dot:grn','🟠':'dot:warn','🔵':'dot:acc','🟣':'dot:acc','🟤':'dot:tx3','⚫':'dot:tx','⚪':'dot:tx3'
+  '🎤':'mic','🎙':'mic','🥇':'#1','🥈':'#2','🥉':'#3','🔴':'dot:red','🟡':'dot:warn','🟢':'dot:grn','🟠':'dot:warn','🔵':'dot:acc','🟣':'dot:acc','🟤':'dot:tx3','⚫':'dot:tx','⚪':'dot:tx3'
 };
 var HM_EMOJI_RE=/(?:[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B50}\u{2B55}\u{231A}\u{231B}\u{23E9}-\u{23FA}\u{2139}\u{24C2}]\u{FE0F}?(?:\u{200D}[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]\u{FE0F}?)*)/gu;
 var HM_KEEP=/^[☀-➿]$/; // znaki tekstowe zostawiane bez zmian (np. ✕ ✓ ★ ☆ ✦ ➤ ✎ ⚑ ✗ ✔ ➡)
@@ -21494,6 +21587,347 @@ function hmBudFromPlan(){var ab=getAnnualBudget(S.pid,String(hmBudYear()))||{},a
 })();
 
 /* HM:END budget.js */
+/* HM:BEGIN ai-x.js */
+/* ═══════════════════════════════════════════
+   ASYSTENT AI — DODATKOWE ZASTOSOWANIA (v4.4.0)
+   Zasada bez zmian: liczby liczy aplikacja (TLD / AI_FN), model je opisuje i proponuje działania.
+   Pracownicy jako kody P01…; kody zamieniane na imiona dopiero na urządzeniu.
+   1 komentarz zarządczy w PDF · 2 e-mail pisany przez AI · 3 briefing AI · 4 „Dlaczego?”
+   5 ocena nietypowej wartości · 6 notatki → wydarzenia · 7 rekomendacje do karty menu
+   8 pomysły na konkursy + post · 9 informacja zwrotna dla pracownika · 10 szkic budżetu w Planie
+   11 „Co jeśli?” zwykłym językiem · 13 pytania głosem · 14 pytania w wyszukiwarce Ctrl+K
+═══════════════════════════════════════════ */
+function aixReady(){return aiEnabled()&&!!aiEndpoint()}
+function aixSystem(task){
+  var base=aiSystem();
+  var rules='Zasady (zadania automatyczne):\n- Piszesz po polsku, rzeczowo, bez lania wody.\n- Liczby bierzesz WYŁĄCZNIE z dostarczonych danych lub wyników narzędzi; nie licz nowych kwot samodzielnie, chyba że to prosta różnica lub procent z podanych liczb.\n- Pracowników oznaczasz wyłącznie kodami P01… (aplikacja podmieni je na imiona).\n- Gdy danych brakuje, napisz tego krótko i nie zgaduj.';
+  return [{type:'text',text:rules,cache_control:{type:'ephemeral'}},base[1],{type:'text',text:'ZADANIE:\n'+task}];
+}
+function aixJSON(t){var s=String(t||''),i=s.indexOf('{'),j=s.lastIndexOf('}'),a=s.indexOf('['),b=s.lastIndexOf(']');try{if(a>=0&&(i<0||a<i)&&b>a)return JSON.parse(s.slice(a,b+1));if(i>=0&&j>i)return JSON.parse(s.slice(i,j+1))}catch(e){}return null}
+// Jednorazowe zapytanie (opcjonalnie z narzędziami). Zwraca Promise<{text, sources}>
+function aiOnce(o){
+  var msgs=[{role:'user',content:aiEncodeUser((o.prompt||'Wykonaj zadanie na podstawie danych.')+(o.data!==undefined?'\n\nDANE (JSON, liczby wyliczone przez aplikację):\n'+JSON.stringify(o.data):''))}],ctx={charts:[],tl:[],sources:[]},round=0;
+  aiCountBump();
+  function step(){
+    if(++round>AI_MAX_ROUNDS)return Promise.reject({code:'rounds'});
+    var body={system:aixSystem(o.task),messages:msgs,max_tokens:o.max||1200,output_config:{effort:o.effort||'low'}};
+    if(o.tools)body.tools=aiToolsForApi();
+    return aiProvider.send(body).then(function(res){
+      msgs.push({role:'assistant',content:res.content||[]});
+      if(res.stop_reason==='tool_use'&&o.tools){
+        msgs.push({role:'user',content:(res.content||[]).filter(function(b){return b.type==='tool_use'}).map(function(b){return {type:'tool_result',tool_use_id:b.id,content:aiEncodeUser(aiTrim(aiRunTool(b.name,b.input,ctx)))}})});
+        return step();
+      }
+      if(res.stop_reason==='refusal')throw {code:'refusal'};
+      var txt=(res.content||[]).filter(function(b){return b.type==='text'}).map(function(b){return b.text}).join('\n').trim();
+      return {text:aiDecode(txt),raw:txt,sources:ctx.sources};
+    });
+  }
+  return step();
+}
+function aixErr(e){var c=e&&e.code;return c==='offline'?'Brak internetu — funkcje AI działają tylko online.':c===401?'Zaloguj się ponownie.':c===429?'Dzienny limit pytań wyczerpany.':c==='noendpoint'?'Asystent nie jest skonfigurowany (Zespół → Asystent AI).':c==='refusal'?'Model odmówił odpowiedzi na to zadanie.':'Nie udało się — spróbuj za chwilę.'}
+function aixBox(id,title,desc,controls,btnLabel,onclick,extraCls){
+  return '<section class="card aix-card'+(extraCls?' '+extraCls:'')+'" id="'+id+'"><div class="aix-h"><span class="aix-mark" aria-hidden="true">✦</span><div><b>'+esc(title)+'</b><p>'+esc(desc)+'</p></div></div>'+(controls||'')+'<div class="aix-row"><button class="btn btn-p btn-sm" onclick="'+onclick+'">'+esc(btnLabel)+'</button></div><div class="aix-out" id="'+id+'-out" aria-live="polite"></div></section>';
+}
+function aixBusy(id,on){var o=document.getElementById(id+'-out');if(o&&on)o.innerHTML='<div class="aix-busy"><i></i><i></i><i></i> Analizuję dane…</div>'}
+function aixShow(id,text,opts){
+  opts=opts||{};var o=document.getElementById(id+'-out');if(!o)return;
+  o.innerHTML='<div class="aix-res">'+aiMd(text)+'</div>'+(opts.note?'<p class="aix-note">'+esc(opts.note)+'</p>':'')+'<div class="aix-acts">'+(opts.copy!==false?'<button class="btn btn-s btn-sm" onclick="aixCopy(\''+id+'\')">Kopiuj</button>':'')+(opts.extra||'')+'</div>';
+  o._text=text;
+}
+function aixFail(id,e){var o=document.getElementById(id+'-out');if(o)o.innerHTML='<p class="aix-err">'+esc(aixErr(e))+'</p>'}
+function aixCopy(id){var o=document.getElementById(id+'-out');if(!o||!o._text)return;try{navigator.clipboard.writeText(o._text);toast('Skopiowano','ok')}catch(e){toast('Nie udało się skopiować','er')}}
+function aixMonths(from,to){var out=[],d=TLD.pd(from+'-01'),e=TLD.pd(to+'-01');while(d<=e&&out.length<36){out.push(TLD.mk(d));d=new Date(d.getFullYear(),d.getMonth()+1,1)}return out}
+function aixR(v){return v==null?null:Math.round(v)}
+
+/* ── Wspólny zbiór danych o wynikach okresu ── */
+function aixPeriodData(from,to){
+  var months=aixMonths(from,to),res={okres:from===to?from:from+' – '+to,miesiace:[],outlety:{}};
+  months.forEach(function(m){
+    var md=getMD(S.pid,m)||{},M=calcM(S.outlets,md),py=getMD(S.pid,(+m.slice(0,4)-1)+m.slice(4))||{},pm=getMD(S.pid,prevM(m))||{};
+    if(!M)return;var T=M._t;
+    res.miesiace.push({miesiac:m,wynik:aixR(T.a),budzet:aixR(T.b),realizacja_pct:T.pct!=null?Math.round(T.pct*1000)/10:null,dni_z_danymi:T.DR,dni_w_miesiacu:T.M,prognoza_miesiaca:T.DR<T.M?aixR(T.proj):null,rok_wczesniej:aixR(sumActive(py.a||{}))||null,poprzedni_miesiac:aixR(sumActive(pm.a||{}))||null,komentarz:md.c||null,odlaczone:(typeof hmOff==='function'?hmOff(m):[])});
+    S.outlets.forEach(function(o){var k=okey(o.name),x=M[k];if(!x||(!x.a&&!x.b))return;var r=res.outlety[o.name]||(res.outlety[o.name]={wynik:0,budzet:0,rok_wczesniej:0});r.wynik+=x.a;r.budzet+=x.b;r.rok_wczesniej+=(py.a&&py.a[k])||0});
+  });
+  Object.keys(res.outlety).forEach(function(n){var r=res.outlety[n];r.realizacja_pct=r.budzet?Math.round(r.wynik/r.budzet*1000)/10:null;r.zmiana_rr_pct=r.rok_wczesniej?Math.round((r.wynik/r.rok_wczesniej-1)*1000)/10:null;r.wynik=aixR(r.wynik);r.budzet=aixR(r.budzet);r.rok_wczesniej=aixR(r.rok_wczesniej)||null});
+  var f=from+'-01',t=TLD.dk(new Date(+to.slice(0,4),+to.slice(5,7),0));
+  try{res.zdarzenia=AI_FN.zdarzenia({od:f,do:t}).zdarzenia.slice(0,25)}catch(e){}
+  try{var p=AI_FN.pogoda({od:f,do:t});res.pogoda={temp_maks_srednia:p.temp_maks_srednia,opady_suma_mm:p.opady_suma_mm,dni:p.dni_z_pogoda}}catch(e){}
+  try{res.top_sprzedawcy=AI_FN.ranking_sprzedawcow({od:f,do:t,limit:3}).ranking}catch(e){}
+  return res;
+}
+
+/* ── 1. Komentarz zarządczy w PDF ── */
+function aixPdfModal(){
+  var m=document.getElementById('m-ai-comment');if(m)return m;
+  m=document.createElement('div');m.className='moverlay';m.id='m-ai-comment';
+  m.innerHTML='<div class="modal" style="max-width:620px"><div class="mtitle">Komentarz zarządczy (AI)</div><button class="mclose" onclick="closeM(\'m-ai-comment\')" aria-label="Zamknij">✕</button><p class="hs-p" id="aic-sub"></p><div class="fg"><label for="aic-text">Komentarz — możesz go poprawić przed wygenerowaniem PDF</label><textarea class="fi" id="aic-text" rows="8"></textarea></div><div class="fa"><button class="btn btn-s" onclick="aixPdfGen()">Napisz ponownie</button><button class="btn btn-p" id="aic-go" onclick="aixPdfRun()">Generuj PDF z komentarzem</button></div></div>';
+  document.body.appendChild(m);m.addEventListener('click',function(e){if(e.target===m)closeM('m-ai-comment')});return m;
+}
+function aiPdfCommentOpen(kind){
+  aixPdfModal();var f=S.month,t=S.month;
+  if(kind==='gr'){f=(document.getElementById('gr-from')||{}).value||S.month;t=(document.getElementById('gr-to')||{}).value||S.month;if(f>t){var x=f;f=t;t=x}closeM('m-general-report')}
+  S._aic={kind:kind,from:f,to:t};
+  document.getElementById('aic-sub').textContent=(kind==='gr'?'Raport generalny':'Raport zarządu')+' · '+(f===t?mLabelFull(f):mLabelFull(f)+' – '+mLabelFull(t))+'. Komentarz trafi na osobną stronę na końcu raportu.';
+  document.getElementById('aic-text').value='';openM('m-ai-comment');aixPdfGen();
+}
+function aixPdfGen(){
+  var ta=document.getElementById('aic-text'),c=S._aic;if(!ta||!c)return;
+  if(!aixReady()){ta.value='';ta.placeholder=aixErr({code:'noendpoint'});return}
+  ta.value='';ta.placeholder='Piszę komentarz na podstawie danych…';ta.disabled=true;
+  aiOnce({task:'Napisz komentarz zarządczy do raportu F&B hotelu dla dyrekcji: 4–6 zdań (maks. 900 znaków), bez nagłówków i list. Kolejno: ogólny wynik vs budżet i rok wcześniej; 1–2 outlety, które najbardziej wpłynęły na wynik (z liczbami); prawdopodobne przyczyny (wydarzenia, pogoda, notatki); jedna konkretna rekomendacja na kolejny miesiąc.',data:aixPeriodData(c.from,c.to),max:900})
+    .then(function(r){ta.value=r.text;ta.disabled=false;ta.focus()}).catch(function(e){ta.disabled=false;ta.placeholder=aixErr(e)+' Możesz też wpisać komentarz ręcznie.'});
+}
+function aixPdfAddComment(doc,text){
+  try{doc.addPage();var pw=doc.internal.pageSize.getWidth();doc.setFont('helvetica','bold');doc.setFontSize(13);doc.setTextColor(20,30,55);doc.text('Komentarz zarzadczy',14,22);
+    doc.setFont('helvetica','normal');doc.setFontSize(10.5);doc.setTextColor(40,45,60);var lines=doc.splitTextToSize(typeof dePL==='function'?dePL(text):text,pw-28);doc.text(lines,14,32,{lineHeightFactor:1.5});
+    doc.setFontSize(7.5);doc.setTextColor(120,125,135);doc.text('Komentarz przygotowany z pomoca AI na podstawie danych HotelMetrics Pro i sprawdzony przez autora raportu.',14,32+lines.length*5.6+8);
+    if(typeof pdfDrawFooter==='function')pdfDrawFooter(doc,pw,doc.internal.pageSize.getHeight(),'Komentarz zarzadczy')}catch(e){console.warn('pdf comment',e)}
+}
+function aixPdfRun(){
+  var text=(document.getElementById('aic-text')||{}).value||'',c=S._aic;if(!c)return;
+  var J=window.jspdf&&window.jspdf.jsPDF;if(!J){toast('Błąd jsPDF','er');return}
+  closeM('m-ai-comment');
+  if(text.trim()){
+    var restore=function(){window.jspdf.jsPDF=J};
+    var W=function(opts){var d=new J(opts),sv=d.save.bind(d);d.save=function(){aixPdfAddComment(d,text.trim());restore();return sv.apply(d,arguments)};return d};
+    W.API=J.API;window.jspdf.jsPDF=W;setTimeout(restore,120000);
+  }
+  if(c.kind==='gr')grGenerate(c.from,c.to);else pdfMgmt();
+}
+
+/* ── 2. E-mail z podsumowaniem pisany przez AI ── */
+function aixEmailUI(){
+  var m=document.getElementById('m-email-summary');if(!m||m.querySelector('.aix-mail'))return;
+  var fg=m.querySelector('.fg');if(!fg)return;
+  fg.insertAdjacentHTML('beforebegin','<div class="aix-mail"><span class="aix-mark" aria-hidden="true">✦</span><label for="aix-aud">Napisz z AI dla:</label><select class="fi" id="aix-aud"><option value="zarzad">zarządu</option><option value="zespol">zespołu</option><option value="en">właściciela (po angielsku)</option></select><button class="btn btn-p btn-sm" onclick="aixEmailGen()">Napisz</button><span class="aix-mail-st" id="aix-mail-st" aria-live="polite"></span></div>');
+}
+function aixEmailGen(){
+  var aud=(document.getElementById('aix-aud')||{}).value||'zarzad',st=document.getElementById('aix-mail-st');
+  if(!aixReady()){st.textContent=aixErr({code:'noendpoint'});return}
+  st.textContent='Piszę…';
+  var task={zarzad:'Napisz e-mail z podsumowaniem miesiąca dla zarządu hotelu: zwięźle, finanse (wynik, budżet, rok do roku, prognoza), 2–3 najważniejsze wnioski i jedna rekomendacja. Ton profesjonalny.',zespol:'Napisz e-mail do zespołu F&B podsumowujący miesiąc: motywujący ton, docenienie najlepszych (kody P01…), wyniki outletów prostym językiem, cel na kolejne dni. Bez danych wrażliwych typu rabaty.',en:'Write a monthly F&B summary e-mail in English for the hotel owner: results vs budget and last year, key drivers, one recommendation. Keep amounts in PLN.'}[aud];
+  aiOnce({task:task+' Odpowiedz WYŁĄCZNIE w formacie JSON: {"temat":"…","tresc":"…"} (treść z akapitami oddzielonymi \\n\\n, z powitaniem i podpisem „Zespół F&B”).',data:aixPeriodData(S.month,S.month),max:1100})
+    .then(function(r){var j=aixJSON(r.raw);if(!j||!j.tresc)throw {code:'format'};document.getElementById('email-summary-subject').value=aiDecode(j.temat||'');document.getElementById('email-summary-body').value=aiDecode(j.tresc);st.textContent='Gotowe — sprawdź treść przed wysłaniem.'})
+    .catch(function(e){st.textContent=aixErr(e)});
+}
+
+/* ── 3. Briefing AI (raz dziennie) + 6. wydarzenia z notatek ── */
+function aixBriefKey(){return uk('aix-brief-'+S.pid+'-'+S.month)}
+function aixBriefFill(force){
+  var box=document.getElementById('c-ai-brief');if(!box)return;
+  if(!aixReady()){box.remove();return}
+  var md=getMD(S.pid,S.month)||{},sig=TLD.dk(new Date())+'|'+(md.dr||0)+'|'+Math.round(sumActive(md.a||{}))+'|'+(typeof hmOff==='function'?hmOff(S.month).join(','):''),c=lsGet(aixBriefKey(),null);
+  if(c&&c.sig===sig&&!force){box.innerHTML=aixBriefHTML(c.text);return}
+  if(S._aixBriefPending===sig&&!force)return;S._aixBriefPending=sig;
+  box.innerHTML='<div class="aix-busy"><i></i><i></i><i></i> Przygotowuję komentarz dnia…</div>';
+  aiOnce({task:'Napisz krótki komentarz dnia do porannego briefingu managera F&B (2–3 zdania): co jest najważniejsze dziś w tym miesiącu i jedno konkretne działanie na dziś lub jutro. Bez powtarzania wszystkich liczb.',data:aixPeriodData(S.month,S.month),max:500})
+    .then(function(r){lsSet(aixBriefKey(),{sig:sig,text:r.text});var b=document.getElementById('c-ai-brief');if(b)b.innerHTML=aixBriefHTML(r.text)})
+    .catch(function(){var b=document.getElementById('c-ai-brief');if(b)b.innerHTML=''}).then(function(){S._aixBriefPending=null});
+}
+function aixBriefHTML(t){return '<div class="c-ai-txt"><span class="aix-mark" aria-hidden="true">✦</span><p>'+aiMd(aiDecode(t))+'</p></div><button class="btn btn-g btn-sm" onclick="aixBriefFill(true)">Odśwież komentarz</button>'}
+function aixEvKey(m){return uk('aix-ev-'+S.pid+'-'+(m||S.month))}
+function aixEvents(m){return lsGet(aixEvKey(m),null)}
+function aixNotesData(m){
+  var raw=(typeof getDailyDataRaw==='function'?getDailyDataRaw:getDailyData)(S.pid,m)||{},notes=[];
+  Object.keys(raw.notes||{}).forEach(function(d){notes.push({data:m+'-'+TLD.pad(+d),tekst:raw.notes[d]})});
+  S.outlets.forEach(function(o){(getNotes(S.pid,okey(o.name))||[]).forEach(function(n){var p=String(n.date||'').split('.');if(p.length===3&&p[2]+'-'+TLD.pad(+p[1])===m)notes.push({data:p[2]+'-'+TLD.pad(+p[1])+'-'+TLD.pad(+p[0]),outlet:o.name,tekst:n.text})})});
+  var md=getMD(S.pid,m);if(md&&md.c)notes.push({data:m,tekst:md.c,komentarz_miesiaca:true});
+  return notes;
+}
+function aixEventsGen(){
+  var notes=aixNotesData(S.month),box=document.getElementById('aix-ev-out');if(!box)return;
+  if(!notes.length){box.innerHTML='<p class="aix-note">Brak notatek w tym miesiącu.</p>';return}
+  box.innerHTML='<div class="aix-busy"><i></i><i></i><i></i> Porządkuję notatki…</div>';
+  aiOnce({task:'Zamień notatki z miesiąca na listę wydarzeń, które wpływają na sprzedaż. Połącz powtórzenia, ustal zakres dat (od–do), typ i outlet. Odpowiedz WYŁĄCZNIE JSON: {"wydarzenia":[{"od":"RRRR-MM-DD","do":"RRRR-MM-DD","typ":"konferencja|bankiet|remont|awaria|promocja|pogoda|personel|inne","outlet":"nazwa lub null","opis":"krótko"}]}. Daty tylko z notatek; gdy notatka nie ma dnia, użyj pierwszego dnia miesiąca.',data:{miesiac:S.month,outlety:S.outlets.map(function(o){return o.name}),notatki:notes},max:1200})
+    .then(function(r){var j=aixJSON(r.raw);if(!j||!Array.isArray(j.wydarzenia))throw {code:'format'};var ev=j.wydarzenia.filter(function(e){return /^\d{4}-\d{2}-\d{2}$/.test(e.od)}).map(function(e){return {od:e.od,do:/^\d{4}-\d{2}-\d{2}$/.test(e.do)?e.do:e.od,typ:String(e.typ||'inne'),outlet:e.outlet||null,opis:aiDecode(String(e.opis||''))}});
+      lsSet(aixEvKey(),ev);S._tlVer=(S._tlVer||0)+1;var b=document.getElementById('aix-ev-out');if(b)b.innerHTML=aixEventsHTML(ev);if(document.getElementById('tl'))tlRender({soft:true})})
+    .catch(function(e){var b=document.getElementById('aix-ev-out');if(b)b.innerHTML='<p class="aix-err">'+esc(aixErr(e))+'</p>'});
+}
+function aixEventsHTML(ev){if(!ev||!ev.length)return '<p class="aix-note">Nie znaleziono wydarzeń wpływających na sprzedaż.</p>';return '<ul class="aix-ev">'+ev.map(function(e){return '<li><b>'+esc(e.od.slice(8)+'.'+e.od.slice(5,7)+(e.do&&e.do!==e.od?'–'+e.do.slice(8)+'.'+e.do.slice(5,7):''))+'</b> <span class="aix-tag">'+esc(e.typ)+'</span> '+esc(e.opis)+(e.outlet?' <small>· '+esc(e.outlet)+'</small>':'')+'</li>'}).join('')+'</ul><p class="aix-note">Wydarzenia są widoczne na Osi czasu (znacznik ◆).</p>'}
+// wydarzenia z notatek na Osi czasu
+(function(){var _ev=TLD.events;TLD.events=function(scale,b){var r=_ev.apply(this,arguments);if(scale==='L')return r;var m0=TLD.mk(b.from),m1=TLD.mk(b.to);[m0,m1].filter(function(x,i,a){return a.indexOf(x)===i}).forEach(function(m){(aixEvents(m)||[]).forEach(function(e){var f=TLD.dk(b.from),t=TLD.dk(b.to);if(e.od<=t&&(e.do||e.od)>=f&&!r.some(function(x){return x.type==='event'&&x.text.indexOf(e.opis)>=0}))r.push({type:'event',text:e.typ+': '+e.opis+(e.outlet?' ('+e.outlet+')':''),date:e.od})})});return r}})();
+
+/* ── 4. „Dlaczego?” ── */
+function aiWhy(outletName,extra){
+  if(!aixReady()){toast(aixErr({code:'noendpoint'}),'er');return}
+  var o=S.outlets.find(function(x){return x.name===outletName}),md=getMD(S.pid,S.month)||{},M=calcM(S.outlets,md),x=o&&M?M[okey(o.name)]:null;
+  var stan=x&&x.b?'ma '+Math.round(x.a/x.b*1000)/10+'% realizacji budżetu (wynik '+Math.round(x.a)+' zł przy budżecie '+Math.round(x.b)+' zł, dane do dnia '+x.DR+')':'ma taki wynik';
+  aiOpen();
+  aiAsk('Dlaczego '+outletName+' w '+mLabelFull(S.month).toLowerCase()+' '+stan+(extra?' — '+extra:'')+'? Sprawdź sprzedaż dzienną względem poprzedniego miesiąca i roku, pogodę, zdarzenia i notatki, pracowników oraz pozycje menu. Podaj 2–4 najbardziej prawdopodobne przyczyny z liczbami i jedno działanie.');
+}
+function aixWhyButtons(){
+  if(!aixReady())return;
+  document.querySelectorAll('#v-dashboard .oc[data-outlet-name]').forEach(function(oc){if(oc.querySelector('.aix-why'))return;var n=oc.getAttribute('data-outlet-name').replace(/&quot;/g,'"'),b=document.createElement('button');b.type='button';b.className='aix-why';b.textContent='Dlaczego?';b.setAttribute('aria-label','Dlaczego — analiza wyniku '+n);b.onclick=function(e){e.stopPropagation();aiWhy(n)};var head=oc.querySelector('.oc-head-right')||oc;head.insertBefore(b,head.firstChild)});
+  document.querySelectorAll('#v-dashboard .alert').forEach(function(al){if(al.querySelector('.aix-why'))return;var t=al.textContent||'',o=S.outlets.find(function(x){return t.indexOf(x.name)>=0});if(!o)return;var b=document.createElement('button');b.type='button';b.className='aix-why';b.textContent='Dlaczego?';b.onclick=function(e){e.stopPropagation();aiWhy(o.name,(al.querySelector('.alert-msg')||al).textContent.trim().slice(0,160))};var cl=al.querySelector('.alert-close');al.insertBefore(b,cl||null)});
+  document.querySelectorAll('#v-dashboard .c-card').forEach(function(card){if(card.querySelector('.aix-why'))return;var h=(card.querySelector('h3')||{}).textContent||'',o=S.outlets.find(function(x){return h.indexOf(x.name)===0});if(!o)return;var acts=card.querySelector('.c-acts');if(!acts){acts=document.createElement('div');acts.className='c-acts';card.appendChild(acts)}var b=document.createElement('button');b.className='btn btn-s btn-sm aix-why-btn';b.textContent='Dlaczego?';b.onclick=function(){aiWhy(o.name)};acts.appendChild(b)});
+}
+
+/* ── 5. Ocena nietypowej wartości ── */
+function aixAnomaly(anomalies){
+  var body=document.getElementById('anomaly-body');if(!body||!aixReady()||!anomalies||!anomalies.length)return;
+  var box=document.createElement('div');box.className='aix-anom';box.innerHTML='<div class="aix-busy"><i></i><i></i><i></i> Sprawdzam z AI, czy to pomyłka…</div>';body.appendChild(box);
+  var data=anomalies.map(function(a){var o=S.outlets.find(function(x){return x.name===a.outletName}),k=o?okey(o.name):'',v=a.newVal,dr=(_pendingSave&&_pendingSave.dr)||1;
+    var cand=[v/10,v*10,v/100,v/1000].map(function(c){c=Math.round(c);return {wartosc:c,srednia_dzienna:Math.round(c/dr),stosunek_do_typowej:Math.round(c/dr/a.histAvg*100)/100}});
+    var pm=getMD(S.pid,prevM(S.month)),py=getMD(S.pid,(+S.month.slice(0,4)-1)+S.month.slice(4));
+    return {outlet:a.outletName,klucz:k,wpisana_wartosc:v,dni:dr,srednia_dzienna_wpisana:Math.round(a.newDaily),typowa_srednia_dzienna:Math.round(a.histAvg),kierunek:a.direction,poprzedni_miesiac:pm&&pm.a?pm.a[k]||null:null,rok_wczesniej:py&&py.a?py.a[k]||null:null,kandydaci_poprawki:cand,notatki:aixNotesData(S.month).filter(function(n){return !n.outlet||n.outlet===a.outletName}).slice(0,8)}});
+  aiOnce({task:'Oceń każdą nietypową wartość wpisaną w danych miesięcznych: czy to prawdopodobnie pomyłka (np. dodatkowa lub brakująca cyfra), czy realne zdarzenie (sprawdź notatki). Jeśli pomyłka — wybierz poprawną wartość WYŁĄCZNIE spośród kandydaci_poprawki. Odpowiedz WYŁĄCZNIE JSON: {"oceny":[{"outlet":"…","ocena":"pomylka|realne|niepewne","sugerowana_wartosc":liczba lub null,"uzasadnienie":"1 zdanie"}]}',data:data,max:700})
+    .then(function(r){var j=aixJSON(r.raw);if(!j||!Array.isArray(j.oceny))throw {code:'format'};
+      box.innerHTML=j.oceny.map(function(x){var d=data.find(function(z){return z.outlet===x.outlet});var ok=d&&x.sugerowana_wartosc!=null&&d.kandydaci_poprawki.some(function(c){return c.wartosc===x.sugerowana_wartosc});
+        return '<div class="aix-anom-row"><span class="aix-mark" aria-hidden="true">✦</span><div><b>'+esc(x.outlet)+': '+({pomylka:'prawdopodobnie pomyłka',realne:'wygląda na realną wartość',niepewne:'trudno ocenić'}[x.ocena]||esc(x.ocena))+'</b><p>'+esc(aiDecode(x.uzasadnienie||''))+'</p>'+(x.ocena==='pomylka'&&ok?'<button class="btn btn-p btn-sm" onclick="aixFixAnomaly(\''+d.klucz+'\','+x.sugerowana_wartosc+')">Popraw na '+Math.round(x.sugerowana_wartosc).toLocaleString('pl-PL')+' zł</button>':'')+'</div></div>'}).join('');
+    }).catch(function(){box.remove()});
+}
+function aixFixAnomaly(k,v){var el=document.getElementById('a-'+k);if(el){el.value=v;if(typeof recalc==='function')recalc()}cancelAnomalySave();toast('Poprawiono wartość — sprawdź i zapisz ponownie','ok');if(el)el.focus()}
+
+/* ── 7. Rekomendacje do karty menu ── */
+function aixMenuCard(){
+  var keys=getAllMenuEngKeys(S.pid).slice().sort(function(a,b){return a.month<b.month?1:-1}).filter(function(k){return typeof hmOutletOnById!=='function'||hmOutletOnById(k.outletId,k.month)});
+  if(!keys.length)return '';
+  var opts=keys.slice(0,24).map(function(k,i){var o=S.outlets.find(function(x){return x.id===k.outletId});return '<option value="'+i+'">'+esc((o?o.name:k.outletId)+' · '+mLabel(k.month))+'</option>'}).join('');
+  S._aixMenuKeys=keys;
+  return aixBox('aix-menu','Rekomendacje do karty menu','Na podstawie Menu Engineering: co promować, gdzie zmienić cenę lub koszt porcji, co usunąć — z uzasadnieniem z liczb.','<div class="aix-row"><label for="aix-menu-k">Dane:</label><select class="fi" id="aix-menu-k">'+opts+'</select></div>','Przygotuj rekomendacje','aixMenuGen()');
+}
+function aixMenuGen(){
+  var i=+((document.getElementById('aix-menu-k')||{}).value||0),k=(S._aixMenuKeys||[])[i];if(!k)return;
+  var d=getMenuEng(S.pid,k.outletId,k.month);if(!d){aixFail('aix-menu',{code:'x'});return}
+  var items=(d.items||[]).slice().sort(function(a,b){return (b.netSale||0)-(a.netSale||0)}).slice(0,45).map(function(x){return {pozycja:x.name,kategoria:x.category,ilosc:x.qty,cena:x.priceUnit,koszt:x.costUnit,marza_szt:x.marginUnit,koszt_pct:x.costPct,mix_pct:x.mixPct,sprzedaz_netto:x.netSale,klasa:x.quadrant}});
+  var prev=getMenuEng(S.pid,k.outletId,prevM(k.month));
+  if(prev&&prev.items){var pq={};prev.items.forEach(function(x){pq[x.name]=x.qty});items.forEach(function(x){if(pq[x.pozycja]!=null)x.ilosc_poprzedni_miesiac=pq[x.pozycja]})}
+  aixBusy('aix-menu',true);
+  aiOnce({task:'Przygotuj rekomendacje do karty menu outletu na podstawie Menu Engineering. Sekcje (nagłówki pogrubione **…**): Promuj, Zmień cenę, Obniż koszt porcji, Do przeglądu/usunięcia. W każdej 2–4 pozycje z liczbami (marża, mix, koszt %) i konkretnym działaniem. Na końcu jedno zdanie podsumowania. Maks. 1600 znaków.',data:{outlet:(S.outlets.find(function(x){return x.id===k.outletId})||{}).name,miesiac:k.month,pozycje:items},max:1400})
+    .then(function(r){aixShow('aix-menu',r.text)}).catch(function(e){aixFail('aix-menu',e)});
+}
+
+/* ── 8. Pomysły na konkursy + post ── */
+function aixContestGen(){
+  var tree=TLD.menuTree(),groups=Object.keys(tree).map(function(g){var it=Object.keys(tree[g]).map(function(n){return {pozycja:n,netto:Math.round(tree[g][n])}}).sort(function(a,b){return b.netto-a.netto});return {grupa:g,suma_netto:it.reduce(function(s,x){return s+x.netto},0),top:it.slice(0,6)}});
+  var puzzle=[];getAllMenuEngKeys(S.pid).slice(0,6).forEach(function(k){var d=getMenuEng(S.pid,k.outletId,k.month);(d&&d.items||[]).forEach(function(x){if(/puzzle/i.test(x.quadrant||''))puzzle.push({pozycja:x.name,marza_szt:x.marginUnit,mix_pct:x.mixPct})})});
+  var past=TLD.contests().slice(0,6).map(function(c){return {nazwa:c.name,od:c.start,do:c.end,metryka:c.metric}});
+  aixBusy('aix-contest',true);
+  aiOnce({task:'Zaproponuj 3 konkursy sprzedażowe dla zespołu F&B. Dla każdego: **nazwa**, cel biznesowy (z liczbą z danych), pozycje lub grupy, sposób liczenia (sztuki / wartość / udział), czas trwania, propozycja nagrody, jedno zdanie do ogłoszenia dla zespołu. Preferuj pozycje rentowne, a rzadko zamawiane (Puzzle) oraz grupy z potencjałem. Nie powtarzaj poprzednich konkursów. Maks. 1800 znaków.',data:{grupy:groups.slice(0,12),pozycje_puzzle:puzzle.slice(0,12),poprzednie_konkursy:past,liczba_pracownikow:TLD.empNames().length},max:1500})
+    .then(function(r){aixShow('aix-contest',r.text,{note:'Konkurs utworzysz w zakładce Konkursy przyciskiem „Nowy konkurs”.'})}).catch(function(e){aixFail('aix-contest',e)});
+}
+function aixPostUI(){
+  var ta=document.getElementById('ctp-text');if(!ta||document.getElementById('aix-post-btn')||!aixReady())return;
+  var b=document.createElement('button');b.type='button';b.id='aix-post-btn';b.className='btn btn-p btn-sm';b.textContent='✦ Napisz post z AI';b.onclick=aixPostGen;ta.parentNode.insertBefore(b,ta);
+}
+function aixPostGen(){
+  var P=S._ctPost,c=P&&ctGet(P.id),ta=document.getElementById('ctp-text'),b=document.getElementById('aix-post-btn');if(!c||!ta)return;
+  var rows=(P.res&&P.res.rows||[]).slice(0,5).map(function(r,i){return {miejsce:r.place||i+1,kod:aiCode(r.n),wynik:Math.round(r.score*100)/100}});
+  if(b){b.disabled=true;b.textContent='Piszę…'}
+  aiOnce({task:'Napisz post do social media hotelu o konkursie sprzedażowym zespołu: 3–5 krótkich akapitów, ciepły ton, 1–3 emoji, na końcu 3–5 hashtagów. Wymień podium kodami P01… (aplikacja wstawi imiona). Bez kwot sprzedaży. Tylko tekst posta.',data:{konkurs:c.name,od:c.start,do:c.end,etap:P.phase,metryka:c.metric,podium:rows,nagroda:Array.isArray(c.prizes)&&c.prizes.length?c.prizes.slice(0,3):null},max:600})
+    .then(function(r){ta.value=r.text;try{ctPostEdited()}catch(e){}}).catch(function(e){toast(aixErr(e),'er')}).then(function(){if(b){b.disabled=false;b.textContent='✦ Napisz post z AI'}});
+}
+
+/* ── 9. Informacja zwrotna dla pracownika ── */
+function aixFeedbackGen(){
+  var name=(document.getElementById('aix-fb-emp')||{}).value,m=(document.getElementById('aix-fb-m')||{}).value;if(!name||!m)return;
+  var tot=TLD.empMonthTotals(m),names=Object.keys(tot).sort(function(a,b){return tot[b]-tot[a]}),cats={},team={},teamTot=0;
+  (TLD.empMonths()[m]||[]).forEach(function(oid){var d=getEmployeeSales(S.pid,oid,m);if(!d)return;d.employees.forEach(function(e){e.items.forEach(function(it){if(/^INFO$/i.test(it.category||''))return;var v=+it.netto||0;team[it.category]=(team[it.category]||0)+v;teamTot+=v;if(String(e.name).trim()===name)cats[it.category]=(cats[it.category]||0)+v})})});
+  var my=tot[name]||0,share={},teamShare={};Object.keys(team).forEach(function(c){teamShare[c]=Math.round(team[c]/teamTot*1000)/10;share[c]=my?Math.round((cats[c]||0)/my*1000)/10:0});
+  var trend=Object.keys(TLD.empMonths()).sort().filter(function(x){return x<=m}).slice(-6).map(function(x){return {miesiac:x,netto:Math.round(TLD.empMonthTotals(x)[name]||0)}});
+  aixBusy('aix-fb',true);
+  aiOnce({task:'Przygotuj dla managera krótką informację zwrotną dla pracownika (kod P…): **Mocne strony** (2 punkty), **Do poprawy** (2 punkty), **Propozycje** (2 konkretne działania, np. rekomendowanie pozycji). Opieraj się tylko na liczbach, bez ocen osobowości. Ton życzliwy, rzeczowy. Maks. 900 znaków.',data:{pracownik:aiCode(name),miesiac:m,sprzedaz_netto:Math.round(my),miejsce_w_zespole:names.indexOf(name)+1,liczba_osob:names.length,srednia_zespolu:Math.round(names.reduce(function(s,n){return s+tot[n]},0)/Math.max(1,names.length)),udzial_kategorii_pracownika_pct:share,udzial_kategorii_zespolu_pct:teamShare,trend_6m:trend},max:900})
+    .then(function(r){aixShow('aix-fb',r.text,{note:'Treść tylko dla managera. Do modelu trafił kod pracownika, nie imię.'})}).catch(function(e){aixFail('aix-fb',e)});
+}
+function aixEmployeesCards(){
+  var months=Object.keys(TLD.empMonths()).sort().reverse(),names=TLD.empNames(),h='<div class="aix-grid">';
+  h+=aixBox('aix-contest','Pomysły na konkursy sprzedażowe','Propozycje konkursów na pozycje rentowne i grupy z potencjałem — z nazwą, zasadami, nagrodą i tekstem ogłoszenia.','','Zaproponuj konkursy','aixContestGen()');
+  if(canEdit()&&names.length)h+=aixBox('aix-fb','Informacja zwrotna dla pracownika','Mocne strony, obszary do poprawy i propozycje działań na podstawie sprzedaży. Tylko dla managera.','<div class="aix-row"><label for="aix-fb-emp">Pracownik:</label><select class="fi" id="aix-fb-emp">'+names.map(function(n){return '<option>'+esc(n)+'</option>'}).join('')+'</select><label for="aix-fb-m">Miesiąc:</label><select class="fi" id="aix-fb-m">'+months.map(function(m){return '<option value="'+m+'">'+mLabel(m)+'</option>'}).join('')+'</select></div>','Przygotuj informację zwrotną','aixFeedbackGen()');
+  return h+'</div>';
+}
+
+/* ── 10. Szkic budżetu w Planie (+ przełącznik roku Planu) i 11. „Co jeśli?” ── */
+S._planYear=S._planYear||(+S.month.slice(0,4)+1);
+function aixWithPlanYear(fn,ctx,args){var m=S.month;S.month=S._planYear+m.slice(4);try{return fn.apply(ctx,args)}finally{S.month=m}}
+(function(){['abSave','abApplyToMonths','abCopyYear','abApplyPct','abUpdateTotal'].forEach(function(n){var f=window[n];if(typeof f!=='function')return;window[n]=function(){return aixWithPlanYear(f,this,arguments)}})})();
+function aixPlanStep(d){S._planYear+=d;renderCur()}
+function aixPlanHeader(){
+  var y=S._planYear,h='<div class="bud-head"><div><h2 class="bud-t">Plan budżetu '+y+'</h2><p class="hs-p">Przygotuj budżet (np. na kolejny rok). Zatwierdzone wartości przenieś do miesięcy albo wczytaj w zakładce Budżet roczny.</p></div><div class="bud-yr"><button class="btn btn-s btn-sm" onclick="aixPlanStep(-1)" aria-label="Poprzedni rok">◀</button><b>'+y+'</b><button class="btn btn-s btn-sm" onclick="aixPlanStep(1)" aria-label="Następny rok">▶</button></div></div>';
+  if(aixReady()&&canEdit())h+='<div class="aix-grid">'+aixBox('aix-plan','Szkic budżetu '+y+' (AI)','AI dobiera zmianę % dla każdego outletu i miesiące zamknięcia na podstawie historii, trendu r/r i Twoich założeń; kwoty wylicza aplikacja (wynik '+(y-1)+' × zmiana). Wartości trafią do tabeli poniżej — sprawdź i zapisz.','<div class="fg"><label for="aix-plan-in">Założenia (opcjonalnie)</label><textarea class="fi" id="aix-plan-in" rows="2" placeholder="np. wzrost cen o 6%, Beach Bar otwarty od maja do września, remont Aromy w lutym"></textarea></div>','Zaproponuj budżet','aixPlanGen()')+
+    aixBox('aix-wi','Co jeśli? (scenariusz)','Opisz scenariusz zwykłym językiem — asystent przeliczy wpływ na sprzedaż i budżet roku.','<div class="fg"><label for="aix-wi-in">Scenariusz</label><textarea class="fi" id="aix-wi-in" rows="2" placeholder="np. co jeśli Beach Bar otworzymy 2 tygodnie wcześniej, a Furu w lutym będzie zamknięte przez remont?"></textarea></div>','Przelicz scenariusz','aixWhatIf()')+'</div>';
+  return h;
+}
+function aixPlanGen(){
+  var y=S._planYear,ass=(document.getElementById('aix-plan-in')||{}).value||'',base={},hist={};
+  S.outlets.forEach(function(o){var k=okey(o.name);base[o.name]=[];hist[o.name]={};for(var m=1;m<=12;m++){var mk=(y-1)+'-'+TLD.pad(m),a=TLD.monthActual(mk,k),b=(getMD(S.pid,mk)||{}).b;var v=a&&a.v?a.v:(b&&b[k])||0;base[o.name].push(Math.round(v))}
+    var pp=[];for(var m2=1;m2<=12;m2++){var a2=TLD.monthActual((y-2)+'-'+TLD.pad(m2),k);pp.push(a2?Math.round(a2.v):null)}hist[o.name]=pp});
+  aixBusy('aix-plan',true);
+  aiOnce({task:'Zaproponuj parametry budżetu na rok '+y+'. Dla każdego outletu: zmiana_pct względem bazy (wynik '+(y-1)+') oraz listę miesięcy zamkniętych (1–12), gdy outlet sezonowy lub założenia tak mówią. Uwzględnij trend r/r (rok '+(y-2)+' vs '+(y-1)+') i założenia użytkownika. Odpowiedz WYŁĄCZNIE JSON: {"outlety":{"Nazwa":{"zmiana_pct":liczba,"zamkniete_miesiace":[liczby]}},"uzasadnienie":["krótkie punkty"]}',data:{rok:y,baza_miesieczna_poprzedni_rok:base,rok_wczesniej_jeszcze:hist,zalozenia_uzytkownika:ass},max:1200})
+    .then(function(r){var j=aixJSON(r.raw);if(!j||!j.outlety)throw {code:'format'};var filled=0;
+      S.outlets.forEach(function(o){var p=j.outlety[o.name];if(!p)return;var pct=+p.zmiana_pct||0,cl=(p.zamkniete_miesiace||[]).map(Number),k=okey(o.name);
+        for(var m=1;m<=12;m++){var mKey=y+'-'+TLD.pad(m),el=document.getElementById('ab-'+mKey+'-'+k);if(!el)continue;var v=cl.indexOf(m)>=0?0:Math.round(base[o.name][m-1]*(1+pct/100)/100)*100;el.value=v||'';filled++}});
+      for(var m3=1;m3<=12;m3++){try{abUpdateTotal(y+'-'+TLD.pad(m3))}catch(e){}}
+      var txt='**Zaproponowane zmiany:**\n'+S.outlets.filter(function(o){return j.outlety[o.name]}).map(function(o){var p=j.outlety[o.name];return '- '+o.name+': '+(p.zmiana_pct>=0?'+':'')+p.zmiana_pct+'%'+((p.zamkniete_miesiace||[]).length?', zamknięte: '+p.zamkniete_miesiace.join(', '):'')}).join('\n')+'\n\n**Uzasadnienie:**\n'+(j.uzasadnienie||[]).map(function(x){return '- '+x}).join('\n');
+      aixShow('aix-plan',aiDecode(txt),{note:filled?'Wartości wpisano do tabeli poniżej — sprawdź i kliknij „Zapisz budżet roczny”.':'Nie znaleziono tabeli planu.'});
+    }).catch(function(e){aixFail('aix-plan',e)});
+}
+function aixWhatIf(){var q=(document.getElementById('aix-wi-in')||{}).value||'';if(!q.trim()){toast('Opisz scenariusz','er');return}aiOpen();aiAsk('Scenariusz „co jeśli”: '+q.trim()+' — przelicz wpływ narzędziem symuluj_scenariusz na sprzedaż i realizację budżetu roku '+S._planYear+' (lub bieżącego, jeśli scenariusz dotyczy tego roku). Podaj wynik w 2–4 zdaniach.')}
+// narzędzie symulacji dla Asystenta
+AI_TOOLS.splice(AI_TOOLS.length-2,0,{name:'symuluj_scenariusz',description:'Przelicza wpływ scenariusza „co jeśli” na sprzedaż i realizację budżetu roku: zmiana % sprzedaży outletu w okresie, zamknięcie albo wcześniejsze/późniejsze otwarcie.',input_schema:{type:'object',properties:{rok:{type:'integer'},zmiany:{type:'array',items:{type:'object',properties:{outlet:{type:'string'},od:AI_D,do:AI_D,tryb:{type:'string',enum:['zmiana_pct','zamkniecie','otwarcie']},zmiana_pct:{type:'number'}},required:['outlet','od','do','tryb']}}},required:['zmiany']}});
+AI_FN.symuluj_scenariusz=function(a){
+  var l=TLD.lastDataDate(),yr=a.rok||l.getFullYear(),rows=[],delta=0;
+  function dayBase(k,d){var dk=TLD.dk(d);if(d<=l){var v=TLD.dayVal(dk,k);return v==null?null:v}return TLD.expectedDay(k,d,TLD.fcWeather(dk))}
+  (a.zmiany||[]).forEach(function(z){
+    var o=aiOutlets([z.outlet])[0];if(!o){rows.push({outlet:z.outlet,blad:'nie znaleziono outletu'});return}
+    var k=okey(o.name),f=aiDate(z.od,l),t=aiDate(z.do,l),base=0,n=0,est=0;
+    for(var d=f;d<=t&&n<400;d=TLD.addD(d,1)){var v=dayBase(k,d);n++;if(v)base+=v}
+    if(z.tryb==='otwarcie'){ // średnia dzienna z tego samego okresu rok wcześniej, a gdy brak — z pierwszych 14 dni sezonu
+      var py=0,pn=0;for(var d2=TLD.addD(f,-364);d2<=TLD.addD(t,-364);d2=TLD.addD(d2,1)){var v2=TLD.dayVal(TLD.dk(d2),k);if(v2){py+=v2;pn++}}
+      var avg=pn?py/pn:0;if(!avg){var first=[],dd=TLD.addD(f,-365);for(var i=0;i<200&&first.length<14;i++){var v3=TLD.dayVal(TLD.dk(TLD.addD(dd,i)),k);if(v3)first.push(v3)}avg=first.length?first.reduce(function(s,x){return s+x},0)/first.length:0}
+      est=Math.round(avg*n-base);
+    } else if(z.tryb==='zamkniecie')est=-Math.round(base);
+    else est=Math.round(base*(+z.zmiana_pct||0)/100);
+    delta+=est;rows.push({outlet:o.name,od:z.od,do:z.do,tryb:z.tryb,dni:n,sprzedaz_bazowa:Math.round(base),zmiana_sprzedazy:est});
+  });
+  var bud=0,exp=0;for(var m=1;m<=12;m++){var mk=yr+'-'+TLD.pad(m),b=TLD.bucketOf('M',TLD.pd(mk+'-01'));S.outlets.forEach(function(o){var k=okey(o.name),bb=TLD.budget('M',b,k);if(bb)bud+=bb;var act=b.to<=l?TLD.monthActual(mk,k):null;var f=act?act.v:(TLD.forecast('M',b,k)||((getMD(S.pid,mk)||{}).b||{})[k]||0);exp+=f||0})}
+  return {rok:yr,zmiany:rows,zmiana_lacznie:delta,budzet_roku:Math.round(bud),oczekiwana_sprzedaz_roku_przed:Math.round(exp),oczekiwana_sprzedaz_roku_po:Math.round(exp+delta),realizacja_budzetu_przed_pct:bud?Math.round(exp/bud*1000)/10:null,realizacja_budzetu_po_pct:bud?Math.round((exp+delta)/bud*1000)/10:null,zrodlo:'Dane dzienne, prognoza dnia tygodnia, budżet roczny',zakres_danych:aiRange(),braki:bud?[]:['Brak budżetu na rok '+yr]};
+};
+
+/* ── 13. Pytania głosem ── */
+function aixMic(){
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition,btn=document.getElementById('ai-mic');if(!SR||!btn)return;
+  if(S._aixRec){S._aixRec.stop();return}
+  var r=new SR();r.lang='pl-PL';r.interimResults=true;r.maxAlternatives=1;S._aixRec=r;btn.classList.add('on');btn.setAttribute('aria-pressed','true');
+  var inp=document.getElementById('ai-in'),fin='';
+  r.onresult=function(e){var t='';for(var i=e.resultIndex;i<e.results.length;i++){if(e.results[i].isFinal)fin+=e.results[i][0].transcript;else t+=e.results[i][0].transcript}if(inp)inp.value=(fin+t).trim()};
+  r.onend=function(){S._aixRec=null;btn.classList.remove('on');btn.setAttribute('aria-pressed','false');if(inp&&inp.value.trim())aiSend()};
+  r.onerror=function(e){if(e.error==='not-allowed')toast('Zezwól na dostęp do mikrofonu w przeglądarce','er')};
+  try{r.start()}catch(e){S._aixRec=null;btn.classList.remove('on')}
+}
+(function(){var _o=aiOpen;aiOpen=function(){_o.apply(this,arguments);var f=document.querySelector('#ai-panel .ai-f');if(f&&!document.getElementById('ai-mic')&&(window.SpeechRecognition||window.webkitSpeechRecognition)){var b=document.createElement('button');b.type='button';b.id='ai-mic';b.className='ai-send ai-mic';b.setAttribute('aria-label','Zadaj pytanie głosem');b.setAttribute('aria-pressed','false');b.textContent='🎤';b.onclick=aixMic;f.insertBefore(b,f.lastChild)}}})();
+
+/* ── 14. Pytania w wyszukiwarce Ctrl+K ── */
+(function(){var _ps=performSearch;performSearch=function(q){_ps.apply(this,arguments);var res=document.getElementById('search-results'),query=String(q||'').trim();if(!res||!aixReady()||query.length<6)return;var words=query.split(/\s+/).length;
+  if(!(/\?$/.test(query)||words>=3||/^(ile|jak|kto|co|dlaczego|kiedy|który|ktora|która|czy|pokaż|porównaj)\b/i.test(query)))return;
+  var it=document.createElement('div');it.className='sr-item aix-sr';it.setAttribute('role','button');it.tabIndex=0;it.innerHTML='<div class="sr-ico">✦</div><div class="sr-body"><div class="sr-title">Zapytaj asystenta</div><div class="sr-sub">„'+esc(query)+'”</div></div>';
+  it.onclick=function(){toggleSearch();aiOpen();aiAsk(query)};it.onkeydown=function(e){if(e.key==='Enter')it.onclick()};res.insertBefore(it,res.firstChild)}})();
+
+/* ── Podpięcie do widoków ── */
+(function(){
+  var _rd=renderDashboard;renderDashboard=function(){_rd.apply(this,arguments);try{
+    var br=document.querySelector('#v-dashboard .c-brief');
+    if(br&&aixReady()){if(!document.getElementById('c-ai-brief')){var lead=br.querySelector('.c-lead');var d=document.createElement('div');d.className='c-ai';d.id='c-ai-brief';(lead||br.firstChild).after(d)}aixBriefFill(false);
+      if(!document.getElementById('aix-ev')){var ev=aixEvents(S.month);br.insertAdjacentHTML('beforeend','<section class="card aix-card aix-evcard" id="aix-ev"><div class="aix-h"><span class="aix-mark" aria-hidden="true">✦</span><div><b>Wydarzenia miesiąca z notatek</b><p>AI porządkuje notatki dnia, outletów i komentarz miesiąca w listę wydarzeń wpływających na sprzedaż; trafiają na Oś czasu.</p></div></div><div class="aix-row"><button class="btn btn-s btn-sm" onclick="aixEventsGen()">'+(ev?'Uporządkuj ponownie':'Uporządkuj notatki')+'</button></div><div class="aix-out" id="aix-ev-out">'+(ev?aixEventsHTML(ev):'')+'</div></section>')}}
+    aixWhyButtons();}catch(e){console.warn('aix dash',e)}};
+  var _om=openEmailSummary;openEmailSummary=function(){_om.apply(this,arguments);if(aixReady())aixEmailUI()};
+  var _sa=showAnomalyModal;showAnomalyModal=function(a){_sa.apply(this,arguments);try{aixAnomaly(a)}catch(e){}};
+  var _pr=ctPostRender;ctPostRender=function(){var r=_pr.apply(this,arguments);try{aixPostUI()}catch(e){}return r};
+  function after(name,fn){var o=window[name];if(typeof o!=='function')return;window[name]=function(){var r=o.apply(this,arguments);try{if(aixReady())fn()}catch(e){console.warn('aix '+name,e)}return r}}
+  after('renderMenuAnalysis',function(){var mv=document.getElementById('v-menuanalysis');if(mv&&!document.getElementById('aix-menu')){var h=aixMenuCard();if(h)mv.insertAdjacentHTML('afterbegin',h)}});
+  after('renderEmployees',function(){var ev=document.getElementById('v-employees');if(ev&&!ev.querySelector('.aix-grid')&&TLD.empNames().length)ev.insertAdjacentHTML('afterbegin',aixEmployeesCards())});
+  after('renderExport',function(){var ex=document.getElementById('v-export');if(ex&&!document.getElementById('aix-rep')){var g=ex.querySelector('.egrid');if(g)g.insertAdjacentHTML('beforebegin','<div class="aix-repbar" id="aix-rep"><span class="aix-mark" aria-hidden="true">✦</span><span>Raporty z komentarzem AI:</span><button class="btn btn-p btn-sm" onclick="aiPdfCommentOpen(\'mgmt\')">PDF Zarząd + komentarz</button><button class="btn btn-s btn-sm" onclick="openGeneralReport()">Raport generalny + komentarz</button><button class="btn btn-s btn-sm" onclick="openEmailSummary()">E-mail pisany przez AI</button></div>')}});
+  after('openGeneralReport',function(){var gr=document.querySelector('#m-general-report .fa');if(gr&&!document.getElementById('aix-gr-btn'))gr.insertAdjacentHTML('afterbegin','<button class="btn btn-p" id="aix-gr-btn" onclick="aiPdfCommentOpen(\'gr\')">✦ PDF z komentarzem AI</button>')});
+  // Plan: nagłówek z przełącznikiem roku i narzędziami AI
+  var _rb=renderBudget;renderBudget=function(){
+    if(S._budTab!=='plan')return _rb.apply(this,arguments);
+    var r=aixWithPlanYear(_rb,this,arguments);var el=document.getElementById('v-budget');
+    if(el){var tip=el.querySelector('.hs-tip');if(tip&&/Plan służy/.test(tip.textContent))tip.remove();var st=el.querySelector('.stitle');if(st)st.remove();el.insertAdjacentHTML('afterbegin',aixPlanHeader())}
+    return r;
+  };
+})();
+
+/* HM:END ai-x.js */
 if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init)}else{init()}
 </script>
 </body>
