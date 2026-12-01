@@ -20526,10 +20526,10 @@ var aiProvider={ // wymienny adapter dostawcy (np. Gemini = inny adapter + pośr
     if(!ep)return Promise.reject({code:'noendpoint'});
     if(!navigator.onLine)return Promise.reject({code:'offline'});
     var u=(typeof auth!=='undefined'&&auth.currentUser)?auth.currentUser:null;
-    if(!u)return Promise.reject({code:401});
+    if(!u)return Promise.reject({code:401,reason:'brak sesji logowania w aplikacji'});
     return u.getIdToken().then(function(t){
       return fetch(ep,{method:'POST',headers:{'Authorization':'Bearer '+t,'content-type':'application/json'},body:JSON.stringify(body)});
-    }).then(function(r){if(!r.ok)return r.text().then(function(){throw {code:r.status}});return r.json()},function(e){throw (e&&e.code)?e:{code:navigator.onLine?'net':'offline'}});
+    }).then(function(r){if(!r.ok)return r.text().then(function(t){var d={};try{d=JSON.parse(t)}catch(e){}throw {code:r.status,reason:d.reason||(d.error&&d.error.message)||d.error||''}});return r.json()},function(e){throw (e&&e.code)?e:{code:navigator.onLine?'net':'offline'}});
   }
 };
 function aiProp(){return (S.props||[]).find(function(p){return p.id===S.pid})||null}
@@ -20737,7 +20737,7 @@ function aiAsk(text){
       // wycofaj niedokończoną rundę, żeby historia API była spójna
       while(st.api.length&&!(st.api[st.api.length-1].role==='user'&&typeof st.api[st.api.length-1].content==='string'))st.api.pop();
       if(st.api.length)st.api.pop();
-      var c=e&&e.code,msg=c==='offline'?'Brak internetu — asystent działa tylko online.':c===401?'Zaloguj się ponownie.':c===429?'Dzienny limit pytań wyczerpany.':c==='noendpoint'?'Asystent nie jest jeszcze skonfigurowany — administrator musi podać adres pośrednika (Zespół → Asystent AI).':'Spróbuj za chwilę.';
+      var c=e&&e.code,rs=e&&e.reason?' (szczegóły: '+(typeof e.reason==='string'?e.reason:JSON.stringify(e.reason))+')':'',msg=c==='offline'?'Brak internetu — asystent działa tylko online.':c===401?'Zaloguj się ponownie.'+rs:c===403?'Pośrednik nie przyjmuje zapytań z tego adresu aplikacji'+rs+' — dopisz go do ALLOWED_ORIGIN.':c===429?'Dzienny limit pytań wyczerpany.':(typeof c==='number'&&c>=400)?'Spróbuj za chwilę (błąd '+c+')'+rs+'.':c==='noendpoint'?'Asystent nie jest jeszcze skonfigurowany — administrator musi podać adres pośrednika (Zespół → Asystent AI).':'Spróbuj za chwilę.';
       done(msg,true);
     });
   }
