@@ -1107,8 +1107,21 @@ body.presentation-mode #presentation-exit{display:flex}
 .ct-seg button:disabled{opacity:.5;cursor:not-allowed}
 .ct-list-wrap{border:none;background:transparent}
 .ct-list{display:flex;flex-direction:column;gap:8px;min-width:760px}
-.ct-lrow{display:grid;grid-template-columns:minmax(0,2.2fr) 160px minmax(0,1.6fr) 150px 130px;gap:12px;align-items:center;padding:12px 14px;border-radius:12px;background:var(--sur2);border:1px solid var(--brd);cursor:pointer;transition:border-color .15s}
+.ct-lrow{display:grid;grid-template-columns:minmax(0,2.2fr) 160px minmax(0,1.6fr) 150px 196px;gap:12px;align-items:center;padding:12px 14px;border-radius:12px;background:var(--sur2);border:1px solid var(--brd);cursor:pointer;transition:border-color .15s}
 .ct-lrow:hover{border-color:var(--acc)}
+.ct-lacts{display:flex;gap:6px;justify-content:flex-end;align-items:center}.ct-lacts .btn{white-space:nowrap}
+@media(max-width:640px){
+  .ct-list{min-width:0}
+  .ct-lrow-hd{display:none}
+  .ct-lrow{grid-template-columns:minmax(0,1fr) auto;gap:8px 10px}
+  .ct-lrow>.ct-lname,.ct-lrow>.ct-llead,.ct-lrow>.ct-lacts{grid-column:1/-1}
+  .ct-lrow>.ct-lst{grid-column:1;grid-row:2}.ct-lrow>.ct-ldata{grid-column:2;grid-row:2;text-align:right}
+  .ct-lacts .btn{flex:1 1 0;min-height:40px;justify-content:center}
+}
+.btn.ct-post-cta{background:rgba(var(--acc-rgb),.12);color:var(--acc);border:1px solid rgba(var(--acc-rgb),.38);font-weight:600}
+.btn.ct-post-cta:hover{background:rgba(var(--acc-rgb),.2)}
+[data-theme="neu-light"] .btn.ct-post-cta,[data-theme="neu-dark"] .btn.ct-post-cta{background:var(--sur);color:var(--acc);border:none;box-shadow:var(--neu-out-sm),inset 0 0 0 1.5px rgba(var(--acc-rgb),.5)}
+[data-theme="neu-light"] .btn.ct-post-cta:active,[data-theme="neu-dark"] .btn.ct-post-cta:active{box-shadow:var(--neu-in-sm),inset 0 0 0 1.5px rgba(var(--acc-rgb),.5)}
 .ct-lrow-hd{background:transparent;border:none;cursor:default;padding:0 14px;font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;color:var(--tx3);font-weight:600}
 .ct-lrow-hd:hover{border-color:transparent}
 .ct-lname{display:flex;flex-direction:column;gap:2px;min-width:0}
@@ -1405,7 +1418,7 @@ span.ct-tr-name{cursor:default;font-weight:400}
 .ct-post-f .ct-seg{align-self:flex-start}
 .ct-post-ctrls .ct-seg{display:flex;flex-wrap:nowrap}
 .ct-post-ctrls .ct-seg button{flex:1 1 auto;white-space:nowrap}
-.ct-post-dl{display:flex;flex-wrap:wrap;gap:8px}.ct-post-dl .btn{flex:1 1 140px}
+.ct-post-dl{display:flex;flex-wrap:wrap;gap:8px}.ct-post-dl .btn{flex:1 1 140px;min-height:42px;justify-content:center}
 .ct-post-box{border:1px solid var(--brd);border-radius:14px;padding:14px 16px;background:var(--sur2);display:flex;flex-direction:column;gap:12px;min-width:0}
 .ct-post-box h4{margin:0;font-size:.86rem}
 .ct-post-chk{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:4px 14px}
@@ -5733,7 +5746,7 @@ function fsWrite(ref,data){
 /* ═══════════════════════════════════════════
    WERSJA APLIKACJI I CHANGELOG
 ═══════════════════════════════════════════ */
-var APP_VERSION='4.5.1';
+var APP_VERSION='4.5.2';
 var APP_BUILD_DATE='2026-12-01';
 
 // Numeracja wersji (semver uproszczony): MAJOR.MINOR.PATCH
@@ -5742,6 +5755,10 @@ var APP_BUILD_DATE='2026-12-01';
 // Najnowsza wersja na górze. Każda kolejna aktualizacja aplikacji
 // powinna dopisać tu nowy wpis oraz podnieść APP_VERSION powyżej.
 var CHANGELOG=[
+  {v:'4.5.2',date:'2026-12-07',changes:[
+    'Post — Social Media: przycisk „🖨️ Drukuj grafikę” drukuje grafikę posta od razu, bez pobierania pliku — na kartce A4, wyśrodkowaną, z zachowaniem proporcji (Post 4:5, Kwadrat 1:1, Story 9:16)',
+    'Post — Social Media jest teraz widoczny w zakładce Konkursy: wyróżniony przycisk „📣 Post — Social Media” na karcie konkursu i „📣 Post” przy każdym konkursie na liście (dotąd tylko w menu Tablica); na telefonie lista konkursów ma układ kart z przyciskami od razu na widoku'
+  ]},
   {v:'4.5.1',date:'2026-12-02',changes:['Tabela przestawna: wyraźny, gruby pasek przewijania (łatwy do złapania myszką) oraz przesuwanie tabeli przez złapanie i przeciągnięcie myszką']},
   {v:'4.5.0',date:'2026-12-02',changes:[
     'Nowość: Analizy → Tabela przestawna — dowolne zestawienia z danych aplikacji: wiersze (do 3 poziomów), kolumny, filtry i do 4 miar naraz',
@@ -11801,7 +11818,7 @@ function ctRenderList(){
       }
       h+='<div class="ct-lrow" onclick="ctOpen(\''+c.id+'\')"><div class="ct-lname"><strong>'+esc(c.name)+'</strong><span>'+ctPeriod(c)+' · '+CT_METRICS[c.metric].l.toLowerCase()+'</span></div>';
       h+='<div class="ct-lst">'+ctStatusPill(st,c)+'</div><div class="ct-llead">'+lead+'</div><div class="ct-ldata">'+data+'</div>';
-      h+='<div style="text-align:right"><button class="btn btn-s btn-sm" onclick="event.stopPropagation();ctOpen(\''+c.id+'\')">Pokaż wyniki</button></div></div>';
+      h+='<div class="ct-lacts"><button class="btn btn-sm ct-post-cta" onclick="event.stopPropagation();ctPostOpen(\''+c.id+'\')" title="Post — Social Media: grafika i tekst z wynikami" aria-label="Post — Social Media: '+escAttr(c.name)+'">📣 Post</button><button class="btn btn-s btn-sm" onclick="event.stopPropagation();ctOpen(\''+c.id+'\')">Pokaż wyniki</button></div></div>';
     });
     h+='</div></div>';
   }
@@ -12196,6 +12213,7 @@ function ctRenderDetail(){
   h+='<div class="hs-p" style="margin:4px 0 0">'+ctPeriod(c)+(c.desc?' · „'+esc(c.desc)+'"':'')+'</div></div>';
   h+='<div class="ct-actions">';
   if(ed&&st!=='done')h+='<button class="btn btn-p btn-sm" onclick="deGoTab(\'empsales\')" title="Raporty „Sprzedaż użytkowników” wklejasz w Wprowadź dane → Sprzedaż pracownika — konkurs pobiera je sam">➕ Wklej raport</button>';
+  h+='<button class="btn btn-sm ct-post-cta" onclick="ctPostOpen(\''+c.id+'\')" title="Grafika z wynikami i gotowy tekst posta na Facebooka, Instagram lub komunikator — pobierz, skopiuj, udostępnij albo wydrukuj">📣 Post — Social Media</button>';
   h+='<button class="btn btn-s btn-sm" onclick="ctProtocol(\''+c.id+'\',\'pdf\')">📄 PDF</button>';
   h+='<button class="btn btn-s btn-sm" onclick="ctProtocol(\''+c.id+'\',\'print\')">🖨️ Drukuj</button>';
   h+='<button class="btn btn-s btn-sm" onclick="ctDipOpen(\''+c.id+'\')">🎓 Dyplomy</button>';
@@ -13104,7 +13122,7 @@ function ctPostRender(){
   h+='<div class="ct-post-prev"><canvas id="ctp-canvas" width="1080" height="1350" role="img" aria-label="Podgląd grafiki posta"></canvas></div>';
   h+='<div class="ct-post-ctrls"><div class="ct-post-f"><span>Format</span>'+seg('fmt',[['feed','Post 4:5'],['square','Kwadrat 1:1'],['story','Story 9:16']])+'</div>';
   h+='<div class="ct-post-f"><span>Motyw</span>'+seg('theme',[['night','Nocny'],['light','Jasny']])+'</div></div>';
-  h+='<div class="ct-post-dl"><button type="button" class="btn btn-s" onclick="ctPostDownload()">⬇️ Pobierz grafikę</button>'+(P.canCopyImg?'<button type="button" class="btn btn-s" onclick="ctPostCopyImg()">📋 Kopiuj grafikę</button>':'')+'</div>';
+  h+='<div class="ct-post-dl"><button type="button" class="btn btn-s" onclick="ctPostDownload()">⬇️ Pobierz grafikę</button>'+(P.canCopyImg?'<button type="button" class="btn btn-s" onclick="ctPostCopyImg()">📋 Kopiuj grafikę</button>':'')+'<button type="button" class="btn btn-s" onclick="ctPostPrint()" title="Drukuje grafikę na kartce A4 (pionowo, z zachowaniem proporcji). Do druku oszczędniej wybrać motyw Jasny.">🖨️ Drukuj grafikę</button></div>';
   // ostrzeżenie o niepełnych danych
   if(['start','early','half','push','late','lastday','after'].indexOf(P.phase)!==-1&&res.dataMax){
     var old=res.outlets.filter(function(o){return res.dataTo[o]!==res.dataMax});
@@ -13284,6 +13302,19 @@ function ctPostDownload(){
     ctPostMark();toast('Zapisano grafikę posta','ok');
   });
 }
+// Wydruk grafiki bez pobierania pliku: obraz z podglądu trafia na A4 w oknie drukowania
+function ctPostPrint(){
+  ctPostBlob().then(function(b){
+    if(!b){toast('Grafika jeszcze się przygotowuje — spróbuj za chwilę','in');return}
+    var rd=new FileReader();
+    rd.onload=function(){
+      ctPrintFit(rd.result,ctPostFileName().replace(/\.png$/,''));
+      ctPostMark();toast('Otwieram okno drukowania…','in');
+    };
+    rd.onerror=function(){toast('Nie udało się przygotować wydruku','er')};
+    rd.readAsDataURL(b);
+  });
+}
 function ctPostShare(){
   var P=S._ctPost,c=ctGet(P.id);
   if(!P.blob){toast('Grafika jeszcze się przygotowuje — spróbuj za chwilę','in');ctPostBlob();return}
@@ -13461,18 +13492,28 @@ function ctWrap(x,text,maxW){
   return lines.length?lines:[''];
 }
 function ctLoadImg(src){return new Promise(function(res){if(!src){res(null);return}var i=new Image();i.onload=function(){res(i)};i.onerror=function(){res(null)};i.src=src})}
-function ctPrintImages(urls,landscape){
+// Wydruk przez ukrytą ramkę: drukuje dopiero po wczytaniu wszystkich obrazów
+function ctPrintDoc(html,cleanup){
   var fr=document.createElement('iframe');
   fr.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden';
+  fr.setAttribute('aria-hidden','true');
   document.body.appendChild(fr);
   var doc=fr.contentWindow.document;
-  doc.open();
-  doc.write('<!doctype html><html><head><meta charset="utf-8"><title>Wydruk</title><style>@page{size:A4 '+(landscape?'landscape':'portrait')+';margin:0}html,body{margin:0;padding:0}img{display:block;width:'+(landscape?'297mm;height:210mm':'210mm;height:297mm')+';page-break-after:always;break-after:page}img:last-child{page-break-after:auto;break-after:auto}</style></head><body>'+urls.map(function(u){return '<img src="'+u+'">'}).join('')+'</body></html>');
-  doc.close();
+  doc.open();doc.write(html);doc.close();
   var imgs=doc.images,left=imgs.length;
-  function doPrint(){setTimeout(function(){try{fr.contentWindow.focus();fr.contentWindow.print()}catch(e){toast('Nie udało się otworzyć wydruku','er')}setTimeout(function(){fr.remove()},60000)},200)}
+  function doPrint(){setTimeout(function(){try{fr.contentWindow.focus();fr.contentWindow.print()}catch(e){toast('Nie udało się otworzyć wydruku','er')}setTimeout(function(){fr.remove();if(cleanup)cleanup()},60000)},200)}
   if(!left)doPrint();
   Array.prototype.forEach.call(imgs,function(im){if(im.complete){if(--left===0)doPrint()}else im.onload=im.onerror=function(){if(--left===0)doPrint()}});
+  return fr;
+}
+// Strony A4 wypełnione obrazami (protokół, dyplomy)
+function ctPrintImages(urls,landscape){
+  return ctPrintDoc('<!doctype html><html><head><meta charset="utf-8"><title>Wydruk</title><style>@page{size:A4 '+(landscape?'landscape':'portrait')+';margin:0}html,body{margin:0;padding:0}img{display:block;width:'+(landscape?'297mm;height:210mm':'210mm;height:297mm')+';page-break-after:always;break-after:page}img:last-child{page-break-after:auto;break-after:auto}</style></head><body>'+urls.map(function(u){return '<img src="'+u+'">'}).join('')+'</body></html>');
+}
+// Jedna grafika na A4 pionowo z zachowaniem proporcji (posty 4:5, 1:1, 9:16): wyśrodkowana, margines 10 mm
+function ctPrintFit(url,title,cleanup){
+  var W=210,H=297,M=10;
+  return ctPrintDoc('<!doctype html><html><head><meta charset="utf-8"><title>'+esc(title||'Wydruk')+'</title><style>@page{size:A4 portrait;margin:0}html,body{margin:0;padding:0}.pg{width:'+W+'mm;height:'+H+'mm;display:flex;align-items:center;justify-content:center;overflow:hidden}img{display:block;width:auto;height:auto;max-width:'+(W-2*M)+'mm;max-height:'+(H-2*M)+'mm}</style></head><body><div class="pg"><img src="'+url+'" alt=""></div></body></html>',cleanup);
 }
 function ctSavePDF(urls,landscape,fileName){
   var jsPDF=window.jspdf&&window.jspdf.jsPDF;if(!jsPDF){toast('Biblioteka PDF nie załadowana','er');return;}
