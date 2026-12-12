@@ -529,6 +529,13 @@ textarea.fi{resize:vertical}
 .fc-cfg-m{font-size:.72rem;color:var(--tx2);line-height:1.45}
 .fc-count{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:22px;padding:0 7px;border-radius:11px;background:var(--sur2);border:1px solid var(--brd);font-size:.7rem;font-weight:700;color:var(--tx2);font-family:var(--fm)}
 .fc-seg button{padding:5px 10px;font-size:.7rem}
+.de-card.fc-drop{position:relative}
+.fc-drop-hint{font-size:.7rem;color:var(--tx3)}
+.fc-drop-ov{display:none;position:absolute;inset:0;z-index:5;border-radius:inherit;border:2px dashed var(--acc);background:rgba(var(--acc-rgb),.10);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);align-items:center;justify-content:center;padding:18px;pointer-events:none}
+.fc-drop.fc-drag>.fc-drop-ov{display:flex}
+.fc-drop-ov-in{background:var(--sur);border:1px solid var(--brd);border-radius:12px;padding:14px 20px;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.18);max-width:460px}
+.fc-drop-ov-t{font-size:.92rem;font-weight:700;color:var(--acc);display:flex;align-items:center;justify-content:center;gap:8px}
+.fc-drop-ov-s{font-size:.72rem;color:var(--tx2);margin-top:4px;line-height:1.45}
 @media(max-width:640px){.de-chips.fc-chips{grid-template-columns:repeat(2,minmax(0,1fr))}.fc-chip-s{white-space:normal}.fc-cfg-row{grid-template-columns:1fr;gap:6px}.fc-cfg-hd{display:none}.cc.fc-cc{height:210px}.fc-evo-sel{flex:1 1 100%}}
 .de-warn-act>span{flex:1;min-width:200px}
 .de-confirm-list{margin:6px 0 0 18px;font-size:.8rem}
@@ -5789,7 +5796,7 @@ var APP_BUILD_DATE='2026-12-12';
 var CHANGELOG=[
   {v:'4.6.0',date:'2026-12-12',changes:[
     'Post — Social Media: nowy format „A4” do druku (proporcje kartki 210×297 mm, grafika w podwójnej rozdzielczości) — cała treść mieści się na jednej stronie A4; „Drukuj grafikę” w tym formacie wypełnia kartkę z marginesem 6 mm',
-    'Nowa zakładka „🛏️ Raport Forecast” w Wprowadź dane: wczytywanie raportu Opera „Package Forecast – Summary” z PDF (także kilku plików naraz) albo z wklejonego tekstu — pokoje, dorośli, dzieci, przyjazdy/wyjazdy, śniadania (SNI) i obiadokolacje (DIN) na ok. 14 dni, z podglądem i kontrolą sumy',
+    'Nowa zakładka „🛏️ Raport Forecast” w Wprowadź dane: wczytywanie raportu Opera „Package Forecast – Summary” z PDF (przyciskiem albo przeciągając plik — także kilka naraz — na pole „Źródło”) albo z wklejonego tekstu — pokoje, dorośli, dzieci, przyjazdy/wyjazdy, śniadania (SNI) i obiadokolacje (DIN) na ok. 14 dni, z podglądem i kontrolą sumy',
     'Każdy raport zapisuje się osobno (lokalnie i w chmurze, kolekcja „forecasts”); raport z dnia pobytu (D+0) służy jako wartość rzeczywista do oceny wcześniejszych prognoz',
     'Wiarygodność raportów: średnia zmiana i wiarygodność (100% − średni błąd) osobno dla każdego wyprzedzenia D+1…D+13 i każdego parametru, wykres oraz „Jak zmieniała się prognoza dnia” w kolejnych raportach',
     'Prognoza obłożenia i posiłków skorygowana o średnie zmiany z historii raportów, z zakresem (ok. 80%) i wykresem — korekta włącza się po 3 porównaniach dla danego wyprzedzenia',
@@ -17222,7 +17229,12 @@ function fcPdfText(file){
 }
 function fcHandleFile(input){
   var files=Array.prototype.slice.call((input.files)||[]);input.value='';
+  fcProcessFiles(files);
+}
+function fcProcessFiles(files){
   if(!files.length)return;
+  if(!canEdit()){toast('Brak uprawnień do edycji','er');return;}
+  if(!S.pid){toast('Wybierz obiekt docelowy w sidebarze','er');return;}
   if(files.length===1){
     deBusy('fc-preview','Analizuję plik PDF…');
     fcPdfText(files[0]).then(function(txt){fcIngest(txt,'pdf',files[0].name)}).catch(function(err){
@@ -17243,14 +17255,45 @@ function fcHandleFile(input){
     });
   },Promise.resolve()).then(function(){
     S._fcParsed=null;
-    var h='<div class="de-chips fc-chips">'+fcChip('Zapisane raporty',String(ok.length))+fcChip('Pominięte pliki',String(bad.length))+'</div>';
-    if(ok.length)h+='<p class="hs-p">Zapisano raporty z dni: '+ok.map(function(p){return fcLabelFull(p.from)}).sort().join(', ')+'.</p>';
+    var days=[];ok.forEach(function(p){if(days.indexOf(p.from)<0)days.push(p.from)});days.sort();
+    var h='<div class="de-chips fc-chips">'+fcChip('Zapisane raporty',String(days.length))+fcChip('Pominięte pliki',String(bad.length))+'</div>';
+    if(days.length)h+='<p class="hs-p">Zapisano raporty z dni: '+days.map(fcLabelFull).join(', ')+'.'+(ok.length>days.length?' Kilka plików dotyczyło tego samego dnia — zachowano ostatni.':'')+'</p>';
     if(bad.length)h+='<div class="hs-warn" style="margin:8px 0 0">Nie rozpoznano raportu Forecast w plikach: '+bad.map(esc).join(', ')+'.</div>';
     dePreviewSet('fc-preview',h,true);
-    if(ok.length)toast('Zapisano '+ok.length+' raport(y) Forecast','ok');
+    if(days.length)toast('Zapisano '+days.length+' raport(y) Forecast','ok');
     fcRenderBody();deCompleteRefresh();
   });
 }
+// Przeciąganie plików PDF na kartę „Źródło” (jeden plik → podgląd, kilka → zapis od razu z podsumowaniem)
+function fcIsFileDrag(e){var t=e.dataTransfer&&e.dataTransfer.types;return !!t&&Array.prototype.indexOf.call(t,'Files')!==-1}
+function fcBindDrop(){
+  var card=document.getElementById('fc-src-card');if(!card||card._fcDrop)return;
+  card._fcDrop=true;var depth=0;
+  function on(v){card.classList.toggle('fc-drag',v)}
+  card.addEventListener('dragenter',function(e){if(!fcIsFileDrag(e))return;e.preventDefault();depth++;on(true)});
+  card.addEventListener('dragover',function(e){if(!fcIsFileDrag(e))return;e.preventDefault();e.dataTransfer.dropEffect='copy'});
+  card.addEventListener('dragleave',function(e){if(!fcIsFileDrag(e))return;depth=Math.max(0,depth-1);if(!depth)on(false)});
+  card.addEventListener('drop',function(e){
+    if(!fcIsFileDrag(e))return;
+    e.preventDefault();e.stopPropagation();depth=0;on(false);
+    var all=Array.prototype.slice.call(e.dataTransfer.files||[]);
+    var pdfs=all.filter(function(f){return /\.pdf$/i.test(f.name)||f.type==='application/pdf'});
+    if(!pdfs.length){toast('Upuść plik PDF z raportem Forecast','er');return;}
+    if(pdfs.length<all.length)toast('Pominięto pliki inne niż PDF: '+(all.length-pdfs.length),'in');
+    fcProcessFiles(pdfs);
+  });
+}
+// Upuszczenie pliku obok pola nie może otworzyć PDF-a zamiast aplikacji
+(function(){
+  function inZone(e){return e.target&&e.target.closest&&e.target.closest('#fc-src-card')}
+  window.addEventListener('dragover',function(e){if(fcIsFileDrag(e)&&!inZone(e)){e.preventDefault();e.dataTransfer.dropEffect='none'}});
+  window.addEventListener('drop',function(e){
+    if(!fcIsFileDrag(e)||inZone(e))return;
+    e.preventDefault();
+    var v=document.getElementById('v-forecast');
+    if(v&&v.offsetParent!==null)toast('Upuść plik w polu „Źródło — raport Opera”','in');
+  });
+})();
 function fcSaveParsed(){
   var p=S._fcParsed;if(!p)return;
   if(!canEdit()){toast('Brak uprawnień do edycji','er');return;}
@@ -17298,15 +17341,17 @@ function renderForecast(){
   var ro=!canEdit();
   if(!S.pid){el.innerHTML=emptyStateHTML('🛏️','Brak obiektu','Dodaj obiekt hotelowy, aby wgrywać raporty Forecast.','','');return;}
   var h=deHead('🛏️','Raport Forecast','Raport Opera <strong>„Package Forecast – Summary”</strong> — obłożenie hotelu (pokoje, dorośli, dzieci, przyjazdy i wyjazdy) oraz liczba posiłków (śniadania SNI, obiadokolacje DIN) na ok. 14 dni do przodu. Wgrywaj raport codziennie: aplikacja porównuje kolejne raporty, liczy, o ile średnio zmieniają się liczby i jak wiarygodna jest prognoza na D+1, D+2… — i na tej podstawie koryguje obłożenie oraz symuluje przychód outletów.');
-  h+=deCardOpen(1,'Źródło — raport Opera');
+  h+=deCardOpen(1,'Źródło — raport Opera','','fc-src-card',ro?'':'fc-drop');
   h+=deSource({id:'fc',ro:ro,onParse:'fcParseClick()',
-    hint:'Wczytaj plik PDF z Opery albo wklej skopiowany tekst raportu (możesz też zrobić zdjęcie wydruku). Generuj raport zawsze <strong>od dnia bieżącego</strong> — pierwszy dzień raportu jest wtedy wartością rzeczywistą, z którą aplikacja porównuje wcześniejsze prognozy. Kolejny raport z tego samego dnia zastępuje poprzedni.',
-    files:deFileRow([{label:'📄 Raport Forecast (PDF)',onclick:'fcTriggerFile()',title:'Opera → Package Forecast – Summary zapisany jako PDF; można wybrać kilka plików naraz'}])+
+    hint:'Przeciągnij tutaj plik PDF z Opery (albo kilka naraz), wczytaj go przyciskiem albo wklej skopiowany tekst raportu (możesz też zrobić zdjęcie wydruku). Generuj raport zawsze <strong>od dnia bieżącego</strong> — pierwszy dzień raportu jest wtedy wartością rzeczywistą, z którą aplikacja porównuje wcześniejsze prognozy. Kolejny raport z tego samego dnia zastępuje poprzedni.',
+    files:deFileRow([{label:'📄 Raport Forecast (PDF)',onclick:'fcTriggerFile()',title:'Opera → Package Forecast – Summary zapisany jako PDF; można wybrać kilka plików naraz'}]).replace(/<\/div>$/,'<span class="fc-drop-hint">lub przeciągnij pliki PDF na to pole</span></div>')+
       '<input type="file" id="fi-fc" accept=".pdf,application/pdf" multiple style="display:none" onchange="fcHandleFile(this)">'});
+  if(!ro)h+='<div class="fc-drop-ov" aria-hidden="true"><div class="fc-drop-ov-in"><div class="fc-drop-ov-t">📄 Upuść plik PDF z raportem Forecast</div><div class="fc-drop-ov-s">Jeden plik — podgląd przed zapisem · kilka plików — zapis od razu z podsumowaniem</div></div></div>';
   h+='</div>';
   if(!ro)h+=dePreviewCard(2,'fc-preview','');
   h+='<div id="fc-body"></div>';
   el.innerHTML=h;
+  if(!ro)fcBindDrop();
   if(S._fcParsed&&!ro)fcRenderPreview();
   fcRenderBody();
 }
