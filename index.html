@@ -530,6 +530,31 @@ textarea.fi{resize:vertical}
 .fc-count{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:22px;padding:0 7px;border-radius:11px;background:var(--sur2);border:1px solid var(--brd);font-size:.7rem;font-weight:700;color:var(--tx2);font-family:var(--fm)}
 .fc-seg button{padding:5px 10px;font-size:.7rem}
 .de-card.fc-drop{position:relative}
+.fc-imp-sum{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.8rem;color:var(--tx2);line-height:1.55}
+.fc-imp-sum>span:first-child{flex:1;min-width:220px}
+.fc-cal-wrap{position:relative;display:inline-flex}
+.fc-cal-btn{white-space:nowrap}
+.fc-cal-pop{position:absolute;top:calc(100% + 6px);left:0;z-index:600;width:296px;max-width:calc(100vw - 16px);background:var(--sur);border:1px solid var(--brd2);border-radius:13px;box-shadow:0 10px 40px rgba(0,0,0,.35);padding:14px;animation:pkIn .15s ease;text-transform:none;letter-spacing:0;font-family:var(--fb);font-weight:400;color:var(--tx)}
+.fc-cal-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--brd)}
+.fc-cal-nav strong{font-size:.88rem;color:var(--tx);font-weight:700}
+.fc-cd{display:flex;align-items:center;justify-content:center;height:32px;font-size:.74rem;border-radius:7px;color:var(--tx2);border:1px solid transparent;font-family:var(--fb);line-height:1}
+.fc-cd.emp{visibility:hidden}
+.fc-cd.has{background:rgba(34,197,94,.2);background:color-mix(in srgb,var(--grn) 22%,transparent);color:var(--grn);font-weight:700;border-color:rgba(34,197,94,.35);border-color:color-mix(in srgb,var(--grn) 40%,transparent)}
+.fc-cd.new{background:var(--grn);color:#fff;font-weight:700;border-color:var(--grn)}
+.fc-cd.gap{border:1px dashed var(--red);color:var(--tx3)}
+.fc-cd.tod{outline:2px solid var(--acc);outline-offset:1px}
+.fc-cd[data-tt]{cursor:pointer}
+.fc-cd.pick{box-shadow:0 0 0 2px var(--tx2)}
+.fc-cal-info{font-size:.7rem;color:var(--tx);line-height:1.45;margin-top:8px}
+.fc-cal-info:empty{display:none}
+.fc-cal-sum{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.72rem;color:var(--tx2);margin-top:10px;padding-top:8px;border-top:1px solid var(--brd)}
+.fc-cal-jump{display:inline-flex;gap:4px}
+.fc-cal-jump button{background:var(--sur2);border:1px solid var(--brd);color:var(--tx2);border-radius:6px;padding:3px 8px;font-size:.66rem;cursor:pointer;font-family:var(--fb)}
+.fc-cal-jump button:hover{border-color:var(--acc);color:var(--acc)}
+.fc-cal-leg{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;font-size:.66rem;color:var(--tx3)}
+.fc-cal-leg span{display:inline-flex;align-items:center;gap:5px}
+.fc-cal-leg i.fc-cd{display:inline-block;width:12px;height:12px;border-radius:3px;padding:0}
+.fc-cal-leg i.fc-cd.gap{border-width:1px}
 .fc-drop-hint{font-size:.7rem;color:var(--tx3)}
 .fc-drop-ov{display:none;position:absolute;inset:0;z-index:5;border-radius:inherit;border:2px dashed var(--acc);background:rgba(var(--acc-rgb),.10);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);align-items:center;justify-content:center;padding:18px;pointer-events:none}
 .fc-drop.fc-drag>.fc-drop-ov{display:flex}
@@ -5797,6 +5822,7 @@ var CHANGELOG=[
   {v:'4.6.0',date:'2026-12-12',changes:[
     'Post — Social Media: nowy format „A4” do druku (proporcje kartki 210×297 mm, grafika w podwójnej rozdzielczości) — cała treść mieści się na jednej stronie A4; „Drukuj grafikę” w tym formacie wypełnia kartkę z marginesem 6 mm',
     'Nowa zakładka „🛏️ Raport Forecast” w Wprowadź dane: wczytywanie raportu Opera „Package Forecast – Summary” z PDF (przyciskiem albo przeciągając plik — także kilka naraz — na pole „Źródło”) albo z wklejonego tekstu — pokoje, dorośli, dzieci, przyjazdy/wyjazdy, śniadania (SNI) i obiadokolacje (DIN) na ok. 14 dni, z podglądem i kontrolą sumy',
+    'Kalendarz raportów (ikona 📅 w podsumowaniu wczytania i w „Zapisanych raportach”): dni z zapisanym raportem na zielono, wgrane teraz — ciemnozielone, luki obrysowane na czerwono; po kliknięciu dnia szczegóły raportu',
     'Każdy raport zapisuje się osobno (lokalnie i w chmurze, kolekcja „forecasts”); raport z dnia pobytu (D+0) służy jako wartość rzeczywista do oceny wcześniejszych prognoz',
     'Wiarygodność raportów: średnia zmiana i wiarygodność (100% − średni błąd) osobno dla każdego wyprzedzenia D+1…D+13 i każdego parametru, wykres oraz „Jak zmieniała się prognoza dnia” w kolejnych raportach',
     'Prognoza obłożenia i posiłków skorygowana o średnie zmiany z historii raportów, z zakresem (ok. 80%) i wykresem — korekta włącza się po 3 porównaniach dla danego wyprzedzenia',
@@ -17256,8 +17282,12 @@ function fcProcessFiles(files){
   },Promise.resolve()).then(function(){
     S._fcParsed=null;
     var days=[];ok.forEach(function(p){if(days.indexOf(p.from)<0)days.push(p.from)});days.sort();
+    S._fcLastImport=days.slice();if(!S._fcCalM)S._fcCalM={};delete S._fcCalM['import'];delete S._fcCalM['saved'];
     var h='<div class="de-chips fc-chips">'+fcChip('Zapisane raporty',String(days.length))+fcChip('Pominięte pliki',String(bad.length))+'</div>';
-    if(days.length)h+='<p class="hs-p">Zapisano raporty z dni: '+days.map(fcLabelFull).join(', ')+'.'+(ok.length>days.length?' Kilka plików dotyczyło tego samego dnia — zachowano ostatni.':'')+'</p>';
+    if(days.length){
+      var gaps=fcDiff(days[0],days[days.length-1])+1-days.length;
+      h+='<div class="fc-imp-sum"><span>Zapisano raporty z <strong>'+days.length+' '+ctPl(days.length,'dnia','dni','dni')+'</strong>'+(days.length>1?': '+fcLabelFull(days[0])+' – '+fcLabelFull(days[days.length-1]):': '+fcLabelFull(days[0]))+(gaps>0?' · brak raportu w '+gaps+' '+ctPl(gaps,'dniu','dniach','dniach')+' tego zakresu':'')+'.'+(ok.length>days.length?' Kilka plików dotyczyło tego samego dnia — zachowano ostatni.':'')+'</span>'+fcCalBtnHTML('import','Pokaż w kalendarzu')+'</div>';
+    }
     if(bad.length)h+='<div class="hs-warn" style="margin:8px 0 0">Nie rozpoznano raportu Forecast w plikach: '+bad.map(esc).join(', ')+'.</div>';
     dePreviewSet('fc-preview',h,true);
     if(days.length)toast('Zapisano '+days.length+' raport(y) Forecast','ok');
@@ -17298,7 +17328,7 @@ function fcSaveParsed(){
   var p=S._fcParsed;if(!p)return;
   if(!canEdit()){toast('Brak uprawnień do edycji','er');return;}
   fcSaveReport(S.pid,p);
-  S._fcParsed=null;
+  S._fcParsed=null;S._fcLastImport=[p.from];if(S._fcCalM)delete S._fcCalM['saved'];
   deDraftClear('fc');
   var ta=document.getElementById('fc-input');if(ta)ta.value='';
   dePreviewSet('fc-preview','');
@@ -17540,9 +17570,69 @@ function fcRevCardHTML(hz,rev){
   return h;
 }
 
+/* ── Kalendarz raportów (po kliknięciu ikony): zielone dni = zapisany raport ── */
+function fcCalBtnHTML(ctx,label){
+  return '<span class="fc-cal-wrap" id="fc-cal-wrap-'+ctx+'"><button type="button" class="btn btn-s btn-sm fc-cal-btn" onclick="fcCalToggle(\''+ctx+'\',event)" title="Kalendarz — dni z zapisanym raportem Forecast">📅 '+label+'</button>'+
+    '<div class="fc-cal-pop" id="fc-cal-pop-'+ctx+'" style="display:none" onclick="event.stopPropagation()"></div></span>';
+}
+function fcCalCloseAll(){document.querySelectorAll('.fc-cal-pop').forEach(function(p){p.style.display='none'})}
+document.addEventListener('click',function(e){if(!e.target||!e.target.closest||!e.target.closest('.fc-cal-wrap'))fcCalCloseAll()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')fcCalCloseAll()});
+function fcCalToggle(ctx,ev){
+  if(ev)ev.stopPropagation();
+  var pop=document.getElementById('fc-cal-pop-'+ctx);if(!pop)return;
+  var open=pop.style.display==='none';
+  fcCalCloseAll();
+  if(!open)return;
+  if(!S._fcCalM)S._fcCalM={};
+  if(!S._fcCalM[ctx]){
+    var src=(ctx==='import'&&S._fcLastImport&&S._fcLastImport.length)?S._fcLastImport:Object.keys(fcAll(S.pid)).sort();
+    S._fcCalM[ctx]=src.length?src[src.length-1].slice(0,7):fcToday().slice(0,7);
+  }
+  fcCalRender(ctx);
+  pop.style.left='0';pop.style.right='auto';pop.style.display='block';
+  var r=pop.getBoundingClientRect();
+  if(r.right>window.innerWidth-8){pop.style.left='auto';pop.style.right='0';}
+  r=pop.getBoundingClientRect();
+  if(r.left<8){pop.style.right='auto';pop.style.left=(8-pop.parentNode.getBoundingClientRect().left)+'px';}
+}
+function fcCalInfo(el){var pop=el.closest('.fc-cal-pop'),box=pop&&pop.querySelector('.fc-cal-info');if(!box)return;pop.querySelectorAll('.fc-cd.pick').forEach(function(x){x.classList.remove('pick')});el.classList.add('pick');box.textContent=el.getAttribute('data-tt')}
+function fcCalNav(ctx,dir){var ym=S._fcCalM[ctx];S._fcCalM[ctx]=dir<0?prevM(ym):nextM(ym);fcCalRender(ctx)}
+function fcCalJump(ctx,where){
+  var k=Object.keys(fcAll(S.pid)).sort();if(!k.length)return;
+  S._fcCalM[ctx]=(where==='first'?k[0]:k[k.length-1]).slice(0,7);fcCalRender(ctx);
+}
+function fcCalRender(ctx){
+  var pop=document.getElementById('fc-cal-pop-'+ctx);if(!pop)return;
+  var ym=S._fcCalM[ctx],y=+ym.slice(0,4),m=+ym.slice(5,7);
+  var map=fcAll(S.pid),keys=Object.keys(map).sort(),fresh={},anyFresh=false;
+  (S._fcLastImport||[]).forEach(function(d){if(map[d]){fresh[d]=true;anyFresh=true}});
+  var first=keys[0],last=keys[keys.length-1],today=fcToday();
+  var dimM=new Date(y,m,0).getDate(),lead=(new Date(y,m-1,1).getDay()+6)%7,nIn=0,gapIn=0,newIn=0;
+  var h='<div class="fc-cal-nav"><button type="button" class="yr-btn" onclick="fcCalNav(\''+ctx+'\',-1)" aria-label="Poprzedni miesiąc">◀</button><strong>'+mLabelFull(ym)+'</strong><button type="button" class="yr-btn" onclick="fcCalNav(\''+ctx+'\',1)" aria-label="Następny miesiąc">▶</button></div>';
+  h+='<div class="cal-hd">'+['Pn','Wt','Śr','Cz','Pt','Sb','Nd'].map(function(d){return '<div class="cal-dh">'+d+'</div>'}).join('')+'</div><div class="cal-dg">';
+  for(var i=0;i<lead;i++)h+='<div class="fc-cd emp"></div>';
+  for(var d=1;d<=dimM;d++){
+    var iso=fcIso(y,m,d),R=map[iso],cls='fc-cd',tt='';
+    if(R){
+      cls+=fresh[iso]?' new':' has';nIn++;if(fresh[iso])newIn++;
+      var r0=R.days&&R.days[iso];
+      tt='Raport z '+fcLabelFull(iso)+' · '+fcLabel(R.from)+'–'+fcLabel(R.to)+(R.gen?' · wygenerowano '+fcLabelFull(R.gen)+(R.genTime?' '+R.genTime:''):'')+(r0?' · osoby D+0: '+fcVal(r0,'persons')+', posiłki: '+fcVal(r0,'tot'):'')+(fresh[iso]?' · wgrany teraz':'');
+    } else if(first&&iso>first&&iso<last){cls+=' gap';gapIn++;tt='Brak raportu z '+fcLabelFull(iso);}
+    if(iso===today)cls+=' tod';
+    h+='<div class="'+cls+'"'+(tt?' title="'+escAttr(tt)+'" data-tt="'+escAttr(tt)+'" onclick="fcCalInfo(this)"':'')+'>'+d+'</div>';
+  }
+  h+='</div><div class="fc-cal-info" id="fc-cal-info-'+ctx+'"></div>';
+  h+='<div class="fc-cal-sum"><span>'+(nIn?'<strong>'+nIn+'</strong> '+ctPl(nIn,'raport','raporty','raportów')+' w miesiącu'+(newIn&&newIn<nIn?' (wgrane teraz: '+newIn+')':''):'Brak raportów w tym miesiącu')+(gapIn?' · luki: '+gapIn+' '+ctPl(gapIn,'dzień','dni','dni'):'')+'</span>';
+  if(keys.length)h+='<span class="fc-cal-jump"><button type="button" onclick="fcCalJump(\''+ctx+'\',\'first\')">pierwszy</button><button type="button" onclick="fcCalJump(\''+ctx+'\',\'last\')">najnowszy</button></span>';
+  h+='</div>';
+  h+='<div class="fc-cal-leg"><span><i class="fc-cd has"></i>raport zapisany</span>'+(anyFresh?'<span><i class="fc-cd new"></i>wgrany teraz</span>':'')+'<span><i class="fc-cd gap"></i>brak raportu</span></div>';
+  pop.innerHTML=h;
+}
+
 function fcSavedCardHTML(list){
   var ro=!canEdit(),all=!!S._fcShowAll,rows=list.slice().reverse(),shown=all?rows:rows.slice(0,10);
-  var h=deCardOpen(0,'🗂️ Zapisane raporty','<span class="de-title-right"><span class="fc-count">'+list.length+'</span></span>','fc-card-saved');
+  var h=deCardOpen(0,'🗂️ Zapisane raporty','<span class="de-title-right">'+fcCalBtnHTML('saved','Kalendarz')+'<span class="fc-count">'+list.length+'</span></span>','fc-card-saved');
   h+='<div class="tbl-wrap"><table class="fc-tbl"><thead><tr><th>Raport z dnia</th><th>Zakres</th><th>Wygenerowano</th><th>Źródło</th><th class="fc-num">Osoby D+0</th><th class="fc-num">Posiłki D+0</th>'+(ro?'':'<th></th>')+'</tr></thead><tbody>';
   shown.forEach(function(R){
     var r0=R.days[R.from];
