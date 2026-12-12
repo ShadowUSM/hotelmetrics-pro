@@ -498,6 +498,38 @@ textarea.fi{resize:vertical}
 .de-draft-note{font-size:.7rem;color:var(--acc);margin-top:6px}
 .de-draft-note:empty{display:none}
 .de-warn-act{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+/* ── RAPORT FORECAST ── */
+.fc-tbl{min-width:640px}
+.fc-tbl th.fc-num,.fc-tbl td.fc-num{text-align:right}
+.fc-tbl td{vertical-align:top}
+.fc-tbl td.fc-num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.fc-tbl td.fc-num strong{font-family:var(--fm)}
+.fc-sub{display:block;font-size:.62rem;color:var(--tx3);font-weight:400;margin-top:2px;white-space:nowrap;font-family:inherit}
+.fc-dow{font-size:.66rem;color:var(--tx3);font-weight:600}
+.fc-dc{white-space:nowrap}
+.fc-we>strong{color:var(--acc)}
+.fc-adj{color:var(--acc)}
+.fc-tot td{background:var(--sur2);border-top:1px solid var(--brd2)}
+.fc-ok{color:var(--grn)}.fc-mid{color:var(--warn)}.fc-low{color:var(--red)}
+.fc-up{color:var(--grn)!important}.fc-dn{color:var(--red)!important}
+.cc.fc-cc{margin:0 0 12px;height:250px;padding:12px 14px;position:relative}
+.cc.fc-cc canvas{max-height:none}
+.fc-note{font-size:.7rem;color:var(--tx3);line-height:1.55;margin:10px 0 0}
+.fc-chip-s{font-size:.62rem;color:var(--tx3);margin-top:2px;white-space:nowrap}
+.de-chips.fc-chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,220px));gap:8px}
+.fc-chips .de-chip{min-width:0}
+.fc-evo{margin-top:16px;padding-top:14px;border-top:1px dashed var(--brd)}
+.fc-evo-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.fc-evo-sel{flex:0 1 300px;width:auto;min-width:220px}
+.fc-cfg{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.fc-cfg-row{display:grid;grid-template-columns:minmax(120px,.8fr) minmax(190px,240px) minmax(0,1.7fr);gap:12px;align-items:center;border:1px solid var(--brd);border-radius:10px;padding:8px 12px;min-height:54px}
+.fc-cfg-hd{border:none;min-height:0;padding:0 12px;font-size:.6rem;text-transform:uppercase;letter-spacing:.08em;color:var(--tx3)}
+.fc-cfg-name{font-size:.82rem;font-weight:700;color:var(--tx);overflow-wrap:anywhere}
+.fc-cfg-row .fi{font-size:.78rem;padding:0 9px;height:36px}
+.fc-cfg-m{font-size:.72rem;color:var(--tx2);line-height:1.45}
+.fc-count{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:22px;padding:0 7px;border-radius:11px;background:var(--sur2);border:1px solid var(--brd);font-size:.7rem;font-weight:700;color:var(--tx2);font-family:var(--fm)}
+.fc-seg button{padding:5px 10px;font-size:.7rem}
+@media(max-width:640px){.de-chips.fc-chips{grid-template-columns:repeat(2,minmax(0,1fr))}.fc-chip-s{white-space:normal}.fc-cfg-row{grid-template-columns:1fr;gap:6px}.fc-cfg-hd{display:none}.cc.fc-cc{height:210px}.fc-evo-sel{flex:1 1 100%}}
 .de-warn-act>span{flex:1;min-width:200px}
 .de-confirm-list{margin:6px 0 0 18px;font-size:.8rem}
 .de-complete{margin:0 0 16px;padding:12px 14px;border:1px solid var(--brd);border-radius:14px;background:var(--sur)}
@@ -5746,8 +5778,8 @@ function fsWrite(ref,data){
 /* ═══════════════════════════════════════════
    WERSJA APLIKACJI I CHANGELOG
 ═══════════════════════════════════════════ */
-var APP_VERSION='4.5.2';
-var APP_BUILD_DATE='2026-12-01';
+var APP_VERSION='4.6.0';
+var APP_BUILD_DATE='2026-12-12';
 
 // Numeracja wersji (semver uproszczony): MAJOR.MINOR.PATCH
 // — MINOR (środkowa cyfra) rośnie przy nowych funkcjach / większych zmianach: 2.6.0 → 2.7.0
@@ -5755,6 +5787,17 @@ var APP_BUILD_DATE='2026-12-01';
 // Najnowsza wersja na górze. Każda kolejna aktualizacja aplikacji
 // powinna dopisać tu nowy wpis oraz podnieść APP_VERSION powyżej.
 var CHANGELOG=[
+  {v:'4.6.0',date:'2026-12-12',changes:[
+    'Post — Social Media: nowy format „A4” do druku (proporcje kartki 210×297 mm, grafika w podwójnej rozdzielczości) — cała treść mieści się na jednej stronie A4; „Drukuj grafikę” w tym formacie wypełnia kartkę z marginesem 6 mm',
+    'Nowa zakładka „🛏️ Raport Forecast” w Wprowadź dane: wczytywanie raportu Opera „Package Forecast – Summary” z PDF (także kilku plików naraz) albo z wklejonego tekstu — pokoje, dorośli, dzieci, przyjazdy/wyjazdy, śniadania (SNI) i obiadokolacje (DIN) na ok. 14 dni, z podglądem i kontrolą sumy',
+    'Każdy raport zapisuje się osobno (lokalnie i w chmurze, kolekcja „forecasts”); raport z dnia pobytu (D+0) służy jako wartość rzeczywista do oceny wcześniejszych prognoz',
+    'Wiarygodność raportów: średnia zmiana i wiarygodność (100% − średni błąd) osobno dla każdego wyprzedzenia D+1…D+13 i każdego parametru, wykres oraz „Jak zmieniała się prognoza dnia” w kolejnych raportach',
+    'Prognoza obłożenia i posiłków skorygowana o średnie zmiany z historii raportów, z zakresem (ok. 80%) i wykresem — korekta włącza się po 3 porównaniach dla danego wyprzedzenia',
+    'Symulacja przychodu outletów na najbliższe dni: skorygowane obłożenie × przychód na gościa (z dni z raportem i sprzedażą dzienną — wskaźnik dobierany automatycznie; wcześniej z miesięcy z liczbą gości albo ze średniej dnia tygodnia), z wyborem wskaźnika per outlet',
+    'Raport Forecast rozpoznawany w „Wklej dowolny raport” (tekst i PDF), w pasku kompletności danych i w Asystencie AI (narzędzie prognoza_oblozenia)',
+    'Poprawka: Analityka mogła się zawiesić, gdy nie udało się pobrać pogody do Tablicy rekordów (nieskończone ponawianie) — teraz jedna próba uzupełnienia',
+    'Poprawka: zamiana emoji na ikony nie zapętla się już na emoji spoza zestawu ikon'
+  ]},
   {v:'4.5.2',date:'2026-12-07',changes:[
     'Post — Social Media: przycisk „🖨️ Drukuj grafikę” drukuje grafikę posta od razu, bez pobierania pliku — na kartce A4, wyśrodkowaną, z zachowaniem proporcji (Post 4:5, Kwadrat 1:1, Story 9:16)',
     'Post — Social Media jest teraz widoczny w zakładce Konkursy: wyróżniony przycisk „📣 Post — Social Media” na karcie konkursu i „📣 Post” przy każdym konkursie na liście (dotąd tylko w menu Tablica); na telefonie lista konkursów ma układ kart z przyciskami od razu na widoku'
@@ -6851,7 +6894,9 @@ function loadUserDataFromFirestore(){
       });
       // Konkursy: brak uprawnień do nowej kolekcji (reguły Firestore) nie może zablokować logowania
       var t10=db.collection('properties/'+p.id+'/contests').get().then(function(s){ctLoadFromCloud(p.id,s)}).catch(function(e){console.warn('Konkursy — brak dostępu do chmury:',e&&e.message)});
-      return Promise.all([t1,t2,t3,t4,t5,t6,t7,t8,t9,t10]);
+      // Raporty Forecast — nowa kolekcja; brak uprawnień nie może zablokować logowania
+      var t11=db.collection('properties/'+p.id+'/forecasts').get().then(function(s){fcLoadFromCloud(p.id,s)}).catch(function(e){console.warn('Forecast — brak dostępu do chmury:',e&&e.message)});
+      return Promise.all([t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11]);
     });
     return Promise.all(tasks);
   });
@@ -7432,7 +7477,7 @@ function computeRecords(pid){
   Object.keys(records).forEach(function(k){records[k].sort(function(a,b){return b.value-a.value||b.month.localeCompare(a.month)||b.day-a.day});records[k]=records[k].slice(0,3)});
   return records;
 }
-function renderRecords(target){
+function renderRecords(target,_wxRetried){
   var el=target||document.getElementById('at-records');if(!el)return;
   if(!S.pid||!S.outlets.length){el.innerHTML=emptyStateHTML('🏆','Brak obiektu lub outletów','Wybierz obiekt hotelowy, aby zobaczyć trzy najwyższe dzienne utargi każdego outletu.','+ Przejdź do obiektów',"go('properties')");return;}
   var records=computeRecords(S.pid);
@@ -7461,9 +7506,11 @@ function renderRecords(target){
   var monthsToFetch={};
   Object.keys(records).forEach(function(k){(records[k]||[]).forEach(function(r){if(!r.weather)monthsToFetch[r.month]=true})});
   var monthList=Object.keys(monthsToFetch);
-  if(monthList.length){
+  // Tylko jedna próba uzupełnienia — gdy pogody nie da się pobrać (offline, błąd API), ponowne
+  // renderowanie bez limitu zapętlało się w nieskończoność i blokowało Analitykę.
+  if(monthList.length&&!_wxRetried){
     Promise.all(monthList.map(function(m){return ensureMonthWeather(S.pid,m)})).then(function(){
-      if(el&&document.body.contains(el)){renderRecords(el);}
+      if(el&&document.body.contains(el)){renderRecords(el,true);}
     });
   }
 }
@@ -7837,6 +7884,7 @@ function renderData(){
   // ── POD-ZAKŁADKA: Sprzedaż pracownika (renderowana osobno przez renderEmpSales() do #v-empsales) ──
   h+='<div id="v-empsales" style="display:'+(dataDefault==='empsales'?'block':'none')+'"></div>';
   h+='<div id="v-perf" style="display:'+(dataDefault==='perf'?'block':'none')+'"></div>';
+  h+='<div id="v-forecast" style="display:'+(dataDefault==='forecast'?'block':'none')+'"></div>';
 
   el.innerHTML=h;
   recalc();
@@ -7848,6 +7896,7 @@ function renderData(){
   renderMenuEng();
   renderEmpSales();
   renderPerfImport();
+  renderForecast();
   deCompleteRefresh();
 }
 
@@ -7864,7 +7913,8 @@ var TAB_DEFS={
     {id:'menusales',icon:'🍽️',label:'Sprzedaż menu'},
     {id:'menuengineering',icon:'📊',label:'Menu Engineering'},
     {id:'empsales',icon:'👤',label:'Sprzedaż pracownika'},
-    {id:'perf',icon:'🧾',label:'Raport okresowy'}
+    {id:'perf',icon:'🧾',label:'Raport okresowy'},
+    {id:'forecast',icon:'🛏️',label:'Raport Forecast'}
   ],
   analytics:[
     {id:'charts',icon:'📊',label:'Wykresy'},
@@ -8184,6 +8234,10 @@ function deCompleteItems(){
   var pr=getPerfReport(pid,m);
   var prEnd=pr?deRangeEndDay(pr.sourceRange,m):null;
   items.push({tab:'perf',l:'Raport okresowy',v:pr?(prEnd?'do dnia '+prEnd:'✓'):'brak',s:pr?((prEnd===null||prEnd>=exp)?'ok':'part'):'no',t:'Raport okresowy (narastająco od 1. dnia miesiąca)'});
+  if(m===currentRealMonth()){
+    var fr=fcLatest(pid),fa=fr?fcDiff(fr.from,fcToday()):null;
+    items.push({tab:'forecast',l:'Forecast',v:fr?(fa<=0?'dziś':fa===1?'wczoraj':fa+' dni temu'):'brak',s:!fr?'no':(fa<=1?'ok':'part'),t:'Najnowszy raport Opera „Package Forecast” (obłożenie i posiłki na ~14 dni)'});
+  }
   return {items:items,exp:exp};
 }
 function deCompleteHTML(){
@@ -8213,7 +8267,7 @@ function deGoTab(tab){
   if(S.view!=='data')go('data');
   var btn=document.getElementById('data-tab-'+tab);
   switchDataTab(tab,btn);
-  var sub={monthly:'data-sub-monthly',daily:'v-daily',menusales:'v-menusales',menuengineering:'v-menueng',empsales:'v-empsales',perf:'v-perf'}[tab];
+  var sub={monthly:'data-sub-monthly',daily:'v-daily',menusales:'v-menusales',menuengineering:'v-menueng',empsales:'v-empsales',perf:'v-perf',forecast:'v-forecast'}[tab];
   var el=sub&&document.getElementById(sub);
   if(el&&el.scrollIntoView){try{el.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}}
 }
@@ -8224,13 +8278,18 @@ var DE_QUICK_TARGETS={
   daily:{label:'📆 Dzienne',input:'daily-hospos-input',parse:function(){dailyHosposParse()}},
   menusales:{label:'🍽️ Sprzedaż menu',input:'msales-input',parse:function(){msalesParse()}},
   empsales:{label:'👤 Sprzedaż pracownika',input:'emp-input',parse:function(){empSalesParse()}},
-  perf:{label:'🧾 Raport okresowy',input:'perf-input',parse:function(){perfParseClick()}}
+  perf:{label:'🧾 Raport okresowy',input:'perf-input',parse:function(){perfParseClick()}},
+  forecast:{label:'🛏️ Raport Forecast',input:'fc-input',parse:function(){fcParseClick()}}
 };
-var DE_DRAFT_IDS={monthly:'monthly-hospos',daily:'daily-hospos',menusales:'msales',empsales:'emp',perf:'perf'};
+var DE_DRAFT_IDS={monthly:'monthly-hospos',daily:'daily-hospos',menusales:'msales',empsales:'emp',perf:'perf',forecast:'fc'};
 function deDetectReport(raw){
   var t=String(raw||'');
   if(!t.trim())return null;
   var m;
+  if(/Package\s+Forecast/i.test(t)||/Rooms\s+Adults\s+Children/i.test(t)){
+    var fp=fcParseText(t);
+    if(fp.ok)return {type:'forecast',name:'Raport Forecast (Opera) — '+fp.n+' dni',range:{from:fcLabelFull(fp.from),to:fcLabelFull(fp.to)},routes:['forecast']};
+  }
   if(/Raport okresowy\s*od:/i.test(t)){
     m=t.match(/Raport okresowy\s*od:\s*([\d.]+)\s*do:\s*([\d.]+)/i);
     return {type:'perf',name:'Raport okresowy',range:m?{from:m[1],to:m[2]}:null,routes:['perf']};
@@ -8259,7 +8318,7 @@ function deQuickDetect(){
   var ta=document.getElementById('de-quick-input'),box=document.getElementById('de-quick-result');
   if(!ta||!box)return;
   var r=deDetectReport(ta.value);
-  if(!r){box.innerHTML='<p class="de-empty">Rozpoznawane raporty: Sprzedaż pozycji menu, Sprzedaż użytkowników, Raport okresowy (tekst), a z plików: raport HosPOS w PDF, Excel z budżetem i wynikami, plik Material Control (sprzedaż dzienna) i plik Menu Engineering.</p>';return;}
+  if(!r){box.innerHTML='<p class="de-empty">Rozpoznawane raporty: Sprzedaż pozycji menu, Sprzedaż użytkowników, Raport okresowy, Raport Forecast z Opery (tekst), a z plików: raport HosPOS albo Forecast w PDF, Excel z budżetem i wynikami, plik Material Control (sprzedaż dzienna) i plik Menu Engineering.</p>';return;}
   if(r.type==='unknown'){box.innerHTML='<div class="hs-warn" style="margin:0">Nie rozpoznano typu raportu. Sprawdź, czy wklejony tekst zawiera nagłówek raportu z HosPOS (np. „Zakres od: … do: …", „SPRZEDAŻ UŻYTKOWNIKÓW", „Raport okresowy od: …").</div>';return;}
   var h='<div class="de-quick-hit"><div class="de-quick-name">✅ Rozpoznano: <strong>'+esc(r.name)+'</strong></div>';
   if(r.range)h+='<div class="de-quick-range">📅 '+esc(r.range.from)+' – '+esc(r.range.to)+(r.single?' (jeden dzień)':'')+'</div>';
@@ -8295,7 +8354,11 @@ function deQuickFile(input){
   var fake={files:[file],value:''};
   var name=file.name.toLowerCase();
   if(/\.pdf$/.test(name)){
-    deQuickClose(function(){deGoTab('monthly');handleImportHosPOS(fake)});
+    // Raport Forecast z Opery rozpoznawany po treści, pozostałe PDF-y → raport HosPOS (Miesięczne)
+    fcPdfText(file).then(function(txt){
+      if(/Package\s+Forecast/i.test(txt)&&fcParseText(txt).ok){deQuickClose(function(){deGoTab('forecast');fcIngest(txt,'pdf',file.name)});return;}
+      deQuickClose(function(){deGoTab('monthly');handleImportHosPOS(fake)});
+    }).catch(function(){deQuickClose(function(){deGoTab('monthly');handleImportHosPOS(fake)})});
     return;
   }
   if(!/\.(xlsx|xlsm|xls)$/.test(name)){toast('Nieobsługiwany typ pliku — wybierz PDF albo Excel','er');return;}
@@ -8327,13 +8390,14 @@ function deQuickFile(input){
 function switchDataTab(tab,btn){
   S._dataTab=tab;
   if(!btn)btn=document.getElementById('data-tab-'+tab);
-  var monthly=document.getElementById('data-sub-monthly'),daily=document.getElementById('v-daily'),msales=document.getElementById('v-menusales'),meng=document.getElementById('v-menueng'),emp=document.getElementById('v-empsales'),perf=document.getElementById('v-perf');
+  var monthly=document.getElementById('data-sub-monthly'),daily=document.getElementById('v-daily'),msales=document.getElementById('v-menusales'),meng=document.getElementById('v-menueng'),emp=document.getElementById('v-empsales'),perf=document.getElementById('v-perf'),fcv=document.getElementById('v-forecast');
   if(monthly)monthly.style.display=tab==='monthly'?'block':'none';
   if(daily)daily.style.display=tab==='daily'?'block':'none';
   if(msales)msales.style.display=tab==='menusales'?'block':'none';
   if(meng)meng.style.display=tab==='menuengineering'?'block':'none';
   if(emp)emp.style.display=tab==='empsales'?'block':'none';
   if(perf)perf.style.display=tab==='perf'?'block':'none';
+  if(fcv){fcv.style.display=tab==='forecast'?'block':'none';if(tab==='forecast')fcRenderBody();}
   document.querySelectorAll('#data-tabs .tab').forEach(function(b){b.classList.remove('on')});
   if(btn)btn.classList.add('on');
   scrollActiveTabIntoView(btn);
@@ -12477,8 +12541,9 @@ function ctFitText(x,txt,l,y,maxW,align){
 function ctPropName(){var p=(S.props||[]).find(function(x){return x.id===S.pid});return p?p.name:''}
 
 // ── POST SOCIAL MEDIA: grafika konkursu (canvas) ──
-// ctPostDraw(cv, m, opt) — m: model posta (ctPostModel), opt: {fmt:'feed'|'square'|'story', theme:'night'|'light', logo:Image|null}
-var CT_POST_FMT={feed:{w:1080,h:1350,l:'Post 4:5'},square:{w:1080,h:1080,l:'Kwadrat 1:1'},story:{w:1080,h:1920,l:'Story 9:16'}};
+// ctPostDraw(cv, m, opt) — m: model posta (ctPostModel), opt: {fmt:'feed'|'square'|'story'|'a4', theme:'night'|'light', logo:Image|null}
+// A4 (do druku): proporcje 210×297 mm, rysowane w skali 2× (2160×3054 px ≈ 260 dpi na kartce)
+var CT_POST_FMT={feed:{w:1080,h:1350,l:'Post 4:5'},square:{w:1080,h:1080,l:'Kwadrat 1:1'},story:{w:1080,h:1920,l:'Story 9:16'},a4:{w:1080,h:1527,l:'A4',s:2}};
 var CT_POST_THEMES={
   night:{l:'Nocny',bg1:'#1b1548',bg2:'#0a1631',glow1:'rgba(134,98,255,.50)',glow2:'rgba(0,214,190,.22)',tx:'#ffffff',mu:'#b9c0e8',
     card:'rgba(255,255,255,.075)',cardBr:'rgba(255,255,255,.14)',track:'rgba(255,255,255,.13)',kick:'#f5c451',grid:'rgba(255,255,255,.11)',
@@ -12716,14 +12781,15 @@ function ctpFoot(x,T,P,W,y,m){ctpFont(x,500,19);x.fillStyle=T.mu;x.fillText(m.fo
 // układ: góra (nagłówek, parametry, czas) → dół (hasło, ranking+wykres, kafelki) → podium dostaje resztę miejsca
 function ctPostDraw(cv,m,opt){
   opt=opt||{};var fk=CT_POST_FMT[opt.fmt]?opt.fmt:'feed',F=CT_POST_FMT[fk],T=CT_POST_THEMES[opt.theme]||CT_POST_THEMES.night,W=F.w,H=F.h,P=64;
-  cv.width=W;cv.height=H;var x=cv.getContext('2d');x.textBaseline='alphabetic';x.textAlign='left';
+  var sc=F.s||1;cv.width=W*sc;cv.height=H*sc;var x=cv.getContext('2d');x.setTransform(sc,0,0,sc,0,0);x.textBaseline='alphabetic';x.textAlign='left';
   ctpBackground(x,T,W,H,m,P);
   var sh=m.show||{},hasRest=sh.rest!==false&&(m.rest||[]).length>0,hasChart=sh.chart!==false&&!m.prep;
   var low=m.prep?(fk==='square'?null:(fk==='story'?'prizes':'lists')):(fk==='square'?null:(fk==='story'?(hasChart?'chart':(hasRest?'rest':null)):(hasChart&&hasRest?'split':(hasChart?'chart':(hasRest?'rest':null)))));
   if(m.prep&&!m.prizeList.length&&low==='prizes')low=null;
   var L={feed:{top:48,bottom:44,title:{title:62,min:46,lines:2},chips:2,kpi:100,kpiN:4,lowH:low==='rest'?190:210,big:false},
          square:{top:44,bottom:40,title:{title:58,min:44,lines:1,noDesc:true},chips:1,kpi:100,kpiN:3,lowH:0,big:false},
-         story:{top:210,bottom:250,title:{title:72,min:52,lines:2},chips:2,kpi:112,kpiN:4,lowH:290,big:true}}[fk];
+         story:{top:210,bottom:250,title:{title:72,min:52,lines:2},chips:2,kpi:112,kpiN:4,lowH:290,big:true},
+         a4:{top:56,bottom:52,title:{title:66,min:48,lines:2},chips:2,kpi:108,kpiN:4,lowH:low==='rest'?250:300,big:false}}[fk];
   if(!low)L.lowH=0;
   // budżet: jeśli podium się nie mieści — najpierw bez opisu, potem 1 rząd parametrów
   var headO=Object.assign({},L.title),chipRows=L.chips;
@@ -13120,7 +13186,7 @@ function ctPostRender(){
   function chk(k,l,dis,title){return '<label class="'+(dis?'dis':'')+'"'+(title?' title="'+escAttr(title)+'"':'')+'><input type="checkbox" '+(sh[k]&&!dis?'checked':'')+(dis?' disabled':'')+' onchange="ctPostShow(\''+k+'\',this.checked)"> '+l+'</label>'}
   var h='<div class="ct-post"><div class="ct-post-side">';
   h+='<div class="ct-post-prev"><canvas id="ctp-canvas" width="1080" height="1350" role="img" aria-label="Podgląd grafiki posta"></canvas></div>';
-  h+='<div class="ct-post-ctrls"><div class="ct-post-f"><span>Format</span>'+seg('fmt',[['feed','Post 4:5'],['square','Kwadrat 1:1'],['story','Story 9:16']])+'</div>';
+  h+='<div class="ct-post-ctrls"><div class="ct-post-f"><span>Format</span>'+seg('fmt',[['feed','Post 4:5'],['square','Kwadrat 1:1'],['story','Story 9:16'],['a4','A4']])+'</div>';
   h+='<div class="ct-post-f"><span>Motyw</span>'+seg('theme',[['night','Nocny'],['light','Jasny']])+'</div></div>';
   h+='<div class="ct-post-dl"><button type="button" class="btn btn-s" onclick="ctPostDownload()">⬇️ Pobierz grafikę</button>'+(P.canCopyImg?'<button type="button" class="btn btn-s" onclick="ctPostCopyImg()">📋 Kopiuj grafikę</button>':'')+'<button type="button" class="btn btn-s" onclick="ctPostPrint()" title="Drukuje grafikę na kartce A4 (pionowo, z zachowaniem proporcji). Do druku oszczędniej wybrać motyw Jasny.">🖨️ Drukuj grafikę</button></div>';
   // ostrzeżenie o niepełnych danych
@@ -13277,7 +13343,7 @@ function ctPostClipOld(text){
   try{var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var ok=document.execCommand('copy');document.body.removeChild(ta);return ok}catch(e){return false}
 }
 function ctPostTextVal(){var ta=document.getElementById('ctp-text');return ta?ta.value:''}
-function ctPostFileName(){var P=S._ctPost,c=ctGet(P.id);return 'Post_'+dePL(c.name||'konkurs').replace(/[^a-z0-9]+/gi,'_').replace(/^_|_$/g,'')+'_'+(P.cfg.fmt==='story'?'story':P.cfg.fmt==='square'?'1x1':'4x5')+'.png'}
+function ctPostFileName(){var P=S._ctPost,c=ctGet(P.id);return 'Post_'+dePL(c.name||'konkurs').replace(/[^a-z0-9]+/gi,'_').replace(/^_|_$/g,'')+'_'+(P.cfg.fmt==='story'?'story':P.cfg.fmt==='square'?'1x1':P.cfg.fmt==='a4'?'A4':'4x5')+'.png'}
 function ctPostBlob(){
   var P=S._ctPost;if(P.blob)return Promise.resolve(P.blob);
   return new Promise(function(r){var cv=document.getElementById('ctp-canvas');cv.toBlob(function(b){P.blob=b;r(b)},'image/png')});
@@ -13308,7 +13374,7 @@ function ctPostPrint(){
     if(!b){toast('Grafika jeszcze się przygotowuje — spróbuj za chwilę','in');return}
     var rd=new FileReader();
     rd.onload=function(){
-      ctPrintFit(rd.result,ctPostFileName().replace(/\.png$/,''));
+      ctPrintFit(rd.result,ctPostFileName().replace(/\.png$/,''),null,S._ctPost&&S._ctPost.cfg.fmt==='a4'?6:10);
       ctPostMark();toast('Otwieram okno drukowania…','in');
     };
     rd.onerror=function(){toast('Nie udało się przygotować wydruku','er')};
@@ -13511,8 +13577,8 @@ function ctPrintImages(urls,landscape){
   return ctPrintDoc('<!doctype html><html><head><meta charset="utf-8"><title>Wydruk</title><style>@page{size:A4 '+(landscape?'landscape':'portrait')+';margin:0}html,body{margin:0;padding:0}img{display:block;width:'+(landscape?'297mm;height:210mm':'210mm;height:297mm')+';page-break-after:always;break-after:page}img:last-child{page-break-after:auto;break-after:auto}</style></head><body>'+urls.map(function(u){return '<img src="'+u+'">'}).join('')+'</body></html>');
 }
 // Jedna grafika na A4 pionowo z zachowaniem proporcji (posty 4:5, 1:1, 9:16): wyśrodkowana, margines 10 mm
-function ctPrintFit(url,title,cleanup){
-  var W=210,H=297,M=10;
+function ctPrintFit(url,title,cleanup,margin){
+  var W=210,H=297,M=margin!=null?margin:10;
   return ctPrintDoc('<!doctype html><html><head><meta charset="utf-8"><title>'+esc(title||'Wydruk')+'</title><style>@page{size:A4 portrait;margin:0}html,body{margin:0;padding:0}.pg{width:'+W+'mm;height:'+H+'mm;display:flex;align-items:center;justify-content:center;overflow:hidden}img{display:block;width:auto;height:auto;max-width:'+(W-2*M)+'mm;max-height:'+(H-2*M)+'mm}</style></head><body><div class="pg"><img src="'+url+'" alt=""></div></body></html>',cleanup);
 }
 function ctSavePDF(urls,landscape,fileName){
@@ -16733,6 +16799,765 @@ function renderPerfImport(){
   deCompleteRefresh();
   if(S._perfParsed&&!ro)renderPerfPreview();
   if(S._perfViewMonth)renderPerfView();
+}
+
+/* ═══════════════════════════════════════════
+   RAPORT FORECAST (v4.6.0) — Opera „Package Forecast – Summary"
+   Obłożenie (pokoje, dorośli, dzieci, przyjazdy, wyjazdy) i posiłki (SNI śniadania, DIN obiadokolacje)
+   na ok. 14 dni do przodu. Każdy raport zapisywany osobno — kluczem jest pierwszy dzień raportu
+   (data biznesowa Opery = „dziś”). Wiersz z dnia raportu (D+0) służy jako wartość rzeczywista
+   do oceny wcześniejszych prognoz: z porównań wyliczana jest średnia zmiana i wiarygodność
+   dla każdego wyprzedzenia (D+1…D+13), a z nich korekta bieżącej prognozy i zakres.
+   Przychód outletów = skorygowane obłożenie × przychód na gościa (z historii albo miesięcy).
+═══════════════════════════════════════════ */
+var FC_COLS=['rooms','adults','children','arrP','depP','arrR','depR','din','sni','tot'];
+var FC_LABELS={rooms:'Pokoje zajęte',adults:'Dorośli',children:'Dzieci',persons:'Osoby w hotelu',arrP:'Przyjazdy (osoby)',depP:'Wyjazdy (osoby)',arrR:'Przyjazdy (pokoje)',depR:'Wyjazdy (pokoje)',din:'Obiadokolacje',sni:'Śniadania',tot:'Posiłki razem'};
+var FC_SHORT={rooms:'Pokoje',adults:'Dorośli',children:'Dzieci',persons:'Osoby',arrP:'Przyj. os.',depP:'Wyj. os.',arrR:'Przyj. pok.',depR:'Wyj. pok.',din:'Obiadokol.',sni:'Śniadania',tot:'Posiłki'};
+var FC_ANALYZE=['rooms','persons','adults','children','sni','din','tot'];
+var FC_REL_COLS=['rooms','persons','adults','children','sni','din'];
+var FC_CHART_METRICS=['persons','rooms','sni','din'];
+var FC_MIN_N=3;     // min. porównań dla danego wyprzedzenia, żeby korygować prognozę
+var FC_MIN_REV=5;   // min. dni z obłożeniem (D+0) i sprzedażą dzienną, żeby liczyć przychód na gościa z historii
+var FC_DOW_PL=['Nd','Pn','Wt','Śr','Cz','Pt','Sb'];
+var FC_DRIVERS=[
+  {id:'auto',l:'Automatycznie'},
+  {id:'persons',l:'Osoby w hotelu'},
+  {id:'sni',l:'Śniadania'},
+  {id:'din',l:'Obiadokolacje'},
+  {id:'tot',l:'Posiłki razem'},
+  {id:'rooms',l:'Pokoje zajęte'},
+  {id:'none',l:'Bez obłożenia (dzień tygodnia)'}
+];
+
+/* ── Daty (ISO RRRR-MM-DD, czas lokalny) ── */
+function fcIso(y,m,d){return y+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0')}
+function fcDate(iso){var p=String(iso).split('-');return new Date(+p[0],+p[1]-1,+p[2])}
+function fcAddDays(iso,n){var d=fcDate(iso);d.setDate(d.getDate()+n);return fcIso(d.getFullYear(),d.getMonth()+1,d.getDate())}
+function fcDiff(a,b){return Math.round((fcDate(b)-fcDate(a))/86400000)}
+function fcToday(){var d=new Date();return fcIso(d.getFullYear(),d.getMonth()+1,d.getDate())}
+function fcLabel(iso){var p=String(iso).split('-');return p[2]+'.'+p[1]}
+function fcLabelFull(iso){var p=String(iso).split('-');return p[2]+'.'+p[1]+'.'+p[0]}
+function fcDow(iso){return fcDate(iso).getDay()}
+function fcWdIndex(w){
+  var map={sun:0,nd:0,nie:0,ndz:0,mon:1,pn:1,pon:1,tue:2,wt:2,wto:2,wed:3,'śr':3,sr:3,'śro':3,sro:3,thu:4,cz:4,czw:4,fri:5,pt:5,'pią':5,pia:5,sat:6,sb:6,sob:6};
+  w=String(w||'').toLowerCase().replace(/\./g,'');
+  return map[w]!==undefined?map[w]:-1;
+}
+
+/* ── Parser raportu (tekst z PDF albo wklejony) ──
+   Odporny na układ: tekst dzielony na słowa, wiersz = data + (dzień tygodnia) + 10 liczb.
+   Format daty (DD/MM/RR albo MM/DD/RR) rozpoznawany po dniach tygodnia i ciągłości dat. */
+function fcParseText(text){
+  var t=String(text||'').replace(/ /g,' ');
+  var tok=t.split(/\s+/).filter(Boolean);
+  var reD=/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2}|\d{4})$/;
+  var reW=/^(mon|tue|wed|thu|fri|sat|sun|pn|pon|wt|wto|śr|sr|śro|sro|cz|czw|pt|pią|pia|sb|sob|nd|nie|ndz)\.?$/i;
+  var reN=/^\d{1,3}(?:[,.]\d{3})+$|^\d+$/;
+  function num(s){return +String(s).replace(/[,.]/g,'')}
+  var rows=[],genRaw=null,genTime=null,totals=null,firstRow=-1,lastEnd=0,warn=[];
+  for(var i=0;i<tok.length;i++){
+    var md=tok[i].match(reD);
+    if(md){
+      var j=i+1,wd=null;
+      if(j<tok.length&&reW.test(tok[j])){wd=tok[j];j++;}
+      var nums=[];
+      while(j<tok.length&&nums.length<10&&reN.test(tok[j])){nums.push(num(tok[j]));j++;}
+      if(nums.length===10){rows.push({raw:[md[1],md[2],md[3]],wd:wd,v:nums});if(firstRow<0)firstRow=i;lastEnd=j;i=j-1;continue;}
+      var afterDate=i>0&&/^date$/i.test(tok[i-1]);
+      if(firstRow<0&&!genRaw&&!afterDate)genRaw=[md[1],md[2],md[3]];
+      continue;
+    }
+    if(/^(totals?|razem|suma)$/i.test(tok[i])&&firstRow>=0&&!totals){
+      var n2=[],k=i+1;
+      while(k<tok.length&&n2.length<10&&reN.test(tok[k])){n2.push(num(tok[k]));k++;}
+      // tekst kopiowany komórkami: liczby sumy stoją PRZED słowem „Totals”
+      if(n2.length<10&&i-10>=lastEnd){var back=tok.slice(i-10,i);if(back.every(function(x){return reN.test(x)}))n2=back.map(num);}
+      if(n2.length===10)totals=n2;
+      continue;
+    }
+    if(!genTime&&firstRow<0&&/^\d{1,2}:\d{2}$/.test(tok[i]))genTime=tok[i];
+  }
+  if(!rows.length){
+    return {ok:false,error:'Nie znaleziono wierszy z datami i liczbami. Wczytaj raport Opera <strong>„Package Forecast – Summary”</strong> (PDF albo skopiowany tekst) — każdy wiersz powinien zawierać datę, dzień tygodnia i 10 kolumn liczb (Rooms Occ. … Total).'};
+  }
+  function toIso(raw,fmt){
+    var a=+raw[0],b=+raw[1],y=+raw[2];if(y<100)y+=2000;
+    var d=fmt==='dmy'?a:b,m=fmt==='dmy'?b:a;
+    if(m<1||m>12||d<1||d>31)return null;
+    var dt=new Date(y,m-1,d);if(dt.getMonth()!==m-1)return null;
+    return fcIso(y,m,d);
+  }
+  var score={dmy:0,mdy:0};
+  ['dmy','mdy'].forEach(function(f){
+    var prev=null;
+    rows.forEach(function(r){
+      var iso=toIso(r.raw,f);
+      if(!iso){score[f]-=100;prev=null;return;}
+      if(r.wd){var wi=fcWdIndex(r.wd);if(wi>=0)score[f]+=(wi===fcDow(iso))?2:-2;}
+      if(prev&&fcDiff(prev,iso)===1)score[f]+=1;
+      prev=iso;
+    });
+  });
+  var fmt=score.mdy>score.dmy?'mdy':'dmy';
+  var days={},order=[],dupl=0,wdBad=0;
+  rows.forEach(function(r){
+    var iso=toIso(r.raw,fmt);if(!iso)return;
+    if(days[iso])dupl++;
+    else order.push(iso);
+    days[iso]=r.v;
+    if(r.wd){var wi=fcWdIndex(r.wd);if(wi>=0&&wi!==fcDow(iso))wdBad++;}
+  });
+  order.sort();
+  if(!order.length)return {ok:false,error:'Nie udało się odczytać dat w raporcie.'};
+  var from=order[0],to=order[order.length-1];
+  var mFT=t.match(/From\s+Date\s+(\d{1,2}[\/.\-]\d{1,2}[\/.\-]\d{2,4})\s+To\s+Date\s+(\d{1,2}[\/.\-]\d{1,2}[\/.\-]\d{2,4})/i);
+  if(mFT){
+    var fRaw=mFT[1].match(reD),fIso=fRaw?toIso([fRaw[1],fRaw[2],fRaw[3]],fmt):null;
+    if(fIso&&fIso!==from)warn.push('Filtr raportu zaczyna się od '+fcLabelFull(fIso)+', a pierwszy wiersz to '+fcLabelFull(from)+'.');
+  }
+  var gaps=0;for(var g=1;g<order.length;g++)if(fcDiff(order[g-1],order[g])!==1)gaps++;
+  if(gaps)warn.push('W raporcie brakuje '+gaps+' dni pomiędzy wierszami — sprawdź, czy cały raport został skopiowany.');
+  if(dupl)warn.push('Niektóre daty występują dwa razy — użyto ostatniego wiersza.');
+  if(wdBad)warn.push('Dni tygodnia w '+wdBad+' wierszach nie pasują do dat — sprawdź format daty.');
+  var mealsBad=order.filter(function(d){var v=days[d];return v[9]!==v[7]+v[8]}).length;
+  if(mealsBad)warn.push('W '+mealsBad+' wierszach „Total” ≠ DIN + SNI.');
+  var totalsOk=null;
+  if(totals){
+    totalsOk=true;
+    for(var c=0;c<10;c++){var s=0;order.forEach(function(d){s+=days[d][c]});if(s!==totals[c]){totalsOk=false;break;}}
+    if(!totalsOk)warn.push('Suma wierszy nie zgadza się z wierszem „Totals” — możliwe, że część raportu się nie wczytała.');
+  }
+  var gen=genRaw?toIso(genRaw,fmt):null;
+  // Nazwa hotelu = słowa nagłówka przed tytułem „Package Forecast” (bez daty i godziny wydruku)
+  var hotel=null;
+  if(firstRow>0){
+    var hw=[];
+    for(var q=0;q<Math.min(firstRow,30);q++){
+      if(/^package$/i.test(tok[q]))break;
+      if(reD.test(tok[q])||/^\d{1,2}:\d{2}$/.test(tok[q]))continue;
+      hw.push(tok[q]);
+    }
+    var hs=hw.join(' ').trim();
+    if(hs&&hs.length<=60&&!/date|rooms|forecast/i.test(hs))hotel=hs;
+  }
+  return {ok:true,from:from,to:to,n:order.length,days:days,totals:totals,totalsOk:totalsOk,gen:gen,genTime:genTime,hotel:hotel,fmt:fmt,warn:warn};
+}
+
+/* ── Magazyn ── */
+function fcKey(pid){return uk('fc-'+pid)}
+function fcAll(pid){var m=hvGet(fcKey(pid));return (m&&typeof m==='object')?m:{}}
+function fcList(pid){var m=fcAll(pid);return Object.keys(m).sort().map(function(k){return m[k]})}
+function fcLatest(pid){var l=fcList(pid);return l.length?l[l.length-1]:null}
+function fcSaveReport(pid,rep){
+  var m=Object.assign({},fcAll(pid));
+  var d={from:rep.from,to:rep.to,gen:rep.gen||null,genTime:rep.genTime||null,hotel:rep.hotel||null,days:rep.days,totals:rep.totals||null,src:rep.src||'text',file:rep.file||null,ts:Date.now()};
+  m[rep.from]=d;
+  hvSet(fcKey(pid),m);
+  if(S.uid)fsWrite(db.collection('properties/'+pid+'/forecasts').doc(rep.from),d);
+  logAudit(pid,'forecast','Raport Forecast '+fcLabelFull(rep.from)+' – '+fcLabelFull(rep.to));
+  return d;
+}
+function fcDelReport(pid,from){
+  var m=Object.assign({},fcAll(pid));
+  if(!m[from])return;
+  delete m[from];
+  hvSet(fcKey(pid),m);
+  if(S.uid){connBeginWrite();db.collection('properties/'+pid+'/forecasts').doc(from).delete().then(function(){connEndWrite(true)}).catch(function(){connEndWrite(false)});}
+  logAudit(pid,'forecast_del','Raport Forecast usunięty: '+fcLabelFull(from));
+}
+function fcDrvGet(pid){var m=lsGet(uk('fc-drv-'+pid),{});return (m&&typeof m==='object')?m:{}}
+function fcDrvSet(pid,oid,v){
+  var m=Object.assign({},fcDrvGet(pid));
+  if(!v||v==='auto')delete m[oid];else m[oid]=v;
+  lsSet(uk('fc-drv-'+pid),m);
+  if(S.uid)fsWrite(db.collection('properties/'+pid+'/forecasts').doc('_drivers'),{map:m});
+}
+// Chmura: suma zbiorów (jak przy raportach okresowych) — przy tym samym dniu wygrywa nowszy zapis.
+function fcLoadFromCloud(pid,snap){
+  var loc=fcAll(pid),m={};
+  snap.docs.forEach(function(d){
+    var v=d.data();
+    if(d.id==='_drivers'){lsSet(uk('fc-drv-'+pid),(v&&v.map)||{});return;}
+    if(d.id.charAt(0)==='_'||!v||!v.days||!v.from)return;
+    m[d.id]=v;
+  });
+  Object.keys(loc).forEach(function(k){if(!m[k]||(loc[k].ts||0)>(m[k].ts||0))m[k]=loc[k]});
+  hvSet(fcKey(pid),m);
+}
+
+/* ── Analiza: zmiany między raportami i wiarygodność wg wyprzedzenia ── */
+function fcVal(row,k){
+  if(!row)return null;
+  if(k==='persons')return (Number(row[1])||0)+(Number(row[2])||0);
+  var i=FC_COLS.indexOf(k);
+  return i<0?null:(Number(row[i])||0);
+}
+function fcActualRow(map,iso){var r=map[iso];return (r&&r.days&&r.days[iso])||null}
+function fcQ(sorted,p){
+  if(!sorted.length)return 0;
+  var x=(sorted.length-1)*p,lo=Math.floor(x),hi=Math.ceil(x);
+  return sorted[lo]+(sorted[hi]-sorted[lo])*(x-lo);
+}
+function fcSd(a){
+  if(a.length<2)return 0;
+  var m=a.reduce(function(s,x){return s+x},0)/a.length;
+  return Math.sqrt(a.reduce(function(s,x){return s+(x-m)*(x-m)},0)/(a.length-1));
+}
+function fcStats(pid){
+  var map=fcAll(pid),by={},pairs=0,actualDays={};
+  Object.keys(map).forEach(function(f){
+    var R=map[f];
+    Object.keys(R.days||{}).forEach(function(d){
+      var L=fcDiff(f,d);if(L<1)return;
+      var A=fcActualRow(map,d);if(!A)return;
+      var F=R.days[d];
+      if(!by[L])by[L]={};
+      pairs++;actualDays[d]=true;
+      FC_ANALYZE.forEach(function(k){
+        var fv=fcVal(F,k),av=fcVal(A,k);
+        var s=by[L][k]||(by[L][k]={n:0,sf:0,sa:0,sabs:0,errs:[]});
+        s.n++;s.sf+=fv;s.sa+=av;s.sabs+=Math.abs(av-fv);
+        s.errs.push(fv>0?(av-fv)/fv:(av>0?1:0));
+      });
+    });
+  });
+  Object.keys(by).forEach(function(L){
+    FC_ANALYZE.forEach(function(k){
+      var s=by[L][k];if(!s)return;
+      fcFinish(s);
+    });
+  });
+  return {by:by,pairs:pairs,reports:Object.keys(map).length,actualDays:Object.keys(actualDays).length};
+}
+function fcFinish(s){
+  s.bias=s.sf>0?(s.sa-s.sf)/s.sf:0;
+  s.wape=s.sa>0?s.sabs/s.sa:(s.sabs>0?1:0);
+  s.rel=Math.max(0,Math.min(1,1-s.wape));
+  s.avgDiff=(s.sa-s.sf)/s.n;
+  s.mae=s.sabs/s.n;
+  s.errs.sort(function(a,b){return a-b});
+  return s;
+}
+// Statystyka dla wyprzedzenia L; gdy porównań jest mało — łączona z sąsiednimi wyprzedzeniami.
+function fcPool(st,k,L1,L2){
+  var p={n:0,sf:0,sa:0,sabs:0,errs:[]};
+  for(var L=L1;L<=L2;L++){
+    var s=st.by[L]&&st.by[L][k];if(!s)continue;
+    p.n+=s.n;p.sf+=s.sf;p.sa+=s.sa;p.sabs+=s.sabs;p.errs=p.errs.concat(s.errs);
+  }
+  return p.n?fcFinish(p):null;
+}
+function fcLeadStat(st,L,k){
+  var s=st.by[L]&&st.by[L][k];
+  if(s&&s.n>=FC_MIN_N)return s;
+  var p=fcPool(st,k,Math.max(1,L-1),L+1);
+  if(p&&p.n>=FC_MIN_N)return p;
+  p=fcPool(st,k,Math.max(1,L-2),L+2);
+  return (p&&p.n>=FC_MIN_N)?p:null;
+}
+// Skorygowana wartość i zakres (≈80%) dla prognozy f z wyprzedzeniem L.
+function fcCorrect(st,L,k,f){
+  f=Number(f)||0;
+  if(L<1)return {v:f,lo:f,hi:f,raw:f,n:0,adj:false,base:true};
+  var def=0.02+0.012*L;
+  var s=fcLeadStat(st,L,k);
+  if(!s)return {v:f,lo:Math.max(0,Math.round(f*(1-def))),hi:Math.round(f*(1+def)),raw:f,n:0,adj:false};
+  var w=s.n/(s.n+4),b=s.bias*w,v=f*(1+b),lo,hi;
+  if(s.n>=6){lo=f*(1+fcQ(s.errs,0.1));hi=f*(1+fcQ(s.errs,0.9));}
+  else{var sp=Math.max(fcSd(s.errs)*1.28,def*0.6);lo=v*(1-sp);hi=v*(1+sp);}
+  lo=Math.min(lo,v);hi=Math.max(hi,v);
+  var vr=Math.round(v);
+  return {v:vr,lo:Math.max(0,Math.round(lo)),hi:Math.round(hi),raw:f,n:s.n,adj:vr!==f,bias:b};
+}
+// Prognoza na dni od dziś z najnowszego raportu (skorygowana).
+function fcHorizon(pid,st){
+  var R=fcLatest(pid);if(!R)return null;
+  st=st||fcStats(pid);
+  var today=fcToday();
+  var rows=Object.keys(R.days).sort().filter(function(d){return d>=today}).map(function(d){
+    var L=fcDiff(R.from,d),row=R.days[d],c={};
+    FC_ANALYZE.forEach(function(k){c[k]=fcCorrect(st,L,k,fcVal(row,k))});
+    return {d:d,L:L,row:row,c:c};
+  });
+  return {R:R,rows:rows,age:fcDiff(R.from,today),today:today,st:st};
+}
+
+/* ── Symulacja przychodu outletów ── */
+function fcOutletMonthNet(pid,o,m){
+  var k=okey(o.name),md=getMD(pid,m);
+  if(md&&md.a&&md.a[k]!=null&&Number(md.a[k])>0)return Number(md.a[k]);
+  var dd=getDailyData(pid,m);
+  if(dd&&dd.days){var s=0,any=false;Object.keys(dd.days).forEach(function(d){var v=Number(dd.days[d][k]);if(v){s+=v;any=true}});if(any)return s;}
+  return null;
+}
+// Outlet uznany za nieczynny: w ostatnich 3 tygodniach są dane dzienne obiektu, a outlet nie ma sprzedaży.
+function fcOutletInactive(pid,o){
+  var k=okey(o.name),daysWithData=0,sum=0,today=fcToday();
+  for(var i=1;i<=21;i++){
+    var d=fcAddDays(today,-i),dd=getDailyData(pid,d.slice(0,7)),vals=dd&&dd.days&&dd.days[String(+d.slice(8,10))];
+    if(!vals||!Object.keys(vals).length)continue;
+    daysWithData++;sum+=Number(vals[k])||0;
+  }
+  return daysWithData>=5&&sum<=0;
+}
+function fcRevSamples(pid,o){
+  var map=fcAll(pid),k=okey(o.name),out=[];
+  Object.keys(map).forEach(function(d){
+    var A=fcActualRow(map,d);if(!A)return;
+    var dd=getDailyData(pid,d.slice(0,7)),vals=dd&&dd.days&&dd.days[String(+d.slice(8,10))];
+    if(!vals||!Object.keys(vals).length)return;
+    out.push({d:d,dow:fcDow(d),v:Number(vals[k])||0,row:A});
+  });
+  return out;
+}
+function fcRevModel(pid,o,choice){
+  choice=choice||'auto';
+  if(choice==='none')return fcRevDowModel(pid,o,'wybrano „bez obłożenia”');
+  var smp=fcRevSamples(pid,o);
+  if(smp.length>=FC_MIN_REV){
+    var tot=smp.reduce(function(a,s){return a+s.v},0);
+    if(tot<=0)return {method:'zero',n:smp.length,note:'brak sprzedaży w dniach z raportem'};
+    var cand=choice!=='auto'?[choice]:['persons','sni','din','tot','rooms'];
+    var best=null;
+    cand.forEach(function(dr){
+      var sv=0,sx=0,rs=[];
+      smp.forEach(function(s){var x=fcVal(s.row,dr);if(x>0){sv+=s.v;sx+=x;rs.push(s.v/x)}});
+      if(rs.length<FC_MIN_REV||sx<=0)return;
+      var ratio=sv/sx,mean=rs.reduce(function(a,b){return a+b},0)/rs.length,cv=mean>0?fcSd(rs)/mean:9;
+      if(!best||cv<best.cv)best={driver:dr,ratio:ratio,cv:cv,n:rs.length};
+    });
+    if(best){
+      var dowF=null;
+      if(best.n>=14){
+        dowF=[];
+        for(var w=0;w<7;w++){
+          var rr=[];smp.forEach(function(s){var x=fcVal(s.row,best.driver);if(s.dow===w&&x>0)rr.push(s.v/x)});
+          if(!rr.length||best.ratio<=0){dowF.push(1);continue;}
+          var f=(rr.reduce(function(a,b){return a+b},0)/rr.length)/best.ratio,sh=rr.length/(rr.length+2);
+          dowF.push(1+(f-1)*sh);
+        }
+      }
+      return {method:'hist',driver:best.driver,ratio:best.ratio,cv:best.cv,n:best.n,dowF:dowF,auto:choice==='auto'};
+    }
+  }
+  if(fcOutletInactive(pid,o))return {method:'zero',note:'brak sprzedaży w ostatnich 3 tygodniach'};
+  // Miesiące z liczbą gości (pozycje INFO w Sprzedaży pracownika): przychód ÷ śniadania (albo kolacje)
+  var dr=(choice==='din')?'din':'sni',months=perGuestMonths(pid).slice().reverse(),sv2=0,sg=0,used=[];
+  for(var i=0;i<months.length&&used.length<3;i++){
+    var m=months[i],g=guestCounts(pid,m);if(!g.found)continue;
+    var gv=dr==='din'?g.dinner:g.breakfast;if(!gv)continue;
+    var net=fcOutletMonthNet(pid,o,m);if(net==null)continue;
+    sv2+=net;sg+=gv;used.push(m);
+  }
+  if(used.length&&sg>0)return {method:'month',driver:dr,ratio:sv2/sg,months:used.reverse(),wanted:choice};
+  return fcRevDowModel(pid,o,'za mało danych o gościach');
+}
+function fcRevDowModel(pid,o,why){
+  if(fcOutletInactive(pid,o))return {method:'zero',note:'brak sprzedaży w ostatnich 3 tygodniach'};
+  var k=okey(o.name),ok=false;
+  try{for(var w=0;w<7;w++){var e=TLD.expectedDay(k,fcDate(fcAddDays(fcToday(),w)),null);if(isFinite(e)&&e>0){ok=true;break;}}}catch(e){ok=false}
+  return ok?{method:'dow',why:why}:{method:'none',why:why};
+}
+function fcRevDay(model,o,iso,c){
+  if(!model||model.method==='none')return null;
+  if(model.method==='zero')return {v:0,lo:0,hi:0};
+  if(model.method==='dow'){
+    var e=0;try{e=TLD.expectedDay(okey(o.name),fcDate(iso),TLD.fcWeather(iso))}catch(err){e=0}
+    e=isFinite(e)?e:0;return {v:e,lo:e*0.85,hi:e*1.15};
+  }
+  var cc=c[model.driver];if(!cc)return null;
+  var f=model.ratio*(model.dowF?model.dowF[fcDow(iso)]:1);
+  return {v:cc.v*f,lo:cc.lo*f,hi:cc.hi*f};
+}
+function fcRevAll(pid,hz){
+  var drv=fcDrvGet(pid),models=S.outlets.map(function(o){return {o:o,choice:drv[o.id]||'auto',m:fcRevModel(pid,o,drv[o.id]||'auto')}});
+  var days=(hz?hz.rows:[]).map(function(r){
+    var per={},tot=0,lo=0,hi=0,any=false;
+    models.forEach(function(x){var v=fcRevDay(x.m,x.o,r.d,r.c);per[x.o.id]=v;if(v){tot+=v.v;lo+=v.lo;hi+=v.hi;any=true}});
+    return {d:r.d,L:r.L,per:per,tot:any?{v:tot,lo:lo,hi:hi}:null};
+  });
+  return {models:models,days:days};
+}
+function fcMethodText(m){
+  if(!m)return '—';
+  var dl={persons:'osobę w hotelu',sni:'śniadanie',din:'obiadokolację',tot:'posiłek',rooms:'zajęty pokój'};
+  if(m.method==='hist')return '<strong>'+fmt(m.ratio)+'</strong> na '+dl[m.driver]+' · z '+m.n+' dni raportów'+(m.dowF?' + dzień tygodnia':'')+(m.auto?' · najlepsze dopasowanie':'');
+  if(m.method==='month')return '<strong>'+fmt(m.ratio)+'</strong> na '+(m.driver==='din'?'kolację':'śniadanie')+' · miesiące '+m.months.map(mLabel).join(', ')+(m.wanted&&m.wanted!=='auto'&&m.wanted!=='din'&&m.wanted!=='sni'?' (wybrany wskaźnik wymaga historii raportów)':'');
+  if(m.method==='dow')return 'Średnia dnia tygodnia + pogoda · '+esc(m.why||'');
+  if(m.method==='zero')return 'Nieczynny — '+esc(m.note||'');
+  return 'Brak danych sprzedaży — '+esc(m.why||'');
+}
+
+/* ── Wczytywanie ── */
+function fcParseClick(){
+  if(!canEdit()){toast('Brak uprawnień do edycji','er');return;}
+  if(!S.pid){toast('Wybierz obiekt docelowy w sidebarze','er');return;}
+  var ta=document.getElementById('fc-input'),raw=ta?ta.value:'';
+  if(!raw.trim()){toast('Wklej treść raportu albo wczytaj plik PDF','er');return;}
+  fcIngest(raw,'text',null);
+}
+function fcIngest(raw,src,fileName){
+  var p=fcParseText(raw);
+  if(!p.ok){S._fcParsed=null;deErrorPreview('fc-preview',p.error);toast('Nie rozpoznano raportu Forecast','er');return false;}
+  p.src=src;p.file=fileName||null;
+  S._fcParsed=p;
+  fcRenderPreview(true);
+  toast('Rozpoznano raport Forecast: '+p.n+' dni ('+fcLabel(p.from)+' – '+fcLabel(p.to)+')','ok');
+  return true;
+}
+function fcTriggerFile(){
+  if(!canEdit()){toast('Brak uprawnień do edycji','er');return;}
+  if(!S.pid){toast('Wybierz obiekt docelowy w sidebarze','er');return;}
+  var fi=document.getElementById('fi-fc');if(fi)fi.click();
+}
+function fcPdfText(file){
+  return new Promise(function(res,rej){
+    if(!window.pdfjsLib){rej(new Error('Biblioteka PDF nie załadowana'));return;}
+    pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    var reader=new FileReader();
+    reader.onload=function(e){extractPdfLines(e.target.result).then(function(lines){res(lines.join('\n'))}).catch(rej)};
+    reader.onerror=function(){rej(new Error('Nie udało się odczytać pliku'))};
+    reader.readAsArrayBuffer(file);
+  });
+}
+function fcHandleFile(input){
+  var files=Array.prototype.slice.call((input.files)||[]);input.value='';
+  if(!files.length)return;
+  if(files.length===1){
+    deBusy('fc-preview','Analizuję plik PDF…');
+    fcPdfText(files[0]).then(function(txt){fcIngest(txt,'pdf',files[0].name)}).catch(function(err){
+      deErrorPreview('fc-preview','Błąd odczytu PDF: '+esc(err.message));toast('Nie udało się odczytać pliku','er');
+    });
+    return;
+  }
+  // Kilka plików naraz (np. archiwum raportów) — zapis bez podglądu, potem podsumowanie.
+  deBusy('fc-preview','Analizuję '+files.length+' plików PDF…');
+  var ok=[],bad=[];
+  files.reduce(function(pr,f){
+    return pr.then(function(){
+      return fcPdfText(f).then(function(txt){
+        var p=fcParseText(txt);
+        if(!p.ok){bad.push(f.name);return;}
+        p.src='pdf';p.file=f.name;fcSaveReport(S.pid,p);ok.push(p);
+      }).catch(function(){bad.push(f.name)});
+    });
+  },Promise.resolve()).then(function(){
+    S._fcParsed=null;
+    var h='<div class="de-chips fc-chips">'+fcChip('Zapisane raporty',String(ok.length))+fcChip('Pominięte pliki',String(bad.length))+'</div>';
+    if(ok.length)h+='<p class="hs-p">Zapisano raporty z dni: '+ok.map(function(p){return fcLabelFull(p.from)}).sort().join(', ')+'.</p>';
+    if(bad.length)h+='<div class="hs-warn" style="margin:8px 0 0">Nie rozpoznano raportu Forecast w plikach: '+bad.map(esc).join(', ')+'.</div>';
+    dePreviewSet('fc-preview',h,true);
+    if(ok.length)toast('Zapisano '+ok.length+' raport(y) Forecast','ok');
+    fcRenderBody();deCompleteRefresh();
+  });
+}
+function fcSaveParsed(){
+  var p=S._fcParsed;if(!p)return;
+  if(!canEdit()){toast('Brak uprawnień do edycji','er');return;}
+  fcSaveReport(S.pid,p);
+  S._fcParsed=null;
+  deDraftClear('fc');
+  var ta=document.getElementById('fc-input');if(ta)ta.value='';
+  dePreviewSet('fc-preview','');
+  toast('Zapisano raport Forecast z '+fcLabelFull(p.from),'ok');
+  fcRenderBody();deCompleteRefresh();
+}
+function fcCancelParsed(){S._fcParsed=null;dePreviewSet('fc-preview','')}
+function fcDeleteClick(from){
+  if(!canEdit()){toast('Brak uprawnień do edycji','er');return;}
+  if(!confirm('Usunąć raport Forecast z '+fcLabelFull(from)+'?'))return;
+  fcDelReport(S.pid,from);
+  toast('Usunięto raport','ok');
+  fcRenderBody();deCompleteRefresh();
+}
+
+/* ── Widok ── */
+function fcChip(l,v,sub){return '<div class="de-chip"><div class="de-chip-l">'+l+'</div><div class="de-chip-v">'+v+'</div>'+(sub?'<div class="fc-chip-s">'+sub+'</div>':'')+'</div>'}
+function fcN(v){return v==null?'—':Math.round(v).toLocaleString('pl-PL')}
+function fcPct(v,signed){if(v==null||!isFinite(v))return '—';var s=(v*100).toLocaleString('pl-PL',{maximumFractionDigits:1,minimumFractionDigits:1});return (signed&&v>0?'+':'')+s+'%'}
+function fcRelCls(r){return r>=0.95?'fc-ok':r>=0.85?'fc-mid':'fc-low'}
+function fcRgba(hex,a){
+  var h=String(hex||'').trim().replace('#','');
+  if(h.length===3)h=h.split('').map(function(c){return c+c}).join('');
+  if(!/^[0-9a-f]{6}$/i.test(h))return 'rgba(0,180,220,'+a+')';
+  return 'rgba('+parseInt(h.slice(0,2),16)+','+parseInt(h.slice(2,4),16)+','+parseInt(h.slice(4,6),16)+','+a+')';
+}
+function fcDateCell(d,L){
+  var we=fcDow(d)===0||fcDow(d)===6;
+  return '<td class="fc-dc'+(we?' fc-we':'')+'"><strong>'+fcLabel(d)+'</strong> <span class="fc-dow">'+FC_DOW_PL[fcDow(d)]+'</span>'+(L!=null?'<span class="fc-sub">'+(L<=0?'dziś (D+0)':'D+'+L)+'</span>':'')+'</td>';
+}
+function fcCell(c){
+  if(!c)return '<td class="fc-num">—</td>';
+  if(c.base)return '<td class="fc-num"><strong>'+fcN(c.v)+'</strong><span class="fc-sub">stan na dziś</span></td>';
+  var sub=c.adj?('raport '+fcN(c.raw)+' · '+fcN(c.lo)+'–'+fcN(c.hi)):(fcN(c.lo)+'–'+fcN(c.hi));
+  return '<td class="fc-num"><strong'+(c.adj?' class="fc-adj"':'')+'>'+fcN(c.v)+'</strong><span class="fc-sub">'+sub+'</span></td>';
+}
+
+function renderForecast(){
+  var el=document.getElementById('v-forecast');if(!el)return;
+  var ro=!canEdit();
+  if(!S.pid){el.innerHTML=emptyStateHTML('🛏️','Brak obiektu','Dodaj obiekt hotelowy, aby wgrywać raporty Forecast.','','');return;}
+  var h=deHead('🛏️','Raport Forecast','Raport Opera <strong>„Package Forecast – Summary”</strong> — obłożenie hotelu (pokoje, dorośli, dzieci, przyjazdy i wyjazdy) oraz liczba posiłków (śniadania SNI, obiadokolacje DIN) na ok. 14 dni do przodu. Wgrywaj raport codziennie: aplikacja porównuje kolejne raporty, liczy, o ile średnio zmieniają się liczby i jak wiarygodna jest prognoza na D+1, D+2… — i na tej podstawie koryguje obłożenie oraz symuluje przychód outletów.');
+  h+=deCardOpen(1,'Źródło — raport Opera');
+  h+=deSource({id:'fc',ro:ro,onParse:'fcParseClick()',
+    hint:'Wczytaj plik PDF z Opery albo wklej skopiowany tekst raportu (możesz też zrobić zdjęcie wydruku). Generuj raport zawsze <strong>od dnia bieżącego</strong> — pierwszy dzień raportu jest wtedy wartością rzeczywistą, z którą aplikacja porównuje wcześniejsze prognozy. Kolejny raport z tego samego dnia zastępuje poprzedni.',
+    files:deFileRow([{label:'📄 Raport Forecast (PDF)',onclick:'fcTriggerFile()',title:'Opera → Package Forecast – Summary zapisany jako PDF; można wybrać kilka plików naraz'}])+
+      '<input type="file" id="fi-fc" accept=".pdf,application/pdf" multiple style="display:none" onchange="fcHandleFile(this)">'});
+  h+='</div>';
+  if(!ro)h+=dePreviewCard(2,'fc-preview','');
+  h+='<div id="fc-body"></div>';
+  el.innerHTML=h;
+  if(S._fcParsed&&!ro)fcRenderPreview();
+  fcRenderBody();
+}
+
+function fcRenderPreview(reveal){
+  var p=S._fcParsed;if(!p){dePreviewSet('fc-preview','');return;}
+  var ex=fcAll(S.pid)[p.from];
+  var h='<div class="de-chips fc-chips">';
+  h+=fcChip('Zakres',fcLabel(p.from)+' – '+fcLabelFull(p.to));
+  h+=fcChip('Dni',String(p.n));
+  h+=fcChip('Wygenerowano',p.gen?fcLabelFull(p.gen)+(p.genTime?' '+esc(p.genTime):''):'—');
+  h+=fcChip('Suma kontrolna',p.totalsOk===true?'✓ zgodna':p.totalsOk===false?'⚠ niezgodna':'brak wiersza');
+  h+='</div>';
+  if(p.hotel)h+='<p class="hs-p" style="margin:-4px 0 10px">🏨 '+esc(p.hotel)+(p.file?' · 📄 '+esc(p.file):'')+'</p>';
+  if(p.warn&&p.warn.length)h+='<div class="hs-warn" style="margin:0 0 10px">'+p.warn.map(esc).join('<br>')+'</div>';
+  if(ex)h+='<div class="hs-tip" style="margin:0 0 10px">Raport z dnia <strong>'+fcLabelFull(p.from)+'</strong> jest już zapisany'+(ex.ts?' (wgrany '+new Date(ex.ts).toLocaleString('pl-PL',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+')':'')+' — zapis zastąpi go nowym.</div>';
+  var today=fcToday();
+  if(p.from<fcAddDays(today,-1))h+='<div class="hs-tip" style="margin:0 0 10px">To raport archiwalny (z '+fcLabelFull(p.from)+'). Zostanie zapisany i wykorzystany do oceny wiarygodności — prognoza na najbliższe dni bazuje zawsze na najnowszym raporcie.</div>';
+  h+='<div class="tbl-wrap"><table class="fc-tbl"><thead><tr><th>Data</th>';
+  FC_COLS.forEach(function(k){h+='<th class="fc-num">'+FC_SHORT[k]+'</th>'});
+  h+='<th class="fc-num">Osoby</th></tr></thead><tbody>';
+  Object.keys(p.days).sort().forEach(function(d){
+    var v=p.days[d];
+    h+='<tr>'+fcDateCell(d,fcDiff(p.from,d));
+    v.forEach(function(x){h+='<td class="fc-num">'+fcN(x)+'</td>'});
+    h+='<td class="fc-num"><strong>'+fcN(v[1]+v[2])+'</strong></td></tr>';
+  });
+  if(p.totals){h+='<tr class="fc-tot"><td><strong>Razem</strong></td>';p.totals.forEach(function(x){h+='<td class="fc-num">'+fcN(x)+'</td>'});h+='<td class="fc-num">'+fcN(p.totals[1]+p.totals[2])+'</td></tr>';}
+  h+='</tbody></table></div>';
+  h+='<div class="fa"><button class="btn btn-p" onclick="fcSaveParsed()">💾 Zapisz raport</button><button class="btn btn-s" onclick="fcCancelParsed()">Anuluj</button></div>';
+  dePreviewSet('fc-preview',h,reveal);
+}
+
+function fcRenderBody(){
+  var box=document.getElementById('fc-body');if(!box)return;
+  var list=fcList(S.pid);
+  if(!list.length){
+    box.innerHTML=deCardOpen(0,'🔮 Prognoza obłożenia i posiłków')+'<p class="de-empty">Brak zapisanych raportów Forecast. Wgraj pierwszy raport powyżej — od razu zobaczysz obłożenie i posiłki na najbliższe dni. Po kilku kolejnych dniach wgrywania pojawi się ocena wiarygodności, skorygowana prognoza i symulacja przychodu.</p></div>';
+    return;
+  }
+  var st=fcStats(S.pid),hz=fcHorizon(S.pid,st),rev=fcRevAll(S.pid,hz);
+  S._fcLast={hz:hz,st:st,rev:rev};
+  var h=fcForecastCardHTML(hz,st)+fcRelCardHTML(st,list)+fcRevCardHTML(hz,rev)+fcSavedCardHTML(list);
+  box.innerHTML=h;
+  fcDrawForecastChart();fcDrawRelChart();fcDrawRevChart();
+}
+
+function fcForecastCardHTML(hz,st){
+  var R=hz.R,k=S._fcMetric||'persons';
+  var seg='<div class="ct-seg fc-seg">'+FC_CHART_METRICS.map(function(m){return '<button class="'+(m===k?'on':'')+'" onclick="fcSetMetric(\''+m+'\')">'+FC_SHORT[m]+'</button>'}).join('')+'</div>';
+  var h=deCardOpen(0,'🔮 Prognoza obłożenia i posiłków',seg,'fc-card-fc');
+  var adjN=hz.rows.filter(function(r){return r.c.persons.adj||r.c.sni.adj||r.c.din.adj||r.c.rooms.adj}).length;
+  h+='<div class="de-chips fc-chips">';
+  h+=fcChip('Najnowszy raport',fcLabelFull(R.from),R.gen?'Opera: '+fcLabelFull(R.gen)+(R.genTime?' '+esc(R.genTime):''):'');
+  h+=fcChip('Zapisane raporty',String(st.reports),st.pairs?st.pairs+' porównań':'brak porównań');
+  h+=fcChip('Korekta prognozy',adjN?'aktywna':'jeszcze nie',adjN?adjN+' dni skorygowanych':'potrzeba '+FC_MIN_N+' porównań');
+  var p1=fcPool(st,'persons',1,2);
+  h+=fcChip('Wiarygodność D+1–2',p1?Math.round(p1.rel*100)+'%':'—',p1?'osoby w hotelu':'po kolejnych raportach');
+  h+='</div>';
+  if(hz.age>=2)h+='<div class="hs-warn" style="margin:0 0 10px">Najnowszy raport jest z <strong>'+fcLabelFull(R.from)+'</strong> ('+hz.age+' dni temu). Wgraj aktualny raport — prognoza bliższych dni jest najbardziej wiarygodna.</div>';
+  else if(hz.age===1)h+='<div class="hs-tip" style="margin:0 0 10px">Najnowszy raport jest z wczoraj ('+fcLabelFull(R.from)+') — dzisiejsze wartości są prognozą D+1.</div>';
+  if(!hz.rows.length){h+='<p class="de-empty">Najnowszy raport nie obejmuje już dni od dziś. Wgraj aktualny raport Forecast.</p></div>';return h;}
+  h+='<div class="cc fc-cc"><canvas id="ch-fc"></canvas></div>';
+  h+='<div class="tbl-wrap"><table class="fc-tbl"><thead><tr><th>Data</th>';
+  ['rooms','persons','adults','children','sni','din'].forEach(function(m){h+='<th class="fc-num">'+FC_SHORT[m]+'</th>'});
+  h+='<th class="fc-num">Przyjazdy</th><th class="fc-num">Wyjazdy</th></tr></thead><tbody>';
+  var sum={};
+  hz.rows.forEach(function(r){
+    h+='<tr>'+fcDateCell(r.d,r.L);
+    ['rooms','persons','adults','children','sni','din'].forEach(function(m){h+=fcCell(r.c[m]);sum[m]=(sum[m]||0)+r.c[m].v});
+    h+='<td class="fc-num">'+fcN(r.row[3])+'<span class="fc-sub">'+fcN(r.row[5])+' pok.</span></td><td class="fc-num">'+fcN(r.row[4])+'<span class="fc-sub">'+fcN(r.row[6])+' pok.</span></td></tr>';
+  });
+  h+='<tr class="fc-tot"><td><strong>Razem '+hz.rows.length+' dni</strong></td>';
+  ['rooms','persons','adults','children','sni','din'].forEach(function(m){h+='<td class="fc-num"><strong>'+fcN(sum[m])+'</strong>'+(m==='rooms'?'<span class="fc-sub">pokojonoce</span>':m==='persons'?'<span class="fc-sub">osobonoce</span>':'')+'</td>'});
+  h+='<td></td><td></td></tr>';
+  h+='</tbody></table></div>';
+  h+='<p class="fc-note">Wartość pogrubiona = prognoza skorygowana o średnią zmianę z wcześniejszych raportów (gdy jest ich dość); pod nią wartość z raportu i zakres, w którym zwykle mieściła się wartość rzeczywista (ok. 80% przypadków; bez historii raportów zakres jest orientacyjny i rośnie z wyprzedzeniem). Śniadania w danym dniu dotyczą gości z nocy poprzedniej.</p>';
+  h+='</div>';
+  return h;
+}
+function fcSetMetric(m){S._fcMetric=m;fcRenderBody()}
+
+function fcRelCardHTML(st,list){
+  var h=deCardOpen(0,'🎯 Wiarygodność raportów','','fc-card-rel');
+  h+='<p class="hs-p" style="margin-bottom:10px">Porównanie prognoz z wartością rzeczywistą — raportem z dnia, którego dotyczy prognoza (D+0). <strong>Średnia zmiana</strong> mówi, o ile liczby zmieniały się do dnia pobytu (dodatnia = dochodzą rezerwacje), a <strong>wiarygodność</strong> = 100% − średni błąd bezwzględny.</p>';
+  if(!st.pairs){
+    var need=list.length===1?'Wgraj raport z kolejnego dnia (np. jutro) — wtedy pojawią się pierwsze porównania D+1.':'Brak par do porównania — potrzebny jest raport z dnia, którego dotyczyła wcześniejsza prognoza (raporty z kolejnych dni).';
+    h+='<p class="de-empty">Zapisane raporty: <strong>'+list.length+'</strong>. '+need+' Wiarygodna korekta wymaga zwykle 1–2 tygodni codziennych raportów.</p>';
+    h+=fcEvolutionHTML(list);
+    h+='</div>';return h;
+  }
+  var grp=[[1,2,'D+1–2'],[3,7,'D+3–7'],[8,13,'D+8–13']];
+  h+='<div class="de-chips fc-chips">';
+  grp.forEach(function(g){
+    var a=fcPool(st,'persons',g[0],g[1]),b=fcPool(st,'tot',g[0],g[1]);
+    h+=fcChip(g[2],a?Math.round(a.rel*100)+'%':'—',a?('osoby · posiłki '+(b?Math.round(b.rel*100)+'%':'—')+' · '+a.n+' por.'):'brak porównań');
+  });
+  h+='</div>';
+  h+='<div class="tbl-wrap"><table class="fc-tbl fc-rel"><thead><tr><th>Wyprzedzenie</th><th class="fc-num">Porównań</th>';
+  FC_REL_COLS.forEach(function(m){h+='<th class="fc-num">'+FC_SHORT[m]+'</th>'});
+  h+='</tr></thead><tbody>';
+  for(var L=1;L<=13;L++){
+    var row=st.by[L];if(!row)continue;
+    h+='<tr><td><strong>D+'+L+'</strong></td><td class="fc-num">'+row.persons.n+'</td>';
+    FC_REL_COLS.forEach(function(m){
+      var s=row[m];
+      h+='<td class="fc-num"><strong class="'+fcRelCls(s.rel)+'">'+Math.round(s.rel*100)+'%</strong><span class="fc-sub">'+fcPct(s.bias,true)+' · ±'+fcN(s.mae)+'</span></td>';
+    });
+    h+='</tr>';
+  }
+  h+='</tbody></table></div>';
+  h+='<div class="cc fc-cc"><canvas id="ch-fc-rel"></canvas></div>';
+  h+='<p class="fc-note">Pod wiarygodnością: średnia zmiana do dnia pobytu i średni błąd w sztukach. Przy mniej niż '+FC_MIN_N+' porównaniach dla danego wyprzedzenia korekta korzysta z sąsiednich wyprzedzeń, a przy małej liczbie porównań jest łagodzona.</p>';
+  h+=fcEvolutionHTML(list);
+  h+='</div>';
+  return h;
+}
+// Jak zmieniała się prognoza wybranego dnia w kolejnych raportach.
+function fcEvolutionHTML(list){
+  var map=fcAll(S.pid),cnt={};
+  list.forEach(function(R){Object.keys(R.days).forEach(function(d){cnt[d]=(cnt[d]||0)+1})});
+  var dates=Object.keys(cnt).filter(function(d){return cnt[d]>=2}).sort();
+  if(!dates.length)return '';
+  var today=fcToday(),sel=S._fcEvoDate;
+  if(!sel||dates.indexOf(sel)<0){
+    var past=dates.filter(function(d){return d<=today&&fcActualRow(map,d)});
+    sel=past.length?past[past.length-1]:dates[0];
+  }
+  var h='<div class="fc-evo"><div class="fc-evo-hd"><div class="fsect" style="margin:0;border:none;padding:0">📈 Jak zmieniała się prognoza dnia</div>';
+  h+='<select class="fi fc-evo-sel" onchange="S._fcEvoDate=this.value;fcRenderBody()">';
+  dates.forEach(function(d){h+='<option value="'+d+'"'+(d===sel?' selected':'')+'>'+fcLabelFull(d)+' ('+FC_DOW_PL[fcDow(d)]+') · '+cnt[d]+' raport.</option>'});
+  h+='</select></div>';
+  var reps=list.filter(function(R){return R.days[sel]}).sort(function(a,b){return a.from<b.from?-1:1});
+  var last=reps[reps.length-1].days[sel];
+  h+='<div class="tbl-wrap"><table class="fc-tbl"><thead><tr><th>Raport z dnia</th><th class="fc-num">Wyprzedzenie</th>';
+  ['rooms','persons','sni','din'].forEach(function(m){h+='<th class="fc-num">'+FC_SHORT[m]+'</th>'});
+  h+='</tr></thead><tbody>';
+  reps.forEach(function(R,i){
+    var L=fcDiff(R.from,sel),row=R.days[sel],prev=i?reps[i-1].days[sel]:null;
+    h+='<tr><td><strong>'+fcLabelFull(R.from)+'</strong></td><td class="fc-num">'+(L<=0?'D+0':'D+'+L)+'</td>';
+    ['rooms','persons','sni','din'].forEach(function(m){
+      var v=fcVal(row,m),pv=prev?fcVal(prev,m):null,dlt=pv==null?null:v-pv;
+      h+='<td class="fc-num"><strong>'+fcN(v)+'</strong>'+(dlt?'<span class="fc-sub '+(dlt>0?'fc-up':'fc-dn')+'">'+(dlt>0?'+':'')+dlt+'</span>':'<span class="fc-sub">'+(prev?'bez zmian':'pierwszy raport')+'</span>')+'</td>';
+    });
+    h+='</tr>';
+  });
+  var first=reps[0].days[sel];
+  h+='<tr class="fc-tot"><td><strong>Zmiana łącznie</strong></td><td class="fc-num">'+reps.length+' raport.</td>';
+  ['rooms','persons','sni','din'].forEach(function(m){var a=fcVal(first,m),b=fcVal(last,m),dd=b-a;h+='<td class="fc-num"><strong>'+(dd>0?'+':'')+dd+'</strong><span class="fc-sub">'+(a>0?fcPct(dd/a,true):'—')+'</span></td>'});
+  h+='</tr></tbody></table></div></div>';
+  return h;
+}
+
+function fcRevCardHTML(hz,rev){
+  var h=deCardOpen(0,'💶 Symulacja przychodu na najbliższe dni','','fc-card-rev');
+  if(!S.outlets.length){h+='<p class="de-empty">Dodaj outlety obiektu, aby symulować przychód.</p></div>';return h;}
+  h+='<p class="hs-p" style="margin-bottom:10px">Przychód netto = skorygowana prognoza × przychód na gościa danego outletu. Gdy w historii jest co najmniej '+FC_MIN_REV+' dni z raportem (D+0) i sprzedażą dzienną, stawka liczona jest z tych dni, a wskaźnik (osoby, śniadania, obiadokolacje…) dobierany automatycznie jako najlepiej dopasowany. Wcześniej — z miesięcy z liczbą gości (pozycje ŚN/KOL w Sprzedaży pracownika) albo ze średniej dnia tygodnia.</p>';
+  h+='<div class="fc-cfg"><div class="fc-cfg-row fc-cfg-hd"><div>Outlet</div><div>Wskaźnik</div><div>Stawka i źródło</div></div>';
+  var ro=!canEdit();
+  rev.models.forEach(function(x){
+    h+='<div class="fc-cfg-row"><div class="fc-cfg-name">'+esc(x.o.name)+'</div><div><select class="fi" onchange="fcDrvSet(S.pid,\''+x.o.id+'\',this.value);fcRenderBody()"'+(ro?' disabled':'')+'>';
+    FC_DRIVERS.forEach(function(d){h+='<option value="'+d.id+'"'+(d.id===x.choice?' selected':'')+'>'+d.l+(d.id==='auto'&&x.m&&x.m.driver&&x.m.method!=='month'?' ('+FC_SHORT[x.m.driver].toLowerCase()+')':'')+'</option>'});
+    h+='</select></div><div class="fc-cfg-m">'+fcMethodText(x.m)+'</div></div>';
+  });
+  h+='</div>';
+  if(!hz||!hz.rows.length){h+='<p class="de-empty">Brak dni do symulacji — wgraj aktualny raport Forecast.</p></div>';return h;}
+  var anyRev=rev.days.some(function(d){return d.tot});
+  if(!anyRev){h+='<p class="de-empty">Brak danych sprzedaży do symulacji — wprowadź dane dzienne albo raport „Sprzedaż użytkowników” z pozycjami ŚN/KOL.</p></div>';return h;}
+  h+='<div class="cc fc-cc"><canvas id="ch-fc-rev"></canvas></div>';
+  h+='<div class="tbl-wrap"><table class="fc-tbl"><thead><tr><th>Data</th>';
+  rev.models.forEach(function(x){h+='<th class="fc-num">'+esc(x.o.name)+'</th>'});
+  h+='<th class="fc-num">Razem</th></tr></thead><tbody>';
+  var sums={},st={v:0,lo:0,hi:0};
+  rev.days.forEach(function(d){
+    h+='<tr>'+fcDateCell(d.d,d.L);
+    rev.models.forEach(function(x){var v=d.per[x.o.id];if(v)sums[x.o.id]=(sums[x.o.id]||0)+v.v;h+='<td class="fc-num">'+(v?fmt(v.v):'—')+'</td>'});
+    if(d.tot){st.v+=d.tot.v;st.lo+=d.tot.lo;st.hi+=d.tot.hi;}
+    h+='<td class="fc-num"><strong>'+(d.tot?fmt(d.tot.v):'—')+'</strong>'+(d.tot?'<span class="fc-sub">'+fmt(d.tot.lo,true)+' – '+fmt(d.tot.hi,true)+'</span>':'')+'</td></tr>';
+  });
+  h+='<tr class="fc-tot"><td><strong>Razem '+rev.days.length+' dni</strong></td>';
+  rev.models.forEach(function(x){h+='<td class="fc-num"><strong>'+(sums[x.o.id]!=null?fmt(sums[x.o.id]):'—')+'</strong></td>'});
+  h+='<td class="fc-num"><strong>'+fmt(st.v)+'</strong><span class="fc-sub">'+fmt(st.lo,true)+' – '+fmt(st.hi,true)+'</span></td></tr>';
+  h+='</tbody></table></div>';
+  h+='<p class="fc-note">Zakres przychodu wynika z zakresu prognozy obłożenia. To symulacja — nie uwzględnia zdarzeń, grup ani zmian cen, których nie widać w raporcie.</p>';
+  h+='</div>';
+  return h;
+}
+
+function fcSavedCardHTML(list){
+  var ro=!canEdit(),all=!!S._fcShowAll,rows=list.slice().reverse(),shown=all?rows:rows.slice(0,10);
+  var h=deCardOpen(0,'🗂️ Zapisane raporty','<span class="de-title-right"><span class="fc-count">'+list.length+'</span></span>','fc-card-saved');
+  h+='<div class="tbl-wrap"><table class="fc-tbl"><thead><tr><th>Raport z dnia</th><th>Zakres</th><th>Wygenerowano</th><th>Źródło</th><th class="fc-num">Osoby D+0</th><th class="fc-num">Posiłki D+0</th>'+(ro?'':'<th></th>')+'</tr></thead><tbody>';
+  shown.forEach(function(R){
+    var r0=R.days[R.from];
+    h+='<tr><td><strong>'+fcLabelFull(R.from)+'</strong> <span class="fc-dow">'+FC_DOW_PL[fcDow(R.from)]+'</span></td><td>'+fcLabel(R.from)+' – '+fcLabel(R.to)+' <span class="fc-sub">'+Object.keys(R.days).length+' dni</span></td>';
+    h+='<td>'+(R.gen?fcLabelFull(R.gen)+(R.genTime?' '+esc(R.genTime):''):'—')+'</td><td>'+(R.src==='pdf'?'📄 PDF':'📋 tekst')+'</td>';
+    h+='<td class="fc-num">'+(r0?fcN(fcVal(r0,'persons')):'—')+'</td><td class="fc-num">'+(r0?fcN(fcVal(r0,'tot')):'—')+'</td>';
+    if(!ro)h+='<td class="fc-num"><button class="btn btn-g btn-sm" onclick="fcDeleteClick(\''+R.from+'\')" title="Usuń raport">🗑️</button></td>';
+    h+='</tr>';
+  });
+  h+='</tbody></table></div>';
+  if(rows.length>10)h+='<div class="fa"><button class="btn btn-s btn-sm" onclick="S._fcShowAll=!S._fcShowAll;fcRenderBody()">'+(all?'Pokaż ostatnie 10':'Pokaż wszystkie ('+rows.length+')')+'</button></div>';
+  h+=deAnalysisTip('Prognozę obłożenia możesz porównać z wzorcami sprzedaży w <strong>Analityce → Wzorce</strong>.','Przejdź',"go('analytics')");
+  h+='</div>';
+  return h;
+}
+
+/* ── Wykresy ── */
+function fcChartOpts(yFmt){
+  var o=chOpts(yFmt);
+  o.maintainAspectRatio=false;
+  o.plugins.legend.labels.filter=function(it){return it.text!=='_lo'};
+  o.plugins.tooltip.filter=function(it){return it.dataset.label!=='_lo'};
+  o.interaction={mode:'index',intersect:false};
+  return o;
+}
+function fcDrawForecastChart(){
+  dChart('ch-fc');
+  var cv=document.getElementById('ch-fc'),L=S._fcLast;if(!cv||!L||!L.hz||!L.hz.rows.length||!window.Chart)return;
+  var k=S._fcMetric||'persons',rows=L.hz.rows,acc=acHex()||'#00d4ff';
+  var o=fcChartOpts();
+  o.plugins.tooltip.callbacks={label:function(c){if(c.dataset.label==='Zakres'){var r=rows[c.dataIndex].c[k];return 'Zakres: '+fcN(r.lo)+'–'+fcN(r.hi)}return c.dataset.label+': '+fcN(c.raw)}};
+  S.charts['ch-fc']=new Chart(cv,{type:'line',data:{labels:rows.map(function(r){return fcLabel(r.d)+' '+FC_DOW_PL[fcDow(r.d)]}),datasets:[
+    {label:'_lo',data:rows.map(function(r){return r.c[k].lo}),borderColor:'transparent',backgroundColor:'transparent',pointRadius:0,fill:false},
+    {label:'Zakres',data:rows.map(function(r){return r.c[k].hi}),borderColor:'transparent',backgroundColor:fcRgba(acc,.14),pointRadius:0,fill:'-1'},
+    {label:'Raport Opera',data:rows.map(function(r){return r.c[k].raw}),borderColor:tx2Hex(),borderDash:[5,4],borderWidth:1.5,pointRadius:2,pointBackgroundColor:tx2Hex(),fill:false,tension:.2},
+    {label:'Skorygowana',data:rows.map(function(r){return r.c[k].v}),borderColor:acc,backgroundColor:acc,borderWidth:2.4,pointRadius:3,fill:false,tension:.2}
+  ]},options:o});
+}
+function fcDrawRelChart(){
+  dChart('ch-fc-rel');
+  var cv=document.getElementById('ch-fc-rel'),L=S._fcLast;if(!cv||!L||!L.st.pairs||!window.Chart)return;
+  var leads=[];for(var i=1;i<=13;i++)if(L.st.by[i])leads.push(i);
+  var o=fcChartOpts(function(v){return Math.round(v)+'%'});
+  o.scales.y.suggestedMin=70;o.scales.y.max=100;
+  o.plugins.tooltip.callbacks={label:function(c){return c.dataset.label+': '+Math.round(c.raw)+'%'}};
+  var ds=[['persons','Osoby',COLS[0]],['rooms','Pokoje',COLS[2]],['sni','Śniadania',COLS[1]],['din','Obiadokolacje',COLS[4]]].map(function(m){
+    return {label:m[1],data:leads.map(function(l){return Math.round(L.st.by[l][m[0]].rel*1000)/10}),borderColor:m[2],backgroundColor:m[2],borderWidth:2,pointRadius:3,fill:false,tension:.25};
+  });
+  S.charts['ch-fc-rel']=new Chart(cv,{type:'line',data:{labels:leads.map(function(l){return 'D+'+l}),datasets:ds},options:o});
+}
+function fcDrawRevChart(){
+  dChart('ch-fc-rev');
+  var cv=document.getElementById('ch-fc-rev'),L=S._fcLast;if(!cv||!L||!L.rev||!window.Chart)return;
+  var rev=L.rev,models=rev.models.filter(function(x){return rev.days.some(function(d){return d.per[x.o.id]&&d.per[x.o.id].v>0})});
+  if(!models.length)return;
+  var o=fcChartOpts(function(v){return fmtR(v)});
+  o.scales.x.stacked=true;o.scales.y.stacked=true;
+  o.plugins.tooltip.callbacks={label:function(c){return c.dataset.label+': '+fmt(c.raw)}};
+  S.charts['ch-fc-rev']=new Chart(cv,{type:'bar',data:{labels:rev.days.map(function(d){return fcLabel(d.d)+' '+FC_DOW_PL[fcDow(d.d)]}),
+    datasets:models.map(function(x,i){return {label:x.o.name,data:rev.days.map(function(d){var v=d.per[x.o.id];return v?Math.round(v.v):0}),backgroundColor:COLS[i%COLS.length],borderRadius:3,maxBarThickness:34}})},options:o});
 }
 
 /* ── JSON EXPORT ── */
@@ -21038,7 +21863,7 @@ function aiSystem(){
   var prop=aiProp(),months={dzienne:[],miesieczne:[]},I=TLD.idx();
   var dd=Object.keys(I.byDay).filter(function(k){return I.byDay[k].v}).sort(),md=Object.keys(I.md).sort();
   var groups=Object.keys(TLD.menuTree()).slice(0,30);
-  var ctx='Jesteś asystentem analitycznym aplikacji HotelMetrics Pro dla hotelu '+(prop?prop.name:'')+'.\nDziś jest '+TLD.dk(new Date())+'. Outlety: '+S.outlets.map(function(o){return o.name}).join(', ')+'.\nDane dostępne: dane dzienne '+(dd.length?dd[0]+' – '+dd[dd.length-1]:'brak')+'; dane miesięczne '+(md.length?md[0]+' – '+md[md.length-1]:'brak')+'; sprzedaż pracownika: '+(Object.keys(TLD.empMonths()).sort().join(', ')||'brak')+'.\nGrupy towarowe: '+(groups.join(', ')||'brak')+'.';
+  var ctx='Jesteś asystentem analitycznym aplikacji HotelMetrics Pro dla hotelu '+(prop?prop.name:'')+'.\nDziś jest '+TLD.dk(new Date())+'. Outlety: '+S.outlets.map(function(o){return o.name}).join(', ')+'.\nDane dostępne: dane dzienne '+(dd.length?dd[0]+' – '+dd[dd.length-1]:'brak')+'; dane miesięczne '+(md.length?md[0]+' – '+md[md.length-1]:'brak')+'; sprzedaż pracownika: '+(Object.keys(TLD.empMonths()).sort().join(', ')||'brak')+'.\nGrupy towarowe: '+(groups.join(', ')||'brak')+'.'+(function(){try{var R=fcLatest(S.pid);return R?'\nRaport Forecast (obłożenie i posiłki): najnowszy z '+R.from+', do '+R.to+' — użyj narzędzia prognoza_oblozenia.':''}catch(e){return ''}})();
   var rules='Zasady:\n- Odpowiadasz po polsku, krótko (1–4 zdania) i konkretnie.\n- Liczby podajesz WYŁĄCZNIE z wyników narzędzi. Nigdy nie zgaduj i nie licz sam z pamięci.\n- Zawsze podaj okres i źródło danych. Kwoty netto, chyba że użytkownik poprosi o brutto.\n- Miesiąc bez roku = najbliższy miniony taki miesiąc.\n- „Wino”, „piwo”, „desery” itp. najpierw dopasuj narzędziem szukaj_grup_i_pozycji.\n- Gdy wynik ma 2+ wartości, wywołaj pokaz_wykres (top 5 lub seria w czasie).\n- Gdy pytanie dotyczy przebiegu w czasie, zaproponuj pokaz_na_osi_czasu.\n- Pracowników oznaczaj wyłącznie kodami P01… — aplikacja podmieni je na imiona.\n- Gdy brakuje danych, powiedz czego i gdzie je wgrać (np. „Wprowadź dane → Sprzedaż pracownika”).\n- Pytania spoza analizy sprzedaży hotelu grzecznie odrzucasz jednym zdaniem.';
   return [{type:'text',text:rules,cache_control:{type:'ephemeral'}},{type:'text',text:ctx}];
 }
@@ -21492,6 +22317,7 @@ function hmIconize(root){
   while((n=w.nextNode())){HM_EMOJI_RE.lastIndex=0;if(HM_EMOJI_RE.test(n.nodeValue))list.push(n)}
   list.forEach(function(t){
     var p=t.parentNode;if(!p||HM_SKIP[p.nodeName]||p.closest&&p.closest('svg,textarea,[contenteditable]'))return;
+    if(p.classList&&p.classList.contains('hm-emo'))return; // już zamienione (nieznane emoji w kroju Noto) — bez tego obserwator zapętlał się w nieskończoność
     if(p.nodeName==='OPTION'||p.nodeName==='OPTGROUP'){t.nodeValue=hmStripEmoji(t.nodeValue);return}
     var s=t.nodeValue,frag=document.createDocumentFragment(),last=0,changed=false;HM_EMOJI_RE.lastIndex=0;var m;
     while((m=HM_EMOJI_RE.exec(s))){
@@ -22067,6 +22893,19 @@ AI_FN.symuluj_scenariusz=function(a){
   });
   var bud=0,exp=0;for(var m=1;m<=12;m++){var mk=yr+'-'+TLD.pad(m),b=TLD.bucketOf('M',TLD.pd(mk+'-01'));S.outlets.forEach(function(o){var k=okey(o.name),bb=TLD.budget('M',b,k);if(bb)bud+=bb;var act=b.to<=l?TLD.monthActual(mk,k):null;var f=act?act.v:(TLD.forecast('M',b,k)||((getMD(S.pid,mk)||{}).b||{})[k]||0);exp+=f||0})}
   return {rok:yr,zmiany:rows,zmiana_lacznie:delta,budzet_roku:Math.round(bud),oczekiwana_sprzedaz_roku_przed:Math.round(exp),oczekiwana_sprzedaz_roku_po:Math.round(exp+delta),realizacja_budzetu_przed_pct:bud?Math.round(exp/bud*1000)/10:null,realizacja_budzetu_po_pct:bud?Math.round((exp+delta)/bud*1000)/10:null,zrodlo:'Dane dzienne, prognoza dnia tygodnia, budżet roczny',zakres_danych:aiRange(),braki:bud?[]:['Brak budżetu na rok '+yr]};
+};
+// narzędzie Raportu Forecast dla Asystenta (v4.6.0)
+AI_TOOLS.splice(AI_TOOLS.length-2,0,{name:'prognoza_oblozenia',description:'Obłożenie hotelu i liczba posiłków na najbliższe dni z raportu Opera „Package Forecast” (pokoje, osoby, dorośli, dzieci, śniadania, obiadokolacje): wartość z raportu, wartość skorygowana o średnie zmiany z wcześniejszych raportów i zakres; do tego wiarygodność wg wyprzedzenia i opcjonalnie symulacja przychodu outletów.',input_schema:{type:'object',properties:{z_przychodem:{type:'boolean',description:'Dołącz symulację przychodu outletów'}}}});
+AI_FN.prognoza_oblozenia=function(a){
+  var st=fcStats(S.pid),hz=fcHorizon(S.pid,st);
+  if(!hz)return {blad:'Brak zapisanych raportów Forecast',zrodlo:'Raport Forecast (Opera)',zakres_danych:'',braki:['Brak raportów Forecast — wgraj raport w Wprowadź dane → Raport Forecast']};
+  function c(x){return {raport:x.raw,skorygowane:x.v,od:x.lo,do:x.hi}}
+  var res={raport_z_dnia:hz.R.from,wygenerowano:hz.R.gen?(hz.R.gen+(hz.R.genTime?' '+hz.R.genTime:'')):null,liczba_raportow:st.reports,porownan:st.pairs,
+    dni:hz.rows.map(function(r){return {data:r.d,wyprzedzenie:r.L,pokoje:c(r.c.rooms),osoby:c(r.c.persons),dorosli:c(r.c.adults),dzieci:c(r.c.children),sniadania:c(r.c.sni),obiadokolacje:c(r.c.din),przyjazdy_osoby:r.row[3],wyjazdy_osoby:r.row[4]}}),
+    wiarygodnosc:[[1,2],[3,7],[8,13]].map(function(g){var p=fcPool(st,'persons',g[0],g[1]),q=fcPool(st,'tot',g[0],g[1]);return {wyprzedzenie:'D+'+g[0]+'–'+g[1],osoby_pct:p?Math.round(p.rel*100):null,posilki_pct:q?Math.round(q.rel*100):null,srednia_zmiana_osob_pct:p?aiR(p.bias*100):null,porownan:p?p.n:0}}),
+    zrodlo:'Raport Forecast (Opera Package Forecast)',zakres_danych:hz.R.from+' – '+hz.R.to,braki:st.pairs?[]:['Za mało raportów do korekty — pokazano wartości z raportu']};
+  if(a.z_przychodem){var rv=fcRevAll(S.pid,hz);res.przychod=rv.days.map(function(d){var o={data:d.d,razem:d.tot?Math.round(d.tot.v):null};rv.models.forEach(function(x){var v=d.per[x.o.id];o[x.o.name]=v?Math.round(v.v):null});return o});res.metody=rv.models.map(function(x){return {outlet:x.o.name,metoda:x.m.method,wskaznik:x.m.driver||null,stawka:x.m.ratio?aiR(x.m.ratio):null}});}
+  return res;
 };
 
 /* ── 13. Pytania głosem ── */
